@@ -186,6 +186,16 @@
             "id": 45,
             "name": "Globetrotter bonus",
             "type": "bool"
+        },
+        "mandalaPoints": {
+            "id": 104,
+            "name": "Mandala points",
+            "type": "int"
+        },
+        "bonusCardsPoints": {
+            "id": 105,
+            "name": "Bonus cards points",
+            "type": "int"
         }
     }
 }
