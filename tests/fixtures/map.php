@@ -1,8 +1,8 @@
 <?php
 
-use Bga\Games\TicketToRide\Objects\City;
-use Bga\Games\TicketToRide\Objects\Map;
-use Bga\Games\TicketToRide\Objects\Route;
+use Bga\Games\TicketToRideEurope\Objects\City;
+use Bga\Games\TicketToRideEurope\Objects\Map;
+use Bga\Games\TicketToRideEurope\Objects\Route;
 
 function loadMap(string $mapCode): Map {
     require_once __DIR__."/../../modules/maps/$mapCode/map.php";
