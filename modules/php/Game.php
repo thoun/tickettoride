@@ -29,6 +29,7 @@ use Bga\GameFramework\Components\Counters\CounterVisibility;
 use Bga\GameFramework\Components\Counters\PlayerCounter;
 use Bga\GameFramework\UserException;
 use Bga\Games\TicketToRide\States\ChooseAction;
+use Bga\Games\TicketToRide\Objects\City;
 use Bga\Games\TicketToRide\Objects\ClaimedRoute;
 use Bga\Games\TicketToRide\Objects\Destination;
 use Bga\Games\TicketToRide\Objects\Map;
@@ -626,7 +627,9 @@ class Game extends Table {
 
             require_once(__DIR__.'/../maps/'.$mapCode.'/map.php');
 
-            $this->map = getMap();
+            $cityData = $this->bga->data->loadJson("maps/$mapCode/cities.json");
+            $cities = array_map(fn(array $city) => new City(...$city), $cityData);
+            $this->map = getMap($cities);
             $this->map->setCode($mapCode);
         }
         return $this->map;

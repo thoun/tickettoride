@@ -43,4 +43,4 @@ What if he can only pick destinations ? Does he have to ? -> asked, can be a neg
 
 Can you complete the file modules/maps/india/routes.php with all the routes represented as colored rectangles on img/india/map.webp ?
 Each colored rectangle is a RouteSpace, and multiple RouteSpace are forming a Route from one city to another.
-The cities id, name and coordinates are noted in modules/maps/india/cities.php
+The city IDs, names and coordinates are in `data/maps/india/cities.json`.

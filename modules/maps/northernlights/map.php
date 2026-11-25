@@ -4,18 +4,19 @@ use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 use Bga\GameFramework\NotificationMessage;
 
-require_once(__DIR__.'/cities.php');
 require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
+
+const NORTHERNLIGHTS_COUNTRY_NORWAY = 6;
 
 class NorthernLightsMap extends Map {
     // Cities north of the Arctic Circle line printed on the board.
     private const ARCTIC_CITIES = [4, 10, 15, 16, 17, 28, 29, 35, 42, 48, 50];
     private const CAPITAL_CITIES = [9, 19, 31, 37];
 
-    public function __construct() {
+    public function __construct(array $cities) {
         parent::__construct(
-            getCities(),
+            $cities,
             /**
              * Routes on the map. Parallel routes have separate instances.
              * For cities (from/to), it is always low id to high id.
@@ -164,6 +165,6 @@ class NorthernLightsMap extends Map {
     }
 }
 
-function getMap() {
-    return new NorthernLightsMap();
+function getMap(array $cities) {
+    return new NorthernLightsMap($cities);
 }

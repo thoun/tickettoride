@@ -103,13 +103,14 @@ namespace {
     require_once __DIR__.'/../modules/php/Objects/Route.php';
     require_once __DIR__.'/../modules/php/Objects/DestinationCard.php';
     require_once __DIR__.'/../modules/php/Objects/Map.php';
+    require_once __DIR__.'/fixtures/map-cities.php';
     require_once __DIR__.'/../modules/maps/northernlights/map.php';
     require_once __DIR__.'/../modules/php/States/EndScore.php';
 
     function check(bool $condition, string $message): void {
         if (!$condition) { throw new \RuntimeException($message); }
     }
-    $map = new \NorthernLightsMap();
+    $map = new \NorthernLightsMap(loadMapCities('northernlights'));
     $game = new \Bga\Games\TicketToRide\Game($map);
     $scoreBonus = function(array $selectedCards, array $players) use ($map, $game): array {
         $game->bga->globals->selectedBonusCards = $selectedCards;

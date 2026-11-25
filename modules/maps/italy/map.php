@@ -3,14 +3,17 @@
 use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 
-require_once(__DIR__.'/cities.php');
 require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
+const ITALY_REGION_PUGLIA = 11;
+const ITALY_REGION_SARDEGNA = 12;
+const ITALY_REGION_SICILIA = 13;
+
 class ItalyMap extends Map {
-    public function __construct() {
+    public function __construct(array $cities) {
         parent::__construct(
-            getCities(),
+            $cities,
             /**
              * Route on the map. 
              * For double routes, there is 2 instances of Route.
@@ -122,8 +125,8 @@ class ItalyMap extends Map {
     }
 }
 
-function getMap() {
-    return new ItalyMap();
+function getMap(array $cities) {
+    return new ItalyMap($cities);
 }
 
 ?>

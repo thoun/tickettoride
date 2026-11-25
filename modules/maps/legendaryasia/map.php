@@ -4,14 +4,13 @@ use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 use Bga\Games\TicketToRide\Objects\Route;
 
-require_once(__DIR__.'/cities.php');
 require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class LegendaryAsiaMap extends Map {
-    public function __construct() {
+    public function __construct(array $cities) {
         parent::__construct(
-            getCities(),
+            $cities,
             /**
              * Route on the map.
              * For double routes, there is 2 instances of Route.
@@ -109,8 +108,8 @@ class LegendaryAsiaMap extends Map {
     }
 }
 
-function getMap() {
-    return new LegendaryAsiaMap();
+function getMap(array $cities) {
+    return new LegendaryAsiaMap($cities);
 }
 
 ?>

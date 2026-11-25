@@ -67,9 +67,10 @@ namespace {
     require_once __DIR__.'/../modules/php/Objects/Map.php';
     require_once __DIR__.'/../modules/php/MapManager.php';
     require_once __DIR__.'/../modules/php/TrainCarManager.php';
+    require_once __DIR__.'/fixtures/map-cities.php';
     require_once __DIR__.'/../modules/maps/uk/map.php';
 
-    $uk = new \UkMap();
+    $uk = new \UkMap(loadMapCities('uk'));
     foreach ([false, true] as $advancedTechnologies) {
         $setupGame = new Game($uk, [], $advancedTechnologies);
         $uk->setup($setupGame);

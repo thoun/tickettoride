@@ -3,14 +3,13 @@
 use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 
-require_once(__DIR__.'/cities.php');
 require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class FranceMap extends Map {
-    public function __construct() {
+    public function __construct(array $cities) {
         parent::__construct(
-            getCities(),
+            $cities,
             getRoutes(),
             getAllDestinations(),
         );
@@ -116,6 +115,6 @@ class FranceMap extends Map {
     }
 }
 
-function getMap() {
-    return new FranceMap();
+function getMap(array $cities) {
+    return new FranceMap($cities);
 }

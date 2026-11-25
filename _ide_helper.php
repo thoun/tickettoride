@@ -304,6 +304,7 @@ namespace Bga\GameFramework {
      */
     abstract class Bga {
         public Db\Globals $globals;
+        public Data $data;
         public Notify $notify;
         public Logs $logs;
         public Legacy $legacy;
@@ -319,6 +320,30 @@ namespace Bga\GameFramework {
         
         public Components\Counters\PlayerCounter $playerScore;
         public Components\Counters\PlayerCounter $playerScoreAux;
+    }
+
+    abstract class Data {
+        /**
+         * Read the raw contents of a file in the game's data directory.
+         *
+         * @param string $relativePath Path relative to data/, with "/" separators.
+         * @throws SystemException If the path is invalid or the file cannot be read.
+         */
+        public function loadFile(string $relativePath): string {
+            return '';
+        }
+
+        /**
+         * Decode a JSON file in the game's data directory. Paths ending in .jsonc use JSONC.
+         * JSON objects become associative arrays.
+         *
+         * @param string $relativePath Path relative to data/, with "/" separators.
+         * @throws SystemException If the path is invalid or the file cannot be read.
+         * @throws \JsonException If the file contains invalid JSON or JSONC.
+         */
+        public function loadJson(string $relativePath): mixed {
+            return null;
+        }
     }
 
     abstract class Notify {

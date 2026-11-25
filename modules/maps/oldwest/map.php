@@ -5,7 +5,6 @@ use Bga\Games\TicketToRide\Objects\Route;
 use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\States\MoveAlvin;
 
-require_once(__DIR__.'/cities.php');
 require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
@@ -16,9 +15,9 @@ require_once(__DIR__.'/destinations.php');
 class OldWestMap extends Map {
     private const ROSWELL = 30;
 
-    public function __construct() {
+    public function __construct(array $cities) {
         parent::__construct(
-            getCities(),
+            $cities,
             getRoutes(),
             getAllDestinations(),
         );
@@ -123,6 +122,6 @@ class OldWestMap extends Map {
     }
 }
 
-function getMap() {
-    return new OldWestMap();
+function getMap(array $cities) {
+    return new OldWestMap($cities);
 }

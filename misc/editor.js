@@ -231,7 +231,10 @@ async function load() {
     const modulesHandle = await root.getDirectoryHandle('modules');
     const mapsHandle = await modulesHandle.getDirectoryHandle('maps');
     const mapHandle = await mapsHandle.getDirectoryHandle(mapCode);
-    const citiesPhpFileText = await getFileContent(mapHandle, `cities.php`);
+    const dataHandle = await root.getDirectoryHandle('data');
+    const mapsDataHandle = await dataHandle.getDirectoryHandle('maps');
+    const mapDataHandle = await mapsDataHandle.getDirectoryHandle(mapCode);
+    const citiesJson = await getFileContent(mapDataHandle, 'cities.json');
     const routesPhpFileText = await getFileContent(mapHandle, `routes.php`);
 
     resetEditor();
@@ -241,7 +244,7 @@ async function load() {
         mapDiv.style.width = `${mapImage.naturalWidth}px`;
         mapDiv.style.height = `${mapImage.naturalHeight}px`;
     }
-    parseCities(citiesPhpFileText);
+    parseCities(citiesJson);
     parseRoutes(routesPhpFileText);
 
     updateCitiesExport();
@@ -250,25 +253,11 @@ async function load() {
 }
 
 function parseCities(text) {
-    extractConstructorCalls(text, 'City').forEach(({prefix, argumentsText}) => {
-        const idMatch = prefix.match(/(-?\d+)\s*=>\s*$/);
-        if (!idMatch) {
-            return;
-        }
-
-        const argumentsList = splitTopLevelArguments(argumentsText);
-        if (argumentsList.length < 3) {
-            return;
-        }
-
-        const city = parsePhpString(argumentsList[0]);
-        const x = Number(argumentsList[1]);
-        const y = Number(argumentsList[2]);
-        if (city === null || !Number.isFinite(x) || !Number.isFinite(y)) {
-            return;
-        }
-
-        addCity(Number(idMatch[1]), city, x, y, argumentsList.slice(3));
+    const cities = Object.entries(JSON.parse(text));
+    // JavaScript enumerates positive integer keys first. Keep virtual cities first in the editor.
+    cities.sort(([leftId], [rightId]) => Number(rightId < 0) - Number(leftId < 0));
+    cities.forEach(([id, {name, x, y, ...optionalFields}]) => {
+        addCity(Number(id), name, x, y, optionalFields);
     });
 }
 
@@ -330,63 +319,6 @@ function splitTopLevelArguments(text) {
     }
 
     return result;
-}
-
-function extractConstructorCalls(text, constructorName) {
-    const calls = [];
-    const constructorPattern = new RegExp(`new\\s+${constructorName}\\s*\\(`, 'g');
-    let match;
-
-    while ((match = constructorPattern.exec(text)) !== null) {
-        const openingParenthesis = text.indexOf('(', match.index);
-        let depth = 1;
-        let quote = null;
-        let escaped = false;
-        let closingParenthesis = openingParenthesis + 1;
-
-        for (; closingParenthesis < text.length && depth > 0; closingParenthesis++) {
-            const character = text[closingParenthesis];
-            if (quote !== null) {
-                if (escaped) {
-                    escaped = false;
-                } else if (character === '\\') {
-                    escaped = true;
-                } else if (character === quote) {
-                    quote = null;
-                }
-            } else if (character === '"' || character === "'") {
-                quote = character;
-            } else if (character === '(') {
-                depth++;
-            } else if (character === ')') {
-                depth--;
-            }
-        }
-
-        if (depth !== 0) {
-            continue;
-        }
-
-        const prefix = text.slice(Math.max(0, text.lastIndexOf('\n', match.index) + 1), match.index);
-        calls.push({prefix, argumentsText: text.slice(openingParenthesis + 1, closingParenthesis - 1)});
-        constructorPattern.lastIndex = closingParenthesis;
-    }
-
-    return calls;
-}
-
-function parsePhpString(value) {
-    const trimmedValue = value.trim();
-    if (trimmedValue.length < 2) {
-        return null;
-    }
-
-    const quote = trimmedValue[0];
-    if ((quote !== "'" && quote !== '"') || trimmedValue[trimmedValue.length - 1] !== quote) {
-        return null;
-    }
-
-    return trimmedValue.slice(1, -1).replace(new RegExp(`\\\\${quote}`, 'g'), quote).replace(/\\\\/g, '\\');
 }
 
 function parseRouteArguments(text) {
@@ -470,23 +402,25 @@ function parseRoutes(text) {
 }
 
 function addOptionToSelect(id, name, selectId) {
-    document.getElementById(selectId).insertAdjacentHTML('beforeend', `
-       <option value="${id}">${name}</option> 
-    `);
+    document.getElementById(selectId).add(new Option(name, id));
 }
 
-function addCity(id, name, x, y, additionalArguments = []) {
+function addCity(id, name, x, y, optionalFields = {}) {
     const isVirtual = Number(id) < 0;
-    document.getElementById('cities').insertAdjacentHTML('beforeend', 
-        `<div id="city-${id}" class="city ${isVirtual ? 'virtual-city' : ''}" data-id="${id}" data-name="${name}" data-x="${x}" data-y="${y}" style="--x: ${x}px; --y: ${y}px;">${name}</div>`
-    )
-    const elem = document.getElementById(`city-${id}`);
-    elem.dataset.additionalArguments = JSON.stringify(additionalArguments);
+    const elem = document.createElement('div');
+    elem.id = `city-${id}`;
+    elem.classList.add('city');
+    elem.classList.toggle('virtual-city', isVirtual);
+    Object.assign(elem.dataset, {id, name, x, y, optionalFields: JSON.stringify(optionalFields)});
+    elem.style.setProperty('--x', `${x}px`);
+    elem.style.setProperty('--y', `${y}px`);
+    elem.textContent = name;
     elem.addEventListener('click', e => {
         e.preventDefault();
         e.stopImmediatePropagation();
         cityClick(elem);
     });
+    document.getElementById('cities').append(elem);
 
     if (!isVirtual) {
         addOptionToSelect(id, name, 'route-from');
@@ -684,10 +618,16 @@ function rotateSelectedSpace(key, multiplier) {
 }
 
 function updateCitiesExport() {
-    let php = Array.from(document.querySelectorAll('.city')).map(elem => 
-        `    ${elem.dataset.id} => new City('${elem.dataset.name}', ${elem.dataset.x}, ${elem.dataset.y}${JSON.parse(elem.dataset.additionalArguments ?? '[]').map(argument => `, ${argument}`).join('')}),`
-    ).join('\n');
-    document.getElementById('cities-export').value = php;
+    const entries = Array.from(document.querySelectorAll('.city'), ({dataset}) => {
+        const city = {
+            name: dataset.name,
+            x: Number(dataset.x),
+            y: Number(dataset.y),
+            ...JSON.parse(dataset.optionalFields),
+        };
+        return `    ${JSON.stringify(dataset.id)}: ${JSON.stringify(city)}`;
+    });
+    document.getElementById('cities-export').value = `{\n${entries.join(',\n')}\n}\n`;
 }
 
 function getSpacesOfRoute(routeId) {

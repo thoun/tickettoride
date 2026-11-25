@@ -4,16 +4,20 @@ use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 use Bga\Games\TicketToRide\Objects\Route;
 
-require_once(__DIR__.'/cities.php');
 require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
+
+const UK_COUNTRY_WALES = 2;
+const UK_COUNTRY_SCOTLAND = 3;
+const UK_COUNTRY_IRELAND = 4;
+const UK_COUNTRY_FRANCE = 9;
 
 class UkMap extends Map {
     private const TECHNOLOGY_CARD_COUNTS = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 1, 2, 1, 1, 1];
 
-    public function __construct() {
+    public function __construct(array $cities) {
         parent::__construct(
-            getCities(),
+            $cities,
             /**
              * Route on the map. 
              * For double routes, there is 2 instances of Route.
@@ -176,6 +180,6 @@ class UkMap extends Map {
     }
 }
 
-function getMap() {
-    return new UkMap();
+function getMap(array $cities) {
+    return new UkMap($cities);
 }

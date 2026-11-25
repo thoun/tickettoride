@@ -2,14 +2,13 @@
 
 use Bga\Games\TicketToRide\Objects\Map;
 
-require_once(__DIR__.'/cities.php');
 require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class NordicCountriesMap extends Map {
-    public function __construct() {
+    public function __construct(array $cities) {
         parent::__construct(
-            getCities(),
+            $cities,
             /**
              * Route on the map. 
              * For double routes, there is 2 instances of Route.
@@ -82,8 +81,8 @@ class NordicCountriesMap extends Map {
     
 }
 
-function getMap() {
-    return new NordicCountriesMap();
+function getMap(array $cities) {
+    return new NordicCountriesMap($cities);
 }
 
 ?>
