@@ -26,6 +26,9 @@ class ItalyMap extends Map {
             getAllDestinations(),
         );
 
+        $this->width = 1125;
+        $this->height = 2038;
+
         $this->trainCarsPerPlayer = 45; // trains car tokens per player at the beginning of the game
         $this->unusedInitialDestinationsGoToDeckBottom = true; // Indicates if unpicked destinations cards go back to the bottom of the deck.
         $this->unusedAdditionalDestinationsGoToDeckBottom = true; // Indicates if unpicked destinations cards go back to the bottom of the deck.

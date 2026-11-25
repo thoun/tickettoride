@@ -27,6 +27,9 @@ class NordicCountriesMap extends Map {
             ]
         );
 
+        $this->width = 1125;
+        $this->height = 1744;
+
         $this->visibleLocomotivesCountsAsTwoCards = false; // Says if it is possible to take only one visible locomotive.
         $this->resetVisibleCardsWithLocomotives = null;
         $this->locomotiveUsageRestriction = Map::LOCOMOTIVE_TUNNEL | Map::LOCOMOTIVE_FERRY; // Locomotive jokers only usable on tunnels or ferries.

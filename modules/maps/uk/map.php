@@ -36,6 +36,9 @@ class UkMap extends Map {
             ]
         );
 
+        $this->width = 1125;
+        $this->height = 1744;
+
         $this->trainCarsPerPlayer = 35;
         $this->numberOfLocomotiveCards = 20; // The UK deck has 6 more than the base deck.
         $this->resetVisibleCardsWithLocomotives = null;

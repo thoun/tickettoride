@@ -21,6 +21,9 @@ class SwitzerlandMap extends Map {
             getAllDestinations(),
         );
 
+        $this->width = 1744;
+        $this->height = 1125;
+
         $this->visibleLocomotivesCountsAsTwoCards = false; // Says if it is possible to take only one visible locomotive.
         $this->locomotiveUsageRestriction = Map::LOCOMOTIVE_TUNNEL; // Locomotive jokers only usable on tunnels.
         $this->trainCarsPerPlayer = 40; // trains car tokens per player at the beginning of the game

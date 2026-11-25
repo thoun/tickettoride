@@ -22,6 +22,9 @@ class EuropeMap extends Map {
             getAllDestinations(),
         );
 
+        $this->width = 1744;
+        $this->height = 1125;
+
         $this->unusedInitialDestinationsGoToDeckBottom = false; // Indicates if unpicked destinations cards go back to the bottom of the deck.
         $this->pointsForLongestPath = 10;
         $this->pointsForGlobetrotter = null; // points for maximum completed destinations (null means disabled)

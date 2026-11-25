@@ -25,6 +25,9 @@ class NorthernLightsMap extends Map {
             getAllDestinations(),
         );
 
+        $this->width = 1158;
+        $this->height = 1744;
+
         $this->trainCarsPerPlayer = 40;
         $this->numberOfLocomotiveCards = 18;
         $this->numberOfColoredCards = 12;

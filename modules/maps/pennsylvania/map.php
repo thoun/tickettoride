@@ -23,6 +23,9 @@ class PennsylvaniaMap extends Map {
             getAllDestinations(),
         );
 
+        $this->width = 1744;
+        $this->height = 1125;
+
         $this->trainCarsPerPlayer = 45;
         $this->unusedInitialDestinationsGoToDeckBottom = true;
         $this->unusedAdditionalDestinationsGoToDeckBottom = true;

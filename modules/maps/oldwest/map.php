@@ -22,6 +22,9 @@ class OldWestMap extends Map {
             getAllDestinations(),
         );
 
+        $this->width = 1555;
+        $this->height = 1744;
+
         $this->trainCarsPerPlayer = 40;
         $this->cityMarkers = 3;
         $this->unusedInitialDestinationsGoToDeckBottom = true;

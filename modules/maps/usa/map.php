@@ -22,6 +22,9 @@ class UsaMap extends Map {
             getAllDestinations(),
         );
 
+        $this->width = 1744;
+        $this->height = 1125;
+
         $this->pointsForLongestPath = 10;
         $this->pointsForGlobetrotter = 15;
         $this->expansion = EXPANSION19xx_OPTION; // 0 => base game, 1 => 1910, 2 => mega game, 3 => big cities

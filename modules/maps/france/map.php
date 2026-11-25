@@ -14,6 +14,9 @@ class FranceMap extends Map {
             getAllDestinations(),
         );
 
+        $this->width = 1555;
+        $this->height = 1744;
+
         $this->trainCarsPerPlayer = 40;
         $this->initialTrainCarCardsInHand = 8;
         $this->unusedInitialDestinationsGoToDeckBottom = true;

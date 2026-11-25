@@ -22,6 +22,9 @@ class JapanMap extends Map {
             getAllDestinations(),
         );
 
+        $this->width = 2038;
+        $this->height = 1125;
+
         $this->trainCarsPerPlayer = 20; // trains car tokens per player at the beginning of the game
         $this->unusedInitialDestinationsGoToDeckBottom = true; // Indicates if unpicked destinations cards go back to the bottom of the deck.
         $this->unusedAdditionalDestinationsGoToDeckBottom = true; // Indicates if unpicked destinations cards go back to the bottom of the deck.
