@@ -1,0 +1,7 @@
+#map {
+    background-image: url('../../../img/germany/map.webp');
+}
+
+.train-car-card, .icon.train-car-color {
+    background-image: url('../../../img/germany/train-cards.jpg');
+}

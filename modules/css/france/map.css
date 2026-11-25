@@ -1,5 +1,5 @@
 #map {
-    background-image: url('./map.webp');
+    background-image: url('../../../img/france/map.webp');
 }
 
 #map .track-piece {
@@ -10,11 +10,11 @@
     pointer-events: none;
 }
 
-:is(#map, #remaining-track-pieces) .track-piece[data-length="1"] { --track-piece-width: 60px; background-image: url('./track-pieces-1.webp'); }
-:is(#map, #remaining-track-pieces) .track-piece[data-length="2"] { --track-piece-width: 124.5px; background-image: url('./track-pieces-2.webp'); }
-:is(#map, #remaining-track-pieces) .track-piece[data-length="3"] { --track-piece-width: 184.5px; background-image: url('./track-pieces-3.webp'); }
-:is(#map, #remaining-track-pieces) .track-piece[data-length="4"] { --track-piece-width: 244px; background-image: url('./track-pieces-4.webp'); }
-:is(#map, #remaining-track-pieces) .track-piece[data-length="5"] { --track-piece-width: 304px; background-image: url('./track-pieces-5.webp'); }
+:is(#map, #remaining-track-pieces) .track-piece[data-length="1"] { --track-piece-width: 60px; background-image: url('../../../img/france/track-pieces-1.webp'); }
+:is(#map, #remaining-track-pieces) .track-piece[data-length="2"] { --track-piece-width: 124.5px; background-image: url('../../../img/france/track-pieces-2.webp'); }
+:is(#map, #remaining-track-pieces) .track-piece[data-length="3"] { --track-piece-width: 184.5px; background-image: url('../../../img/france/track-pieces-3.webp'); }
+:is(#map, #remaining-track-pieces) .track-piece[data-length="4"] { --track-piece-width: 244px; background-image: url('../../../img/france/track-pieces-4.webp'); }
+:is(#map, #remaining-track-pieces) .track-piece[data-length="5"] { --track-piece-width: 304px; background-image: url('../../../img/france/track-pieces-5.webp'); }
 
 :is(#map, #remaining-track-pieces) .track-piece[data-color="1"] { background-position: 0 0%; }
 :is(#map, #remaining-track-pieces) .track-piece[data-color="2"] { background-position: 0 calc(100% / 7); }

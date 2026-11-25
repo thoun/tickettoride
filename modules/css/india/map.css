@@ -1,5 +1,5 @@
 #map {
-    background-image: url('./map.webp');
+    background-image: url('../../../img/india/map.webp');
 }
 
 .mandala-count {
@@ -17,6 +17,6 @@
     width: 20px;
     height: 20px;
     display: inline-block;
-    background: url('./mandala-icon.png');
+    background: url('../../../img/india/mandala-icon.png');
     background-size: contain;
 }

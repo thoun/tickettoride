@@ -1,11 +1,11 @@
 #map {
-    background-image: url('./map.webp');
+    background-image: url('../../../img/oldwest/map.webp');
 }
 
 .city-marker {
     width: 48px;
     height: 48px;
-    background-image: url('./city-markers-icons.webp');
+    background-image: url('../../../img/oldwest/city-markers-icons.webp');
     background-size: 600% 100%;
     background-repeat: no-repeat;
 }

@@ -1,9 +1,9 @@
 #map {
-    background-image: url('./map.webp');
+    background-image: url('../../../img/uk/map.webp');
 }
 
 .train-car-card, .icon.train-car-color {
-    background-image: url("./train-cards.jpg");
+    background-image: url("../../../img/uk/train-cards.jpg");
 }
 
 .technology-card {
@@ -11,7 +11,7 @@
     width: 125px;
     height: 80.5px;
     flex: none;
-    background-image: url("./technology-cards.webp");
+    background-image: url("../../../img/uk/technology-cards.webp");
     background-size: 100% 1600%;
     border-radius: 6px;
     box-shadow: 0 0 8px 1px black;

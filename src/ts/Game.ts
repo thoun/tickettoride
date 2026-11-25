@@ -142,7 +142,7 @@ export class Game {
         Object.entries(map.routes).forEach(entry => entry[1].id = Number(entry[0]));
         Object.entries(map.destinations).forEach(typeEntry => Object.entries(typeEntry[1]).forEach(entry => entry[1].id = Number(entry[0])));
 
-        document.getElementById(`score`).insertAdjacentHTML(`beforebegin`, `<link rel="stylesheet" type="text/css" href="${g_gamethemeurl}img/${map.code}/map.css"/>`);
+        document.getElementById(`score`).insertAdjacentHTML(`beforebegin`, `<link rel="stylesheet" type="text/css" href="${g_gamethemeurl}modules/css/${map.code}/map.css"/>`);
 
         this.bga.images.preloadImages([
             `${map.code}/map.webp`,
