@@ -24,3 +24,28 @@
         text-shadow: 0 0 1px var(--game-bga-text-shadow-color-white), 0 0 2px var(--game-bga-text-shadow-color-white), 0 0 3px var(--game-bga-text-shadow-color-white);
     }
 }
+
+#end-game-bonus-cards {
+    display: grid;
+    gap: 6px;
+    margin: 20px 0;
+
+    .bonus-card-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background: #FFFFFF88;
+        color: black;
+    }
+
+    .bonus-card {
+        flex: none;
+        width: var(--bonus-card-row-image-width, 72px);
+        height: var(--bonus-card-row-image-height, 60px);
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}

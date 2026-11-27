@@ -18,6 +18,8 @@ import { BgaAutofit } from "./libs";
 
 const ANIMATION_MS = 500;
 
+type BonusCardType = 'longest-path' | 'globetrotter' | 'most-connected-cities';
+
 export class Game {
     public bga: Bga;
     public gamedatas: TicketToRideGamedatas;
@@ -130,6 +132,7 @@ export class Game {
                     </div>
                 </div>
             </div>
+            ${this.getBonusCardsHtml()}
         `);
         
         const map = this.getMap();
@@ -370,6 +373,17 @@ export class Game {
         return this.gamedatas.isLongestPathBonusActive;
     }
 
+    public getBonusCardDescription(type: BonusCardType): string {
+        switch (type) {
+            case 'longest-path':
+                return _('The player who has the Longest Continuous Path of routes receives this special bonus card and adds 10 points to his score.');
+            case 'globetrotter':
+                return _('The player who completed the most Destination tickets receives this special bonus card and adds ${points} points to his score.').replace('${points}', String(this.getMap().pointsForGlobetrotter ?? 15));
+            case 'most-connected-cities':
+                return _('The player who connected the most cities in one continuous network receives this special bonus card and adds ${points} points to his score.').replace('${points}', String(this.getMap().pointsForMostConnectedCities ?? 10));
+        }
+    }
+
     public setTooltip(id: string, html: string) {
         this.bga.gameui.addTooltipHtml(id, html, this.TOOLTIP_DELAY);
     }
@@ -562,6 +576,33 @@ export class Game {
         }
 
         document.getElementById('map-zoom-wrapper').insertAdjacentHTML('afterend', html);
+    }
+
+    private getBonusCardsHtml(): string {
+        const activeCards: BonusCardType[] = [];
+        if (this.isLongestPathBonusActive()) {
+            activeCards.push('longest-path');
+        }
+        if (this.isGlobetrotterBonusActive()) {
+            activeCards.push('globetrotter');
+        }
+        if (this.getMap().pointsForMostConnectedCities != null) {
+            activeCards.push('most-connected-cities');
+        }
+        if (!activeCards.length) {
+            return '';
+        }
+
+        return `
+            <div id="end-game-bonus-cards">
+                ${activeCards.map(type => `
+                    <div class="bonus-card-row">
+                        <div class="bonus-card ${type}" aria-hidden="true"></div>
+                        <small>${this.getBonusCardDescription(type)}</small>
+                    </div>
+                `).join('')}
+            </div>
+        `;
     }
 
     public getPlayerZoneContentElement(id: number | string): HTMLDivElement {

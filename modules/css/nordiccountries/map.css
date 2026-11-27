@@ -8,6 +8,8 @@
 }
 
 .bonus-card.globetrotter {
+    --bonus-card-row-image-width: 46px;
+    --bonus-card-row-image-height: 72px;
     width: 161px;
     height: 250px;
     background: url('../../../img/nordiccountries/bonus-card-globetrotter.png'); 
