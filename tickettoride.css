@@ -1840,10 +1840,15 @@
   opacity: 0.5;
   cursor: default;
 }
-#auto-pick-form input {
+#auto-pick-form #auto-pick-target {
   display: block;
   width: 80px;
   margin: 16px auto;
+}
+#auto-pick-form .auto-pick-settings {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 #auto-pick-form .auto-pick-actions {
   display: flex;

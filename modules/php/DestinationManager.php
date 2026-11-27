@@ -91,7 +91,11 @@ class DestinationManager {
      * @return Destination[]
      */
     public function pickAdditionalDestinationCards(int $playerId): array {
-		return $this->pickDestinationCards($playerId, $this->game->getMap()->getAdditionalDestinationCardNumber($this->game->getExpansionOption()));
+        $cards = $this->pickDestinationCards($playerId, $this->game->getMap()->getAdditionalDestinationCardNumber($this->game->getExpansionOption()));
+        if ($cards) {
+            $this->game->stopAutoPickForSetting('stopOnNewDestinations');
+        }
+        return $cards;
     }	
 
     /**

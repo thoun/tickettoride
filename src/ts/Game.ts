@@ -236,15 +236,31 @@ export class Game {
     }
 
     private showAutoPickPopin() {
-        const target = this.gamedatas.players[this.getPlayerId()].autoPickTrainCarCards ?? 0;
+        const storageKey = 'TicketToRide-auto-pick';
+        let saved: Partial<{ value: number } & TicketToRideGamedatas['autoPickSettings']> = {};
+        try {
+            saved = JSON.parse(localStorage.getItem(storageKey) ?? '{}') ?? {};
+        } catch {
+            // Use the table settings if browser storage is unavailable or unreadable.
+        }
+
+        const activeTarget = this.gamedatas.players[this.getPlayerId()].autoPickTrainCarCards ?? 0;
+        const target = Number.isInteger(saved.value) && saved.value >= 2 && saved.value <= 50 ? saved.value : activeTarget;
+        const settings = this.gamedatas.autoPickSettings;
+        const stopOnVisibleCard = typeof saved.stopOnVisibleCard === 'boolean' ? saved.stopOnVisibleCard : settings?.stopOnVisibleCard;
+        const stopOnNewDestinations = typeof saved.stopOnNewDestinations === 'boolean' ? saved.stopOnNewDestinations : settings?.stopOnNewDestinations;
         const minimum = Math.max(2, this.trainCarCardCounters[this.getPlayerId()].getValue() + 1);
         this.bga.dialogs.generic(_('Auto-pick train car cards'), `
             <form id="auto-pick-form">
                 <label for="auto-pick-target">${_('Auto-pick cards from the deck until I have at least this many cards or someone changes the map:')}</label>
                 <input id="auto-pick-target" type="number" min="${minimum}" max="50" step="1" required value="${target || ''}">
+                <div class="auto-pick-settings">
+                    <label><input id="auto-pick-stop-on-visible-card" type="checkbox" ${stopOnVisibleCard ? 'checked' : ''}> ${_('Stop if a player picks a visible card')}</label>
+                    <label><input id="auto-pick-stop-on-new-destinations" type="checkbox" ${stopOnNewDestinations ? 'checked' : ''}> ${_('Stop if a player picks new destinations')}</label>
+                </div>
                 <div class="auto-pick-actions">
                     <button type="submit" class="bgabutton bgabutton_blue">${_('Confirm')}</button>
-                    <button type="button" id="auto-pick-disable" class="bgabutton bgabutton_gray" ${target === 0 ? 'disabled' : ''}>${_('Disable')}</button>
+                    <button type="button" id="auto-pick-disable" class="bgabutton bgabutton_gray" ${activeTarget === 0 ? 'disabled' : ''}>${_('Disable')}</button>
                     <button type="button" id="auto-pick-cancel" class="bgabutton bgabutton_gray">${_('Cancel')}</button>
                 </div>
             </form>
@@ -253,7 +269,19 @@ export class Game {
             beforeShow: dialog => {
                 const form = document.getElementById('auto-pick-form') as HTMLFormElement;
                 const save = (value: number) => {
-                    this.bga.actions.performAction('actSetAutoPickTrainCarCards', { value }, { checkAction: false })?.then(() => dialog.destroy());
+                    const settings = {
+                        stopOnVisibleCard: (document.getElementById('auto-pick-stop-on-visible-card') as HTMLInputElement).checked,
+                        stopOnNewDestinations: (document.getElementById('auto-pick-stop-on-new-destinations') as HTMLInputElement).checked,
+                    };
+                    this.bga.actions.performAction('actSetAutoPickTrainCarCards', { value, ...settings }, { checkAction: false })?.then(() => {
+                        this.gamedatas.autoPickSettings = settings;
+                        try {
+                            localStorage.setItem(storageKey, JSON.stringify({ value: value || target || undefined, ...settings }));
+                        } catch {
+                            // The table settings were saved even if browser storage is unavailable.
+                        }
+                        dialog.destroy();
+                    });
                 };
                 form.addEventListener('submit', event => {
                     event.preventDefault();

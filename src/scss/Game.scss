@@ -77,10 +77,16 @@ $playerColors: "0056aa", "41a62a", "af0ac2", "e3001a", "ffed00", "ffffff";
         cursor: default;
     }
 
-    input {
+    #auto-pick-target {
         display: block;
         width: 80px;
         margin: 16px auto;
+    }
+
+    .auto-pick-settings {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 16px;
     }
 
     .auto-pick-actions {

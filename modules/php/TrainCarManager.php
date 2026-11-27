@@ -157,6 +157,7 @@ class TrainCarManager {
         $this->placeNewTrainCarCardOnTable($spot);
 
         $this->checkTooMuchLocomotives();
+        $this->game->stopAutoPickForSetting('stopOnVisibleCard');
 
         return $card;
     }

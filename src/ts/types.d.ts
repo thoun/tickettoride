@@ -174,6 +174,10 @@ interface TicketToRideGamedatas extends Gamedatas<TicketToRidePlayer> {
     handTrainCars: TrainCar[];
     handDestinations: Destination[];
     completedDestinations: Destination[];
+    autoPickSettings?: {
+        stopOnVisibleCard: boolean;
+        stopOnNewDestinations: boolean;
+    };
 
     // counters
     trainCarDeckCount: number;

@@ -271,6 +271,9 @@ class Game extends Table {
         $result['handTrainCars'] = $this->trainCarManager->getPlayerHand($currentPlayerId);
         $result['handDestinations'] = $this->destinationManager->getPlayerHand($currentPlayerId);
         $result['completedDestinations'] = $this->destinationManager->getCompletedDestinations($currentPlayerId);
+        if (isset($result['players'][$currentPlayerId])) {
+            $result['autoPickSettings'] = $this->getAutoPickSettings($currentPlayerId);
+        }
 
         // share informations (for player panels)
         foreach ($result['players'] as $playerId => &$player) {
@@ -333,8 +336,20 @@ class Game extends Table {
         return $result;
     }
 
+    private function getAutoPickSettings(int $playerId): array {
+        return $this->bga->globals->get("auto-pick-settings-$playerId", []) + [
+            'stopOnVisibleCard' => false,
+            'stopOnNewDestinations' => false,
+        ];
+    }
+
     #[CheckAction(false)]
-    public function actSetAutoPickTrainCarCards(int $value, int $currentPlayerId): void {
+    public function actSetAutoPickTrainCarCards(
+        int $value,
+        int $currentPlayerId,
+        ?bool $stopOnVisibleCard = null,
+        ?bool $stopOnNewDestinations = null,
+    ): void {
         if (!in_array($currentPlayerId, $this->getPlayersIds())) {
             throw new UserException('Only players can change auto-pick.');
         }
@@ -343,6 +358,13 @@ class Game extends Table {
         }
         if ($value > 0 && $value <= $this->trainCarManager->getPlayerHandCount($currentPlayerId)) {
             throw new UserException(clienttranslate('Choose a number greater than the number of Train Car cards in your hand.'));
+        }
+        if ($stopOnVisibleCard !== null || $stopOnNewDestinations !== null) {
+            $settings = $this->getAutoPickSettings($currentPlayerId);
+            $this->bga->globals->set("auto-pick-settings-$currentPlayerId", [
+                'stopOnVisibleCard' => $stopOnVisibleCard ?? $settings['stopOnVisibleCard'],
+                'stopOnNewDestinations' => $stopOnNewDestinations ?? $settings['stopOnNewDestinations'],
+            ]);
         }
         $this->autoPickTrainCarCards->set($currentPlayerId, $value);
         if ($value > 0 && $this->gamestate->getCurrentMainStateId() === ST_PLAYER_CHOOSE_ACTION
@@ -379,6 +401,14 @@ class Game extends Table {
     public function resetAutoPick(): void {
         if ($this->autoPickTrainCarCards->getMax() > 0) {
             $this->autoPickTrainCarCards->setAll(0);
+        }
+    }
+
+    public function stopAutoPickForSetting(string $setting): void {
+        foreach ($this->autoPickTrainCarCards->getAll() as $playerId => $target) {
+            if ($target > 0 && $this->getAutoPickSettings($playerId)[$setting]) {
+                $this->autoPickTrainCarCards->set($playerId, 0);
+            }
         }
     }
 
