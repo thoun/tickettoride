@@ -6,7 +6,7 @@ import { setupTrainCarCardDiv } from "../stock-utils";
  * Selection of new train cars.
  */ 
 export class VisibleCardSpot {
-    private card: TrainCar | null;
+    private card: TrainCarReference | null;
     private spotDiv: HTMLDivElement;
 
     /**
@@ -36,7 +36,7 @@ export class VisibleCardSpot {
     /**
      * Set new visible cards.
      */ 
-    public setNewCardOnTable(card: TrainCar | null, fromDeck: boolean) {
+    public setNewCardOnTable(card: TrainCarReference | null, fromDeck: boolean) {
         if (this.card) {
             const oldCardDiv = this.getCardDiv();
             if (oldCardDiv?.closest(`#visible-train-cards-stock${this.spotNumber}`)) {
@@ -83,7 +83,7 @@ export class VisibleCardSpot {
     /**
      * Create the card in the spot.
      */ 
-    private createCard(card: Card) {
+    private createCard(card: TrainCarReference) {
         this.spotDiv.insertAdjacentHTML('beforeend', `
             <div id="train-car-card-${card.id}" class="train-car-card" data-color="${this.card.type}"></div>
         `);

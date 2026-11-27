@@ -10,6 +10,7 @@ use Bga\GameFramework\UserException;
 use Bga\GameFrameworkPrototype\Helpers\Arrays;
 use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\TunnelAttempt;
+use Bga\Games\TicketToRide\TrainCarManager;
 
 class ChooseAction extends GameState {
     public function __construct(protected Game $game)
@@ -288,7 +289,7 @@ class ChooseAction extends GameState {
             'player_name' => $this->game->getPlayerNameById($activePlayerId),
             'type' => $type,
             'remainingCount' => $remainingTechnologyCards[$type],
-            'removeCards' => $cardsToRemove,
+            'removeCards' => TrainCarManager::getTrainCarIdReferences($cardsToRemove),
             'colors' => array_map(fn($card) => $card->type, $cardsToRemove),
         ]);
         return self::class;
@@ -454,7 +455,7 @@ class ChooseAction extends GameState {
                 $this->notify->all($extraCards > 0 ? 'log' : 'freeTunnel', clienttranslate('${extraCards} extra cards over the ${pickedCards} train car cards revealed from the deck are needed to claim the route'), [
                     'pickedCards' => $pickedCardCount,
                     'extraCards' => $extraCards,
-                    'tunnelCards' => $tunnelCards,
+                    'tunnelCards' => array_map(fn($card) => ['type' => $card->type], $tunnelCards),
                 ]);
                 
                 if ($extraCards > 0) { // if the player can't afford, we still ask to hide the fact he can't

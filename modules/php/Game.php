@@ -481,7 +481,7 @@ class Game extends Table {
             'from' => $this->getCityName($route->from),
             'to' => $this->getCityName($route->to),
             'number' => $cardCost,
-            'removeCards' => $cardsToRemove,
+            'removeCards' => TrainCarManager::getTrainCarIdReferences($cardsToRemove),
             'colors' => array_map(fn($card) => $card->type, $cardsToRemove),
             'remainingTrainCars' => $this->getRemainingTrainCarsCount($playerId),
             'shifted' => $shifted,

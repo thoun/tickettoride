@@ -85,7 +85,8 @@ namespace {
             [$public, $private] = $events;
             check($public['recipient'] === 'all' && $private['recipient'] === 7, 'Wrong notification recipients');
             check(!isset($public['args']['cards']) && !isset($public['args']['colors']), 'Public notification reveals cards');
-            check(array_map(fn($card) => $card->id, $private['args']['cards']) === $expected, 'Private cards mismatch');
+            $expectedCards = array_map(fn($id) => ['id' => $id, 'type' => $id % 9], $expected);
+            check($private['args']['cards'] === $expectedCards, 'Private card payload mismatch');
             foreach ($events as $event) {
                 check($event['args']['origin'] === 0 && $event['args']['number'] === count($expected)
                     && $event['args']['count'] === count($expected), 'Wrong notification draw data');

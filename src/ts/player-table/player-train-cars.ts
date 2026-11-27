@@ -26,7 +26,7 @@ export class PlayerTrainCars {
     /** 
      * Add train cars to player's hand.
      */ 
-    public addTrainCars(trainCars: TrainCar[], from?: HTMLElement) {
+    public addTrainCars(trainCars: TrainCarReference[], from?: HTMLElement) {
         trainCars.forEach(trainCar => {
             const group = this.getGroup(trainCar.type);
 
@@ -83,7 +83,7 @@ export class PlayerTrainCars {
     /** 
      * Remove train cars from player's hand.
      */ 
-    public removeCards(removeCards: TrainCar[]) {
+    public removeCards(removeCards: TrainCarIdReference[]) {
         removeCards.forEach(card => {
             const div = document.getElementById(`train-car-card-${card.id}`);
             if (div) {

@@ -72,7 +72,7 @@ class BuildingManager {
             'cityId' => $cityId,
             'city_name' => $this->game->getCityName($cityId),
             'remainingCityMarkers' => $this->getRemainingCityMarkers($playerId),
-            'removeCards' => $cardsToRemove,
+            'removeCards' => TrainCarManager::getTrainCarIdReferences($cardsToRemove),
             'colors' => array_map(fn($card) => $card->type, $cardsToRemove),
         ]);
         $this->game->trainCarManager->checkVisibleTrainCarCards();
@@ -212,7 +212,7 @@ class BuildingManager {
             'cityId' => $cityId,
             'city_name' => $this->game->getCityName($cityId),
             'number' => $cardCost,
-            'removeCards' => $cardsToRemove,
+            'removeCards' => TrainCarManager::getTrainCarIdReferences($cardsToRemove),
             'colors' => array_map(fn($card) => $card->type, $cardsToRemove),
         ]);
 

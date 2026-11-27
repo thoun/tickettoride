@@ -114,7 +114,7 @@ class TrainCarManager {
             'number' => $number,
             'count' => $number,
             'remainingTrainCarsInDeck' => $this->getRemainingTrainCarCardsInDeck(),
-            'cards' => $cards,
+            'cards' => array_map(fn(TrainCar $card) => $this->getTrainCarReference($card), $cards),
             'colors' => array_map(fn($card) => $card->type, $cards),
             'origin' => 0, // 0 means hidden
         ]);
@@ -149,7 +149,7 @@ class TrainCarManager {
             'player_name' => $this->game->getPlayerNameById($playerId),
             'number' => 1,
             'remainingTrainCarsInDeck' => $this->getRemainingTrainCarCardsInDeck(),
-            'cards' => [$card],
+            'cards' => [$this->getTrainCarReference($card)],
             'color' => $card->type,
             'origin' => $spot,
         ]);
@@ -159,6 +159,15 @@ class TrainCarManager {
         $this->checkTooMuchLocomotives();
 
         return $card;
+    }
+
+    private function getTrainCarReference(?TrainCar $card): ?array {
+        return $card === null ? null : ['id' => $card->id, 'type' => $card->type];
+    }
+
+    /** @return array<array{id: int}> */
+    public static function getTrainCarIdReferences(array $cards): array {
+        return array_map(fn(TrainCar $card) => ['id' => $card->id], $cards);
     }
 
     /**
@@ -222,8 +231,8 @@ class TrainCarManager {
 
         if (count($cards) > 0) {
             $this->game->notify->all('newCardsOnTable', '', [
-                'cards' => $cards,
-                'spotsCards' => $spots,
+                'cards' => array_map(fn(TrainCar $card) => $this->getTrainCarReference($card), $cards),
+                'spotsCards' => array_map(fn(?TrainCar $card) => $this->getTrainCarReference($card), $spots),
                 'remainingTrainCarsInDeck' => $this->getRemainingTrainCarCardsInDeck(),
                 'locomotiveRefill' => true,
             ]);
@@ -237,10 +246,11 @@ class TrainCarManager {
      */
     private function placeNewTrainCarCardOnTable(int $spot) {
         $card = $this->getTrainCarFromDb($this->trainCars->pickCardForLocation('deck', 'table', $spot));
+        $cardReference = $this->getTrainCarReference($card);
 
         $this->game->notify->all('newCardsOnTable', '', [
-            'cards' => [$card],
-            'spotsCards' => [$spot => $card],
+            'cards' => [$cardReference],
+            'spotsCards' => [$spot => $cardReference],
             'remainingTrainCarsInDeck' => $this->getRemainingTrainCarCardsInDeck(),
             'locomotiveRefill' => false,
         ]);
@@ -257,7 +267,7 @@ class TrainCarManager {
                     if ($newCard !== null) {
                         $cards[] = $newCard;
                     }
-                    $spots[$i] = $newCard;
+                    $spots[$i] = $this->getTrainCarReference($newCard);
                 }
             }
             if (count($spots) > 0) {

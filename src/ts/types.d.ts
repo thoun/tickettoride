@@ -9,6 +9,10 @@ interface Card {
 interface TrainCar extends Card {
 }
 
+type TrainCarReference = Pick<TrainCar, 'id' | 'type'>;
+type TrainCarIdReference = Pick<TrainCar, 'id'>;
+type TrainCarColorReference = Pick<TrainCar, 'type'>;
+
 interface Destination extends Card {
     from: number;
     to: number | number[];
@@ -70,7 +74,7 @@ interface PlacedCityMarker {
 
 interface NotifCityMarkerPlacedArgs extends PlacedCityMarker {
     remainingCityMarkers: number;
-    removeCards?: TrainCar[];
+    removeCards?: TrainCarIdReference[];
 }
 
 interface MapSpecificData {
@@ -226,12 +230,13 @@ interface NotifTrainCarsPickedArgs {
     count: number;
     number: number;
     remainingTrainCarsInDeck: number;
-    cards?: TrainCar[];
+    cards?: TrainCarReference[];
     origin: number; // 0 for hidden, else spot number
 }
 
 interface NotifNewCardsOnTableArgs {
-    spotsCards: { [spot: number]: TrainCar | null };
+    cards?: (TrainCarReference | null)[];
+    spotsCards: { [spot: number]: TrainCarReference | null };
     remainingTrainCarsInDeck: number;
     locomotiveRefill: boolean;
 }
@@ -240,7 +245,7 @@ interface NotifClaimedRouteArgs {
     returnedTrackPiece?: {color: number; length: number; remainingCount: number} | null;
     playerId: number;
     routeId: number;
-    removeCards: TrainCar[];
+    removeCards: TrainCarIdReference[];
     remainingTrainCars: number;
     shifted?: boolean;
     shiftIndex?: number;
@@ -270,7 +275,7 @@ interface NotifTechnologyCardBoughtArgs {
     playerId: number;
     type: number;
     remainingCount: number;
-    removeCards: TrainCar[];
+    removeCards: TrainCarIdReference[];
 }
 
 interface NotifTechnologyCardsExpiredArgs {
@@ -286,7 +291,7 @@ interface NotifAddMountainTrainsArgs {
 interface NotifBuiltStationArgs {
     playerId: number;
     cityId: number;
-    removeCards: TrainCar[];
+    removeCards: TrainCarIdReference[];
 }
 
 interface NotifDestinationCompletedArgs {
@@ -299,7 +304,7 @@ interface NotifDestinationCompletedArgs {
 }
 
 interface NotifFreeTunnelArgs {
-    tunnelCards: TrainCar[];
+    tunnelCards: TrainCarColorReference[];
 }
 
 interface NotifBestScoreArgs {

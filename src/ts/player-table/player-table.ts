@@ -56,11 +56,11 @@ export class PlayerTable {
         this.playerDestinations.markDestinationComplete(destination, destinationRoutes, stationCityIds);
     }
     
-    public addTrainCars(trainCars: TrainCar[], from?: HTMLElement) {
+    public addTrainCars(trainCars: TrainCarReference[], from?: HTMLElement) {
         this.playerTrainCars.addTrainCars(trainCars, from);
     }
     
-    public removeCards(removeCards: TrainCar[]) {
+    public removeCards(removeCards: TrainCarIdReference[]) {
         this.playerTrainCars.removeCards(removeCards);
     }
 

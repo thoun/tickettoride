@@ -170,7 +170,7 @@ export class TrainCarSelection {
     /**
      * Set new visible cards.
      */ 
-    public setNewCardsOnTable(spotsCards: { [spot: number]: TrainCar | null }, fromDeck: boolean) {
+    public setNewCardsOnTable(spotsCards: { [spot: number]: TrainCarReference | null }, fromDeck: boolean) {
         Object.keys(spotsCards).forEach(spot => {
             const card = spotsCards[spot];
             this.visibleCardsSpots[spot].setNewCardOnTable(card, fromDeck);
@@ -270,7 +270,7 @@ export class TrainCarSelection {
     /** 
      * Show the 3 cards drawn for the tunnel claim. Clear them if called with empty array.
      */ 
-     public showTunnelCards(tunnelCards: TrainCar[]) {
+     public showTunnelCards(tunnelCards: TrainCarColorReference[]) {
         if (tunnelCards?.length) {
             document.getElementById('train-car-deck-hidden-pile').insertAdjacentHTML('beforeend', `<div id="tunnel-cards"></div>`);
             tunnelCards.forEach((card, index) => {
