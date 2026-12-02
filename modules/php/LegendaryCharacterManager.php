@@ -21,7 +21,7 @@ class LegendaryCharacterManager {
     }
 
     public function isActive(): bool {
-        return $this->game->tableOptions->get(LEGENDARY_CHARACTERS_EXPANSION_OPTION) === 1;
+        return ($this->game->bga->tableOptions->get(LEGENDARY_CHARACTERS_EXPANSION_OPTION) ?? 0) === 1;
     }
 
     public function getAllCharacters(): array {
@@ -47,7 +47,7 @@ class LegendaryCharacterManager {
     }
 
     public function allPlayersHaveCharacter(): bool {
-        return $this->game->getUniqueIntValueFromDB("SELECT COUNT(*) FROM `player` WHERE `player_legendary_character` IS NULL") === 0;
+        return (int) $this->game->getUniqueValueFromDB("SELECT COUNT(*) FROM `player` WHERE `player_legendary_character` IS NULL") === 0;
     }
 
     public function getPlayerCharacter(int $playerId): ?int {

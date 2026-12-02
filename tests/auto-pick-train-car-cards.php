@@ -2,7 +2,8 @@
 
 namespace Bga\GameFramework\States {
     class GameState {
-        public function __construct(object $game, mixed ...$options) {}
+        protected object $bga;
+        public function __construct(object $game, mixed ...$options) { $this->bga = $game->bga; }
     }
 }
 namespace Bga\GameFramework {
@@ -10,11 +11,28 @@ namespace Bga\GameFramework {
 }
 namespace Bga\Games\TicketToRide {
     class Game {
+        public object $bga;
         public object $autoPickTrainCarCards;
         public object $trainCarManager;
         public object $legendaryCharacterManager;
         public array $stats = [];
         public function __construct(int $target, int $hand, int $deck, public int $maxDraw = 2, public bool $trackPieces = false) {
+            $this->bga = (object)[
+                'tableStats' => new class($this) {
+                    public function __construct(private Game $game) {}
+                    public function inc(string $name, int $number): void {
+                        $key = $name.':table';
+                        $this->game->stats[$key] = ($this->game->stats[$key] ?? 0) + $number;
+                    }
+                },
+                'playerStats' => new class($this) {
+                    public function __construct(private Game $game) {}
+                    public function inc(string $name, int $number, int $id): void {
+                        $key = $name.':'.$id;
+                        $this->game->stats[$key] = ($this->game->stats[$key] ?? 0) + $number;
+                    }
+                },
+            ];
             $this->autoPickTrainCarCards = new class($target) {
                 public function __construct(public int $value) {}
                 public function get(int $id): int { return $this->value; }
@@ -39,10 +57,6 @@ namespace Bga\Games\TicketToRide {
         }
         public function getMap(): object {
             return (object)['useTechnologyCards' => false, 'useTrackBedPieces' => $this->trackPieces];
-        }
-        public function incStat(int $number, string $name, ?int $id = null): void {
-            $key = $name.':'.($id ?? 'table');
-            $this->stats[$key] = ($this->stats[$key] ?? 0) + $number;
         }
     }
 }
@@ -77,8 +91,12 @@ namespace {
         if ($game->trainCarManager->draws !== $draws || $game->autoPickTrainCarCards->value !== $remainingTarget || $next !== $expectedNext) {
             throw new \RuntimeException('Unexpected auto-pick result for '.json_encode([$target, $hand, $deck, $maximum, $trackPieces]));
         }
-        if ($draws && ($game->stats['collectedHiddenTrainCarCards:42'] ?? 0) !== array_sum($draws)) {
-            throw new \RuntimeException('Auto-pick must update normal draw statistics.');
+        foreach (['collectedTrainCarCards', 'collectedHiddenTrainCarCards'] as $stat) {
+            foreach (['table', 42] as $scope) {
+                if (($game->stats["$stat:$scope"] ?? 0) !== array_sum($draws)) {
+                    throw new \RuntimeException('Auto-pick must update normal draw statistics.');
+                }
+            }
         }
     }
     echo "Auto-pick train car cards passed.\n";

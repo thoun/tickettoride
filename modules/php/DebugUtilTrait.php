@@ -35,13 +35,13 @@ trait DebugUtilTrait {
 
         //$this->debug_SetRemainingTrainCarDeck(1);
 
-        //$this->DbQuery("update `traincar` set card_location='hand', card_location_arg=2343492 WHERE `card_type` LIKE '0'");
+        //$this->bga->db->execute("update `traincar` set card_location='hand', card_location_arg=:player_id WHERE `card_type` LIKE '0'", ['player_id' => 2343492]);
 
         //$this->gamestate->changeActivePlayer(2343492);
     }
 
     function debug_allLocos(int $playerId) {
-        $this->DbQuery("update `traincar` set card_location = 'hand', card_location_arg = $playerId WHERE `card_type` LIKE '0'");
+        $this->bga->db->execute("UPDATE `traincar` SET card_location = 'hand', card_location_arg = :player_id WHERE `card_type` LIKE '0'", ['player_id' => $playerId]);
     }
 
     function debug_SetDestinationInHand(int $cardType, int $playerId) {
@@ -82,7 +82,7 @@ trait DebugUtilTrait {
     }
 
     function debug_ClaimRoute(int $playerId, int $routeId) {
-        $this->DbQuery("INSERT INTO `claimed_routes` (`route_id`, `player_id`) VALUES ($routeId, $playerId)");
+        $this->bga->db->execute('INSERT INTO `claimed_routes` (`route_id`, `player_id`) VALUES (:route_id, :player_id)', ['route_id' => $routeId, 'player_id' => $playerId]);
 
         $route = $this->getMap()->routes[$routeId];
         $points = $this->getMap()->routePoints[$route->number];

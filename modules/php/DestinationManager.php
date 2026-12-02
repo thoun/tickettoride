@@ -167,8 +167,15 @@ class DestinationManager {
             throw new UserException("You must keep at least $minimum cards.");
         }
 
-        if (count($ids) > 0 && $this->game->getUniqueIntValueFromDB("SELECT count(*) FROM destination WHERE `card_location` != 'pick$playerId' AND `card_id` in (".implode(', ', $ids).")") > 0) {
-            throw new UserException("Selected cards are not available.");
+        if ($ids !== []) {
+            $placeholders = implode(', ', array_fill(0, count($ids), '?'));
+            $unavailable = $this->bga->db->getValue(
+                "SELECT COUNT(*) FROM destination WHERE `card_location` != ? AND `card_id` IN ($placeholders)",
+                ["pick$playerId", ...array_values($ids)],
+            );
+            if ((int) $unavailable > 0) {
+                throw new UserException("Selected cards are not available.");
+            }
         }
 
         $destinationCards = $this->getDestinationsFromDb($this->destinations->getCards($ids));
@@ -190,7 +197,10 @@ class DestinationManager {
             if ($toDeckBottom) {
                 $this->destinations->shuffle("pick$playerId");
                 // we put remaining cards in pick at the bottom of the deck
-                $this->game->DbQuery("UPDATE destination SET `card_location_arg` = card_location_arg + $remainingCardsInPick WHERE `card_location` = 'deck'");
+                $this->bga->db->execute(
+                    "UPDATE destination SET `card_location_arg` = card_location_arg + :card_count WHERE `card_location` = 'deck'",
+                    ['card_count' => $remainingCardsInPick],
+                );
                 $this->destinations->moveAllCardsInLocationKeepOrder("pick$playerId", 'deck');
             } else {
                 // we discard remaining cards in pick
@@ -255,18 +265,16 @@ class DestinationManager {
      * @return int[]
      */
     public function getCompletedDestinationsIds(int $playerId): array {
-        $sql = "SELECT `card_id` FROM `destination` WHERE `card_location` = 'hand' AND `card_location_arg` = $playerId AND  `completed` = 1";
-        $dbResults = $this->game->getCollectionFromDB($sql);
-        return array_map(fn($dbResult) => intval($dbResult['card_id']), array_values($dbResults));
+        $sql = "SELECT `card_id` FROM `destination` WHERE `card_location` = 'hand' AND `card_location_arg` = :player_id AND `completed` = 1";
+        return array_map('intval', $this->bga->db->getSingleValueList($sql, ['player_id' => $playerId]));
     }
 
     /**
      * @return int[]
      */
     private function getUncompletedDestinationsIds(int $playerId): array {
-        $sql = "SELECT `card_id` FROM `destination` WHERE `card_location` = 'hand' AND `card_location_arg` = $playerId AND  `completed` = 0";
-        $dbResults = $this->game->getCollectionFromDB($sql);
-        return array_map(fn($dbResult) => intval($dbResult['card_id']), array_values($dbResults));
+        $sql = "SELECT `card_id` FROM `destination` WHERE `card_location` = 'hand' AND `card_location_arg` = :player_id AND `completed` = 0";
+        return array_map('intval', $this->bga->db->getSingleValueList($sql, ['player_id' => $playerId]));
     }
 
     function checkCompletedDestinations(int $playerId) {
@@ -284,7 +292,7 @@ class DestinationManager {
     }
 
     function markCompletedDestination(int $playerId, object $destination, array $destinationRoutes, array $stations = []) {
-        $this->game->DbQuery("UPDATE `destination` SET `completed` = 1 where `card_id` = $destination->id");
+        $this->bga->db->execute('UPDATE `destination` SET `completed` = 1 WHERE `card_id` = :card_id', ['card_id' => $destination->id]);
 
         $message = count($stations) > 0 ?
             clienttranslate('${you} completed a new destination : ${from} - ${to} using station(s) : ${city_name}') :

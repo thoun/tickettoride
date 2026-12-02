@@ -17,8 +17,8 @@ class NextPlayer extends GameState {
     }
 
     function onEnteringState(int $activePlayerId) {
-        $this->game->incStat(1, 'turnsNumber');
-        $this->game->incStat(1, 'turnsNumber', $activePlayerId);
+        $this->bga->tableStats->inc('turnsNumber', 1);
+        $this->bga->playerStats->inc('turnsNumber', 1, $activePlayerId);
 
         $this->game->legendaryCharacterManager->onEndTurn();
         if ($this->game->getMap()->useTechnologyCards) {

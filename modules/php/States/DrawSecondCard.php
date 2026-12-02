@@ -33,10 +33,10 @@ class DrawSecondCard extends GameState {
     public function actDrawSecondDeckCard(int $activePlayerId) {
         $this->game->trainCarManager->drawTrainCarCardsFromDeck($activePlayerId, 1, true);
 
-        $this->game->incStat(1, 'collectedTrainCarCards');
-        $this->game->incStat(1, 'collectedTrainCarCards', $activePlayerId);
-        $this->game->incStat(1, 'collectedHiddenTrainCarCards');
-        $this->game->incStat(1, 'collectedHiddenTrainCarCards', $activePlayerId);
+        $this->bga->tableStats->inc('collectedTrainCarCards', 1);
+        $this->bga->playerStats->inc('collectedTrainCarCards', 1, $activePlayerId);
+        $this->bga->tableStats->inc('collectedHiddenTrainCarCards', 1);
+        $this->bga->playerStats->inc('collectedHiddenTrainCarCards', 1, $activePlayerId);
 
        return $this->game->getMap()->useTrackBedPieces ? PlaceTrackPiece::class : NextPlayer::class;
     }
@@ -45,13 +45,13 @@ class DrawSecondCard extends GameState {
     public function actDrawSecondTableCard(int $id, int $activePlayerId) {
         $card = $this->game->trainCarManager->drawTrainCarCardsFromTable($activePlayerId, $id, true);
 
-        $this->game->incStat(1, 'collectedTrainCarCards');
-        $this->game->incStat(1, 'collectedTrainCarCards', $activePlayerId);
-        $this->game->incStat(1, 'collectedVisibleTrainCarCards');
-        $this->game->incStat(1, 'collectedVisibleTrainCarCards', $activePlayerId);
+        $this->bga->tableStats->inc('collectedTrainCarCards', 1);
+        $this->bga->playerStats->inc('collectedTrainCarCards', 1, $activePlayerId);
+        $this->bga->tableStats->inc('collectedVisibleTrainCarCards', 1);
+        $this->bga->playerStats->inc('collectedVisibleTrainCarCards', 1, $activePlayerId);
         if ($card->type == 0) {
-            $this->game->incStat(1, 'collectedVisibleLocomotives');
-            $this->game->incStat(1, 'collectedVisibleLocomotives', $activePlayerId);
+            $this->bga->tableStats->inc('collectedVisibleLocomotives', 1);
+            $this->bga->playerStats->inc('collectedVisibleLocomotives', 1, $activePlayerId);
         }
 
         return $this->game->getMap()->useTrackBedPieces ? PlaceTrackPiece::class : NextPlayer::class;

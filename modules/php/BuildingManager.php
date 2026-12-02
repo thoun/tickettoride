@@ -64,7 +64,10 @@ class BuildingManager {
         }
 
         $this->game->trainCarManager->trainCars->moveCards(array_map(fn($card) => $card->id, $cardsToRemove), 'discard');
-        $this->game->DbQuery("INSERT INTO `placed_buildings` (`city_id`, `player_id`, `building_type`) VALUES ($cityId, $playerId, ".CITY_MARKER.")");
+        $this->bga->db->execute(
+            'INSERT INTO `placed_buildings` (`city_id`, `player_id`, `building_type`) VALUES (:city_id, :player_id, :building_type)',
+            ['city_id' => $cityId, 'player_id' => $playerId, 'building_type' => CITY_MARKER],
+        );
         $this->game->resetAutoPick();
         $this->bga->notify->all('cityMarkerPlaced', clienttranslate('${player_name} places a City Marker in ${city_name} with these Train Car cards: ${colors}'), [
             'playerId' => $playerId,
@@ -105,7 +108,10 @@ class BuildingManager {
             throw new UserException('This city is not available.');
         }
 
-        $this->game->DbQuery("INSERT INTO `placed_buildings` (`city_id`, `player_id`, `building_type`) VALUES ($cityId, $playerId, ".CITY_MARKER.")");
+        $this->bga->db->execute(
+            'INSERT INTO `placed_buildings` (`city_id`, `player_id`, `building_type`) VALUES (:city_id, :player_id, :building_type)',
+            ['city_id' => $cityId, 'player_id' => $playerId, 'building_type' => CITY_MARKER],
+        );
         $this->game->resetAutoPick();
         $this->bga->notify->all('cityMarkerPlaced', clienttranslate('${player_name} chooses ${city_name} as their starting city'), [
             'playerId' => $playerId,
@@ -123,13 +129,16 @@ class BuildingManager {
      */
     function getPlacedBuildings(?int $playerId = null, ?int $buildingType = null): array {
         $sql = "SELECT `city_id`, `player_id`, `building_type` FROM `placed_buildings` ";
+        $params = [];
         if ($playerId !== null) {
-            $sql .= "WHERE `player_id` = $playerId ";
+            $sql .= 'WHERE `player_id` = :player_id ';
+            $params['player_id'] = $playerId;
         }
         if ($buildingType !== null) {
-            $sql .= ($playerId !== null ? 'AND' : 'WHERE')." `building_type` = $buildingType ";
+            $sql .= ($playerId !== null ? 'AND' : 'WHERE').' `building_type` = :building_type';
+            $params['building_type'] = $buildingType;
         }
-        $dbResults = $this->game->getCollectionFromDB($sql);
+        $dbResults = $this->bga->db->getCollection($sql, $params);
         return Arrays::map(array_values($dbResults), fn($dbResult) => new PlacedBuilding($dbResult));
     }
 
@@ -203,7 +212,10 @@ class BuildingManager {
         $this->game->trainCarManager->trainCars->moveCards(array_map(fn($card) => $card->id, $cardsToRemove), 'discard');
 
         // save built station
-        $this->game->DbQuery("INSERT INTO `placed_buildings` (`city_id`, `player_id`, `building_type`) VALUES ($cityId, $playerId, ".STATION.")");
+        $this->bga->db->execute(
+            'INSERT INTO `placed_buildings` (`city_id`, `player_id`, `building_type`) VALUES (:city_id, :player_id, :building_type)',
+            ['city_id' => $cityId, 'player_id' => $playerId, 'building_type' => STATION],
+        );
         $this->game->resetAutoPick();
 
         $this->bga->notify->all('builtStation', clienttranslate('${player_name} builds a Train Station on ${city_name} with ${number} train car(s) : ${colors}'), [

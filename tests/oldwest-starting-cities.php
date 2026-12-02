@@ -5,7 +5,34 @@ namespace Bga\GameFramework {
     class StateType { const ACTIVE_PLAYER = 1; const PRIVATE = 2; }
     class Bga {
         public object $notify;
-        public function __construct() {
+        public object $tableOptions;
+        public object $db;
+        public function __construct(\Bga\Games\TicketToRide\Game $game) {
+            $this->tableOptions = new class { public function get(int $optionId): ?int { return null; } };
+            $this->db = new class($game) {
+                public function __construct(private \Bga\Games\TicketToRide\Game $game) {}
+                public function getCollection(string $sql, array $params): array {
+                    preg_match_all('/`(player_id|building_type)` = :\1\b/', $sql, $matches);
+                    if ($matches[1] !== array_keys($params)) {
+                        throw new \RuntimeException('Unexpected database filters: '.$sql);
+                    }
+                    return array_filter($this->game->buildings, function(array $row) use ($params): bool {
+                        foreach ($params as $field => $value) {
+                            if ($row[$field] !== $value) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    });
+                }
+                public function execute(string $sql, array $params): void {
+                    if (!str_contains($sql, 'VALUES (:city_id, :player_id, :building_type)')) {
+                        throw new \RuntimeException('Unexpected database mutation: '.$sql);
+                    }
+                    ['city_id' => $cityId, 'player_id' => $playerId, 'building_type' => $type] = $params;
+                    $this->game->buildings[$cityId] = ['city_id' => $cityId, 'player_id' => $playerId, 'building_type' => $type];
+                }
+            };
             $this->notify = new class {
                 public array $notifications = [];
                 public function all(string $name, string $message, array $args): void {
@@ -31,7 +58,7 @@ namespace Bga\Games\TicketToRide {
         public int $activeIndex = 0;
         public array $extraTime = [];
         public function __construct(private object $map, private array $players) {
-            $this->bga = new \Bga\GameFramework\Bga();
+            $this->bga = new \Bga\GameFramework\Bga($this);
             $this->notify = $this->bga->notify;
             $this->buildingManager = new BuildingManager($this);
             $this->destinationManager = new class {
@@ -48,22 +75,7 @@ namespace Bga\Games\TicketToRide {
         public function giveExtraTime(int $id): void { $this->extraTime[] = $id; }
         public function getPlayerNameById(int $id): string { return "Player $id"; }
         public function getCityName(int $id): string { return $this->map->cities[$id]->name; }
-        public function getCollectionFromDB(string $sql): array {
-            return array_filter($this->buildings, function($row) use ($sql) {
-                foreach (['player_id', 'building_type'] as $field) {
-                    if (preg_match('/`'.$field.'` = (\d+)/', $sql, $match) && $row[$field] !== (int) $match[1]) {
-                        return false;
-                    }
-                }
-                return true;
-            });
-        }
-        public function DbQuery(string $sql): void {
-            if (!preg_match('/VALUES \((\d+), (\d+), (\d+)\)/', $sql, $match)) {
-                throw new \RuntimeException('Unexpected database mutation: '.$sql);
-            }
-            $this->buildings[] = ['city_id' => (int)$match[1], 'player_id' => (int)$match[2], 'building_type' => (int)$match[3]];
-        }
+        public function resetAutoPick(): void {}
     }
 }
 namespace {

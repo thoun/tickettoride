@@ -70,28 +70,29 @@ class EndScore extends GameState {
         $bulletTrainBonusPoints = $this->game->getMap()->bulletTrainBonusPoints;
         $regionBonusPoints = $this->game->getMap()->regionBonusPoints;
 
-        $sql = "SELECT player_id id, player_score score FROM player ORDER BY player_no ASC";
-        $players = $this->game->getCollectionFromDb($sql);
+        $playerInfos = $this->game->loadPlayersBasicInfos();
+        uasort($playerInfos, fn($a, $b) => $a['player_no'] <=> $b['player_no']);
+        $playerIds = array_keys($playerInfos);
 
         // points gained during the game : claimed routes
         $totalScore = [];
-        foreach ($players as $playerId => $playerDb) {
-            $totalScore[$playerId] = intval($playerDb['score']);
+        foreach ($playerIds as $playerId) {
+            $totalScore[$playerId] = $this->bga->playerScore->get($playerId);
         }
 
         $useStationResult = [];
         $playersRemainingStations = [];
-        foreach ($players as $playerId => $playerDb) {
+        foreach ($playerIds as $playerId) {
             $useStationResult[$playerId] = [0, [], [], []];
             $destinations = $this->game->destinationManager->getPlayerHand($playerId);
-            $uncompletedDestinations = Arrays::filter($destinations, fn($destination) => !boolval($this->game->getUniqueValueFromDb("SELECT `completed` FROM `destination` WHERE `card_id` = $destination->id")));
+            $uncompletedDestinations = Arrays::filter($destinations, fn($destination) => !boolval($this->bga->db->getValue('SELECT `completed` FROM `destination` WHERE `card_id` = :card_id', ['card_id' => $destination->id])));
 
             $playerStations = $this->game->buildingManager->getPlacedStations($playerId);
             $usedStations = count($playerStations);
             if ($usedStations > 0 && count($uncompletedDestinations) > 0) {
                 $useStationResult[$playerId] = $this->game->buildingManager->useStations($playerId, $playerStations, $uncompletedDestinations);
                 // refresh $uncompletedDestinations after stations applied, for Irene Adler power
-                $uncompletedDestinations = Arrays::filter($uncompletedDestinations, fn($destination) => !boolval($this->game->getUniqueValueFromDb("SELECT `completed` FROM `destination` WHERE `card_id` = $destination->id")));
+                $uncompletedDestinations = Arrays::filter($uncompletedDestinations, fn($destination) => !boolval($this->bga->db->getValue('SELECT `completed` FROM `destination` WHERE `card_id` = :card_id', ['card_id' => $destination->id])));
             }
 
             // Irene Adler only discards tickets that remain incomplete after stations have been used.
@@ -111,7 +112,7 @@ class EndScore extends GameState {
         $routeByCompletedDestination = [];
         $pointsByDestination = [];
 
-        foreach ($players as $playerId => $playerDb) {
+        foreach ($playerIds as $playerId) {
             $completedDestinationsCount[$playerId] = 0;
             $uncompletedDestinations = [];
             $completedDestinations = [];
@@ -120,7 +121,7 @@ class EndScore extends GameState {
             $destinations = $this->game->destinationManager->getPlayerHand($playerId);
 
             foreach ($destinations as &$destination) {
-                $completed = boolval($this->game->getUniqueValueFromDb("SELECT `completed` FROM `destination` WHERE `card_id` = $destination->id"));
+                $completed = boolval($this->bga->db->getValue('SELECT `completed` FROM `destination` WHERE `card_id` = :card_id', ['card_id' => $destination->id]));
                 
                 $points = 0;
                 if (is_array($destination->to)) {
@@ -159,7 +160,7 @@ class EndScore extends GameState {
 
         $completedTicketBonuses = [];
         if ($this->game->getMap()->useTechnologyCards) {
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $technologyCards = $this->game->bga->globals->get("TECHNOLOGY_CARDS_{$playerId}", []);
                 $bonus = $this->game->getMap()->getCompletedTicketBonus($completedDestinationsCount[$playerId], $technologyCards);
                 if ($bonus > 0) {
@@ -174,18 +175,18 @@ class EndScore extends GameState {
         $longestPathWinners = [];
         $bestLongestPath = null;
 
-        foreach ($players as $playerId => $playerDb) {
+        foreach ($playerIds as $playerId) {
             $longestPath = $this->game->mapManager->getLongestPath($playerId);
             $playersLongestPaths[$playerId] = $longestPath;
         }
 
         $bonusCardResults = [];
-        $bonusCardsWon = array_fill_keys(array_keys($players), 0);
-        $bonusCardPoints = array_fill_keys(array_keys($players), 0);
+        $bonusCardsWon = array_fill_keys($playerIds, 0);
+        $bonusCardPoints = array_fill_keys($playerIds, 0);
         if ($this->game->getMap()->useBonusCards) {
             $bonusPlayers = [];
             $routes = $this->game->mapManager->getAllRoutes();
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $ownedRoutes = array_filter($this->game->getClaimedRoutes($playerId), fn($claim) => $claim->playerId === (int)$playerId);
                 $bonusPlayers[$playerId] = [
                     'hand' => $this->game->trainCarManager->getPlayerHand($playerId),
@@ -207,7 +208,7 @@ class EndScore extends GameState {
         if ($this->game->getMap()->useTechnologyCards) {
             $mostCompletedTickets = max($completedDestinationsCount);
             $longestPathInGame = max(array_map(fn($path) => $path->length, $playersLongestPaths));
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $technologyCards = $this->game->bga->globals->get("TECHNOLOGY_CARDS_{$playerId}", []);
                 $bonuses = $this->game->getMap()->getEndGameTechnologyBonuses(
                     $technologyCards,
@@ -241,7 +242,7 @@ class EndScore extends GameState {
         $mostConnectedCitiesWinners = [];
         $bestMostConnectedCities = null;
         if ($isMostConnectedCitiesBonusActive) {
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $playersMostConnectedCities[$playerId] = $this->game->mapManager->getLargestConnectedNetwork($playerId);
             }
             $mostConnectedCitiesBySize = [];
@@ -304,7 +305,7 @@ class EndScore extends GameState {
         $bulletTrainPositions = [];
         $bulletTrainBonuses = [];
         if ($bulletTrainBonusPoints !== null) {
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $bulletTrainPositions[$playerId] = (int)$this->game->bga->globals->get("BULLET_TRAIN_POSITION_{$playerId}", 0);
             }
             $bulletTrainBonuses = $this->game->getMap()->getBulletTrainBonuses($bulletTrainPositions);
@@ -316,7 +317,7 @@ class EndScore extends GameState {
         $regionsBonuses = [];
         $regionsCounts = [];
         if ($regionBonusPoints !== null) {
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $regionsBonuses[$playerId] = $this->game->getMap()->getRegionsBonus($this->game, $playerId);
                 $regionsCounts[$playerId] = $this->game->getMap()->getRegionsCount($this->game, $playerId);
                 $totalScore[$playerId] += $regionsBonuses[$playerId];
@@ -327,14 +328,14 @@ class EndScore extends GameState {
         $stockShareRanks = [];
         if ($this->game->getMap()->shareStockPoints !== null) {
             $cardsByPlayer = [];
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $cardsByPlayer[$playerId] = $this->game->bga->globals->get("STOCK_SHARE_CARDS_{$playerId}");
             }
-            $revealedDummyCards = count($players) === 2
+            $revealedDummyCards = count($playerIds) === 2
                 ? $this->game->getMap()->revealDummyStockShareCards($this->game->bga->globals->get('STOCK_SHARE_CARDS_DUMMY'))
                 : [];
             $stockShareRanks = $this->game->getMap()->getStockShareRanks($cardsByPlayer, $revealedDummyCards);
-            $stockShareScores = array_fill_keys(array_keys($players), 0);
+            $stockShareScores = array_fill_keys($playerIds, 0);
             foreach ($stockShareRanks as $result) {
                 $stockShareScores[$result['playerId']] += $result['points'];
             }
@@ -362,7 +363,7 @@ class EndScore extends GameState {
             foreach ($destinations as $destination) {
                 $destinationRoutes = null;
                 $destinationStations = [];
-                $completed = boolval($this->game->getUniqueValueFromDb("SELECT `completed` FROM `destination` WHERE `card_id` = $destination->id"));
+                $completed = boolval($this->bga->db->getValue('SELECT `completed` FROM `destination` WHERE `card_id` = :card_id', ['card_id' => $destination->id]));
                 if ($completed) {
                     $index = Arrays::findKey($useStationResult[$playerId][1], fn($d) => $d->id == $destination->id);
                     if ($index !== null) {
@@ -398,18 +399,18 @@ class EndScore extends GameState {
                     'gainsloses' => $completed ? clienttranslate('gains') : clienttranslate('loses'),
                 ]);
 
-                $this->game->incStat($points, 'pointsWithDestinations');
-                $this->game->incStat($points, 'pointsWithDestinations', $playerId);
+                $this->bga->tableStats->inc('pointsWithDestinations', $points);
+                $this->bga->playerStats->inc('pointsWithDestinations', $points, $playerId);
                 if ($completed) {      
                     // stats for completed destinations are set as soon as they are completed              
-                    $this->game->incStat($points, 'pointsWithCompletedDestinations');
-                    $this->game->incStat($points, 'pointsWithCompletedDestinations', $playerId);
+                    $this->bga->tableStats->inc('pointsWithCompletedDestinations', $points);
+                    $this->bga->playerStats->inc('pointsWithCompletedDestinations', $points, $playerId);
                 } else {
                     // stats for uncompleted destinations can only be set at the end
-                    $this->game->incStat(1, 'uncompletedDestinations');
-                    $this->game->incStat(1, 'uncompletedDestinations', $playerId);
-                    $this->game->incStat($points, 'pointsLostWithUncompletedDestinations');
-                    $this->game->incStat($points, 'pointsLostWithUncompletedDestinations', $playerId);
+                    $this->bga->tableStats->inc('uncompletedDestinations', 1);
+                    $this->bga->playerStats->inc('uncompletedDestinations', 1, $playerId);
+                    $this->bga->tableStats->inc('pointsLostWithUncompletedDestinations', $points);
+                    $this->bga->playerStats->inc('pointsLostWithUncompletedDestinations', $points, $playerId);
                 }
             }
         }
@@ -419,10 +420,10 @@ class EndScore extends GameState {
                 'delta' => $points,
                 'completedTickets' => $completedDestinationsCount[$playerId],
             ]);
-            $this->game->incStat($points, 'pointsWithDestinations');
-            $this->game->incStat($points, 'pointsWithDestinations', $playerId);
-            $this->game->incStat($points, 'pointsWithCompletedDestinations');
-            $this->game->incStat($points, 'pointsWithCompletedDestinations', $playerId);
+            $this->bga->tableStats->inc('pointsWithDestinations', $points);
+            $this->bga->playerStats->inc('pointsWithDestinations', $points, $playerId);
+            $this->bga->tableStats->inc('pointsWithCompletedDestinations', $points);
+            $this->bga->playerStats->inc('pointsWithCompletedDestinations', $points, $playerId);
         }
 
         foreach ($endGameTechnologyBonuses as $playerId => $bonuses) {
@@ -477,13 +478,13 @@ class EndScore extends GameState {
                     'length' => $bestCompletedDestinationsCount,
                 ]);
 
-                $this->game->setStat(1, 'globetrotterBonus', $playerId);
+                $this->bga->playerStats->set('globetrotterBonus', true, $playerId);
             }
         }
 
         // Longest continuous path 
         if ($isLongestPathBonusActive) {
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $longestPath = $playersLongestPaths[$playerId];
 
                 $this->notify->all('longestPath', clienttranslate('${player_name} longest continuous path is ${length} train-cars long'), [
@@ -493,10 +494,10 @@ class EndScore extends GameState {
                     'routeIds' => $this->getRouteIds($longestPath->routes),
                 ]);
 
-                $this->game->setStat($longestPath->length, 'longestPath', $playerId);
+                $this->bga->playerStats->set('longestPath', $longestPath->length, $playerId);
             }
              
-            $this->game->setStat($bestLongestPath, 'longestPath');
+            $this->bga->tableStats->set('longestPath', $bestLongestPath);
             foreach ($longestPathWinners as $playerId) {
                 $points = $this->game->getMap()->pointsForLongestPath;
                 $this->game->incScore($playerId, $points, clienttranslate('${player_name} gains ${delta} points with longest continuous path : ${trainCars} train cars'), [
@@ -509,13 +510,13 @@ class EndScore extends GameState {
                     'length' => $bestLongestPath,
                 ]);
 
-                $this->game->setStat(1, 'longestPathBonus', $playerId);
+                $this->bga->playerStats->set('longestPathBonus', true, $playerId);
             }
         }
 
         // Asian Explorer
         if ($isMostConnectedCitiesBonusActive) {
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $this->notify->all('mostConnectedCities', clienttranslate('${player_name} connected ${cities} cities in their largest network'), [
                     'playerId' => $playerId,
                     'player_name' => $this->game->getPlayerNameById($playerId),
@@ -540,7 +541,7 @@ class EndScore extends GameState {
 
         if ($this->game->getMap()->stations !== null) {
             // stations
-            foreach ($players as $playerId => $playerDb) {
+            foreach ($playerIds as $playerId) {
                 $remainingStations = $playersRemainingStations[$playerId];
 
                 $this->bga->notify->all('remainingStations', '', [
@@ -554,7 +555,7 @@ class EndScore extends GameState {
                     'remainingStations' => $remainingStations,
                 ]);
 
-                $this->game->setStat($remainingStations, 'unusedStations', $playerId);
+                $this->bga->playerStats->set('unusedStations', $remainingStations, $playerId);
             }
         }
 
@@ -562,18 +563,18 @@ class EndScore extends GameState {
             $this->game->incScore($bonus['playerId'], $bonus['points'], $bonus['message'], $bonus['args']);
         }
 
-        $claimedRoutes = intval($this->game->getStat('claimedRoutes'));
+        $claimedRoutes = $this->bga->tableStats->get('claimedRoutes');
         if ($claimedRoutes > 0) {
-            $this->game->setStat($this->game->getStat('playedTrainCars') / (float)$claimedRoutes, 'averageClaimedRouteLength');
+            $this->bga->tableStats->set('averageClaimedRouteLength', $this->bga->tableStats->get('playedTrainCars') / (float)$claimedRoutes);
         } else {
-            $this->game->setStat(0, 'averageClaimedRouteLength'); 
+            $this->bga->tableStats->set('averageClaimedRouteLength', 0);
         }
-        foreach ($players as $playerId => $playerDb) {
-            $claimedRoutes = intval($this->game->getStat('claimedRoutes', $playerId));
+        foreach ($playerIds as $playerId) {
+            $claimedRoutes = $this->bga->playerStats->get('claimedRoutes', $playerId);
             if ($claimedRoutes > 0) {
-                $this->game->setStat($this->game->getStat('playedTrainCars', $playerId) / (float)$claimedRoutes, 'averageClaimedRouteLength', $playerId);
+                $this->bga->playerStats->set('averageClaimedRouteLength', $this->bga->playerStats->get('playedTrainCars', $playerId) / (float)$claimedRoutes, $playerId);
             } else {
-                $this->game->setStat(0, 'averageClaimedRouteLength', $playerId);
+                $this->bga->playerStats->set('averageClaimedRouteLength', 0, $playerId);
             }
 
             $scoreAux = 1000 * $completedDestinationsCount[$playerId] + ($this->game->getMap()->useBonusCards

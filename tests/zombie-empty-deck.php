@@ -1,18 +1,26 @@
 <?php
 
 namespace Bga\GameFramework\States {
-    class GameState { public function __construct(object $game, mixed ...$options) {} }
+    class GameState {
+        protected object $bga;
+        public function __construct(object $game, mixed ...$options) { $this->bga = $game->bga; }
+    }
 }
 namespace Bga\GameFramework {
     class StateType { const ACTIVE_PLAYER = 1; }
 }
 namespace Bga\Games\TicketToRide {
     class Game {
+        public object $bga;
         public object $trainCarManager;
         public object $legendaryCharacterManager;
         public object $mapManager;
         public object $destinationManager;
         public function __construct(int $hidden, array $visible, int $destinations = 0) {
+            $this->bga = (object)[
+                'tableStats' => new class { public function inc(string $name, int $number): void {} },
+                'playerStats' => new class { public function inc(string $name, int $number, int $id): void {} },
+            ];
             $this->trainCarManager = new class($hidden, $visible) {
                 public array $draws = [];
                 public function __construct(public int $hidden, public array $visible) {}
@@ -52,10 +60,9 @@ namespace Bga\Games\TicketToRide {
                 public function pickAdditionalDestinationCards(int $playerId): void { $this->picked = true; }
             };
         }
-        public function getMap(): object { return (object)['useTechnologyCards' => false]; }
+        public function getMap(): object { return (object)['useTechnologyCards' => false, 'useTrackBedPieces' => false]; }
         public function getRemainingTrainCarsCount(int $playerId): int { return 6; }
         public function getLowestTrainCarsCount(): int { return 6; }
-        public function incStat(mixed ...$options): void {}
     }
 }
 namespace {
@@ -72,7 +79,7 @@ namespace {
     $red = (object)['id' => 10, 'type' => RED];
     $loco = (object)['id' => 11, 'type' => 0];
     $game = new Game(0, [$loco, $red]);
-    check((new DrawSecondCard($game))->zombie(1) === ST_NEXT_PLAYER, 'Second-card fallback did not advance');
+    check((new DrawSecondCard($game))->zombie(1) === NextPlayer::class, 'Second-card fallback did not advance');
     check($game->trainCarManager->draws === [['table', 10]], 'Second-card fallback must exclude face-up Locomotives');
     $game = new Game(0, [$loco]);
     check((new DrawSecondCard($game))->zombie(1) === NextPlayer::class && $game->trainCarManager->draws === [], 'No legal second card should finish the turn');

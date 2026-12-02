@@ -41,7 +41,7 @@ class ChooseAdditionalDestinations extends GameState {
         // player may have already completed picked destinations
         $this->game->destinationManager->checkCompletedDestinations($activePlayerId);
 
-        $this->game->incStat(count($destinationsIds), 'keptAdditionalDestinationCards', $activePlayerId);
+        $this->bga->playerStats->inc('keptAdditionalDestinationCards', count($destinationsIds), $activePlayerId);
         
         return ST_NEXT_PLAYER;
     }

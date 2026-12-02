@@ -132,52 +132,52 @@ class Game extends Table {
         
         // Init game statistics
         // 10+ : other
-        $this->initStat('table', 'turnsNumber', 0);
-        $this->initStat('player', 'turnsNumber', 0);
-        $this->initStat('table', 'pointsWithClaimedRoutes', 0);
-        $this->initStat('player', 'pointsWithClaimedRoutes', 0);
-        $this->initStat('table', 'pointsWithDestinations', 0);
-        $this->initStat('player', 'pointsWithDestinations', 0);
-        $this->initStat('table', 'pointsWithCompletedDestinations', 0);
-        $this->initStat('player', 'pointsWithCompletedDestinations', 0);
-        $this->initStat('table', 'pointsLostWithUncompletedDestinations', 0);
-        $this->initStat('player', 'pointsLostWithUncompletedDestinations', 0);
+        $this->bga->tableStats->init('turnsNumber', 0);
+        $this->bga->playerStats->init('turnsNumber', 0);
+        $this->bga->tableStats->init('pointsWithClaimedRoutes', 0);
+        $this->bga->playerStats->init('pointsWithClaimedRoutes', 0);
+        $this->bga->tableStats->init('pointsWithDestinations', 0);
+        $this->bga->playerStats->init('pointsWithDestinations', 0);
+        $this->bga->tableStats->init('pointsWithCompletedDestinations', 0);
+        $this->bga->playerStats->init('pointsWithCompletedDestinations', 0);
+        $this->bga->tableStats->init('pointsLostWithUncompletedDestinations', 0);
+        $this->bga->playerStats->init('pointsLostWithUncompletedDestinations', 0);
         // 20+ : train car cards
-        $this->initStat('table', 'collectedTrainCarCards', 0);
-        $this->initStat('player', 'collectedTrainCarCards', 0);
-        $this->initStat('table', 'collectedHiddenTrainCarCards', 0);
-        $this->initStat('player', 'collectedHiddenTrainCarCards', 0);
-        $this->initStat('table', 'collectedVisibleTrainCarCards', 0);
-        $this->initStat('player', 'collectedVisibleTrainCarCards', 0);
-        $this->initStat('table', 'collectedVisibleLocomotives', 0);
-        $this->initStat('player', 'collectedVisibleLocomotives', 0);
-        $this->initStat('table', 'visibleCardsReplaced', 0);
+        $this->bga->tableStats->init('collectedTrainCarCards', 0);
+        $this->bga->playerStats->init('collectedTrainCarCards', 0);
+        $this->bga->tableStats->init('collectedHiddenTrainCarCards', 0);
+        $this->bga->playerStats->init('collectedHiddenTrainCarCards', 0);
+        $this->bga->tableStats->init('collectedVisibleTrainCarCards', 0);
+        $this->bga->playerStats->init('collectedVisibleTrainCarCards', 0);
+        $this->bga->tableStats->init('collectedVisibleLocomotives', 0);
+        $this->bga->playerStats->init('collectedVisibleLocomotives', 0);
+        $this->bga->tableStats->init('visibleCardsReplaced', 0);
         // 30+ : destination cards
-        $this->initStat('table', 'drawDestinationsAction', 0);
-        $this->initStat('player', 'drawDestinationsAction', 0);
-        $this->initStat('table', 'completedDestinations', 0);
-        $this->initStat('player', 'completedDestinations', 0);
-        //$this->initStat('table', 'uncompletedDestinations', 0); // only computed at the end
-        //$this->initStat('player', 'uncompletedDestinations', 0); // only computed at the end
-        $this->initStat('player', 'keptInitialDestinationCards', 0); // player only
-        $this->initStat('player', 'keptAdditionalDestinationCards', 0); // player only
+        $this->bga->tableStats->init('drawDestinationsAction', 0);
+        $this->bga->playerStats->init('drawDestinationsAction', 0);
+        $this->bga->tableStats->init('completedDestinations', 0);
+        $this->bga->playerStats->init('completedDestinations', 0);
+        //$this->bga->tableStats->init('uncompletedDestinations', 0); // only computed at the end
+        //$this->bga->playerStats->init('uncompletedDestinations', 0); // only computed at the end
+        $this->bga->playerStats->init('keptInitialDestinationCards', 0); // player only
+        $this->bga->playerStats->init('keptAdditionalDestinationCards', 0); // player only
         // 40+ : train cars (meeples)
-        $this->initStat('table', 'claimedRoutes', 0);
-        $this->initStat('player', 'claimedRoutes', 0);
-        $this->initStat('table', 'playedTrainCars', 0);
-        $this->initStat('player', 'playedTrainCars', 0);
-        //$this->initStat('table', 'averageClaimedRouteLength', 0); // only computed at the end
-        //$this->initStat('player', 'averageClaimedRouteLength', 0); // only computed at the end
-        //$this->initStat('table', 'longestPath', 0); // only computed at the end
-        //$this->initStat('player', 'longestPath', 0); // only computed at the end
+        $this->bga->tableStats->init('claimedRoutes', 0);
+        $this->bga->playerStats->init('claimedRoutes', 0);
+        $this->bga->tableStats->init('playedTrainCars', 0);
+        $this->bga->playerStats->init('playedTrainCars', 0);
+        //$this->bga->tableStats->init('averageClaimedRouteLength', 0); // only computed at the end
+        //$this->bga->playerStats->init('averageClaimedRouteLength', 0); // only computed at the end
+        //$this->bga->tableStats->init('longestPath', 0); // only computed at the end
+        //$this->bga->playerStats->init('longestPath', 0); // only computed at the end
         
         $expansionOption = $this->getExpansionOption();
 
         if ($this->getMap()->isLongestPathBonusActive($expansionOption)) {
-            $this->playerStats->init('longestPathBonus', 0);
+            $this->bga->playerStats->init('longestPathBonus', false);
         }
         if ($this->getMap()->isGlobetrotterBonusActive($expansionOption)) {
-            $this->playerStats->init('globetrotterBonus', 0);
+            $this->bga->playerStats->init('globetrotterBonus', false);
         }
 
         // setup the initial game situation here
@@ -250,10 +250,14 @@ class Game extends Table {
             ],
         ];
     
-        // Get information about players
-        // Note: you can retrieve some extra field you added for "player" table in "dbmodel.sql" if you need it.
-        $sql = "SELECT player_id id, player_score score, player_no playerNo FROM player ";
-        $result['players'] = $this->getCollectionFromDb($sql);
+        $result['players'] = [];
+        foreach ($this->loadPlayersBasicInfos() as $playerId => $playerInfo) {
+            $result['players'][$playerId] = [
+                'id' => (string) $playerId,
+                'score' => (string) $this->bga->playerScore->get($playerId),
+                'playerNo' => (int) $playerInfo['player_no'],
+            ];
+        }
   
         // Gather all information about current game situation (visible by player $currentPlayerId).
 
@@ -277,7 +281,6 @@ class Game extends Table {
 
         // share informations (for player panels)
         foreach ($result['players'] as $playerId => &$player) {
-            $player['playerNo'] = intval($player['playerNo']);
             $player['trainCarsCount'] = $this->trainCarManager->getPlayerHandCount($playerId);
             $player['destinationsCount'] = $gameStarted || $playerId === $currentPlayerId ? $this->destinationManager->getPlayerHandCount($playerId) : null;
             $player['remainingTrainCarsCount'] = $this->getRemainingTrainCarsCount($playerId);
@@ -314,8 +317,8 @@ class Game extends Table {
         // deck counters
         $result['trainCarDeckCount'] = $this->trainCarManager->getRemainingTrainCarCardsInDeck();
         $result['destinationDeckCount'] = $this->destinationManager->getRemainingDestinationCardsInDeck();
-        $result['trainCarDeckMaxCount'] = intval($this->getUniqueValueFromDB("select count(*) from `traincar`"));
-        $result['destinationDeckMaxCount'] = intval($this->getUniqueValueFromDB("select count(*) from `destination`"));          
+        $result['trainCarDeckMaxCount'] = (int) $this->bga->db->getValue('SELECT COUNT(*) FROM `traincar`');
+        $result['destinationDeckMaxCount'] = (int) $this->bga->db->getValue('SELECT COUNT(*) FROM `destination`');
 
         $result['legendaryCharactersExpansionActive'] = $legendaryCharacterActive;
         $result['isGlobetrotterBonusActive'] = $this->getMap()->isGlobetrotterBonusActive($expansionOption);
@@ -323,7 +326,7 @@ class Game extends Table {
 
         $result['mapSpecificData'] = $this->getMap()->getMapSpecificData($this);
         
-        $result['showTurnOrder'] = $this->tableOptions->get(SHOW_TURN_ORDER_OPTION) == 2;
+        $result['showTurnOrder'] = $this->shouldShowTurnOrder();
         
         if ($isEnd) {
             $result['bestScore'] = max(array_map(fn($player) => intval($player['score']), $result['players']));
@@ -448,8 +451,11 @@ class Game extends Table {
 
         // save claimed route
         $claimerId = $claimWithBulletTrain ? -1 : $playerId;
-        $shiftIndex = $shifted ? $this->getUniqueIntValueFromDB("SELECT count(*) FROM claimed_routes WHERE route_id = $routeId") : 0;
-        $this->DbQuery("INSERT INTO `claimed_routes` (`route_id`, `player_id`, `shift_index`) VALUES ($routeId, $claimerId, $shiftIndex)");
+        $shiftIndex = $shifted ? (int) $this->bga->db->getValue('SELECT COUNT(*) FROM claimed_routes WHERE route_id = :route_id', ['route_id' => $routeId]) : 0;
+        $this->bga->db->execute(
+            'INSERT INTO `claimed_routes` (`route_id`, `player_id`, `shift_index`) VALUES (:route_id, :player_id, :shift_index)',
+            ['route_id' => $routeId, 'player_id' => $claimerId, 'shift_index' => $shiftIndex],
+        );
         $this->resetAutoPick();
 
         $returnedTrackPiece = null;
@@ -574,7 +580,7 @@ class Game extends Table {
         $this->trainCarManager->trainCars->moveAllCardsInLocation('tunnel', 'discard');
 
         if ($storedTunnelAttempt) {
-            $this->deleteGlobalVariable(TUNNEL_ATTEMPT);
+            $this->bga->db->execute('DELETE FROM `global_variables` WHERE `name` = :name', ['name' => TUNNEL_ATTEMPT]);
         }
     }
 
@@ -594,26 +600,25 @@ class Game extends Table {
     }
 
     function incScore(int $playerId, int $delta, ?string $message = null, array $messageArgs = []): void {
-        $this->playerScore->inc($playerId, $delta, null);
+        $this->bga->playerScore->inc($playerId, $delta, null);
 
         $this->notify->all('points', $message !== null ? $message : '', [
             'playerId' => $playerId,
             'player_name' => $this->getPlayerNameById($playerId),
-            'points' => $this->playerScore->get($playerId),
+            'points' => $this->bga->playerScore->get($playerId),
             'delta' => $delta,
         ] + $messageArgs);
-    }
-
-    function getUniqueIntValueFromDB(string $sql): int {
-        return intval($this->getUniqueValueFromDB($sql));
     }
 
     /**
      * Save (insert or update) any object/array as variable.
      */
     function setGlobalVariable(string $name, mixed $obj): void {
-        $jsonObj = json_encode($obj);
-        $this->DbQuery("INSERT INTO `global_variables`(`name`, `value`)  VALUES ('$name', '$jsonObj') ON DUPLICATE KEY UPDATE `value` = '$jsonObj'");
+        $jsonObj = (string) json_encode($obj);
+        $this->bga->db->execute(
+            'INSERT INTO `global_variables` (`name`, `value`) VALUES (:name, :value) ON DUPLICATE KEY UPDATE `value` = :updated_value',
+            ['name' => $name, 'value' => $jsonObj, 'updated_value' => $jsonObj],
+        );
     }
 
     /**
@@ -621,7 +626,7 @@ class Game extends Table {
      * To force object/array type, set $asArray to false/true.
      */
     function getGlobalVariable(string $name, ?bool $asArray = null): mixed {
-        $json_obj = $this->getUniqueValueFromDB("SELECT `value` FROM `global_variables` where `name` = '$name'");
+        $json_obj = $this->bga->db->getValue('SELECT `value` FROM `global_variables` WHERE `name` = :name', ['name' => $name]);
         if ($json_obj) {
             $object = json_decode($json_obj, $asArray);
             return $object;
@@ -630,16 +635,13 @@ class Game extends Table {
         }
     }
 
-    /**
-     * Delete a variable object/array.
-     */
-    function deleteGlobalVariable(string $name): void {
-        $this->DbQuery("DELETE FROM `global_variables` where `name` = '$name'");
-    }
-
     function getExpansionOption(): int {
         $expansion = $this->getMap()->expansion;
-        return $expansion !== null ? $this->tableOptions->get($expansion) : 0;
+        return $expansion !== null ? ($this->bga->tableOptions->get($expansion) ?? 0) : 0;
+    }
+
+    private function shouldShowTurnOrder(): bool {
+        return ($this->bga->tableOptions->get(SHOW_TURN_ORDER_OPTION) ?? 1) === 2;
     }
 
     function getMapCode(): string { 
@@ -666,24 +668,26 @@ class Game extends Table {
     }
 
     function getLowestTrainCarsCount(): int {
-        return $this->getUniqueIntValueFromDB("SELECT min(`player_remaining_train_cars`) FROM player");
+        return (int) $this->getUniqueValueFromDB("SELECT min(`player_remaining_train_cars`) FROM player");
     }
 
     function getRemainingTrainCarsCount(int $playerId): int {
-        return $this->getUniqueIntValueFromDB("SELECT `player_remaining_train_cars` FROM player WHERE player_id = $playerId");
+        return (int) $this->getUniqueValueFromDB("SELECT `player_remaining_train_cars` FROM player WHERE player_id = $playerId");
     }
 
     /**
      * @return ClaimedRoute[]
      */
     function getClaimedRoutes(?int $playerId = null): array {
-        $sql = "SELECT route_id, player_id, shift_index FROM claimed_routes ";
+        $sql = 'SELECT route_id, player_id, shift_index FROM claimed_routes';
+        $params = [];
         if ($playerId !== null) {
-            $sql .= "WHERE player_id = $playerId OR player_id = -1";
+            $sql .= ' WHERE player_id = :player_id OR player_id = -1';
+            $params['player_id'] = $playerId;
         }
-        $sql .= " ORDER BY route_id, shift_index";
-        $dbResults = $this->getObjectListFromDB($sql);
-        return array_map(fn($dbResult) => new ClaimedRoute($dbResult), array_values($dbResults));
+        $sql .= ' ORDER BY route_id, shift_index';
+        $dbResults = $this->bga->db->getObjectList($sql, $params);
+        return array_map(fn($dbResult) => new ClaimedRoute($dbResult), $dbResults);
     }
 
     public function returnRightOfWay(int $playerId): void {

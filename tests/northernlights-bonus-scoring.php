@@ -34,6 +34,10 @@ namespace Bga\Games\TicketToRide {
                 }
             };
             $this->bga = (object)[
+                'playerScore' => new class($this) {
+                    public function __construct(private Game $game) {}
+                    public function get(int $playerId): int { return $this->game->scores[$playerId]; }
+                },
                 'globals' => new class {
                     public array $selectedBonusCards = [0, 2, 4, 9];
                     public function get(string $key, mixed $default = null): mixed {
@@ -45,7 +49,12 @@ namespace Bga\Games\TicketToRide {
                     public function set(int $playerId, int $value, mixed $message): void { $this->values[$playerId] = $value; }
                 },
                 'playerStats' => new class {
+                    public function get(string $name, int $playerId): int { return 0; }
                     public function set(string $name, int $value, int $playerId): void {}
+                },
+                'tableStats' => new class {
+                    public function get(string $name): int { return 0; }
+                    public function set(string $name, int $value): void {}
                 },
             ];
             $this->destinationManager = new class {
@@ -73,8 +82,8 @@ namespace Bga\Games\TicketToRide {
         public function getMap(): object { return $this->map; }
         public function getPlayerNameById(int $playerId): string { return 'Player '.$playerId; }
         public function getExpansionOption(): int { return 0; }
-        public function getCollectionFromDb(string $sql): array {
-            return array_map(fn($score) => ['score' => $score], $this->scores);
+        public function loadPlayersBasicInfos(): array {
+            return [2 => ['player_no' => '2'], 1 => ['player_no' => '1']];
         }
         public function getClaimedRoutes(int $playerId): array {
             // Shared claims must not count towards individual bonus cards.
@@ -83,8 +92,6 @@ namespace Bga\Games\TicketToRide {
             return $claims;
         }
         public function getRemainingTrainCarsCount(int $playerId): int { return 12; }
-        public function getStat(string $name, ?int $playerId = null): int { return 0; }
-        public function setStat(mixed ...$args): void {}
         public function incScore(int $playerId, int $delta, ?string $message = null, array $args = []): void {
             $this->scores[$playerId] += $delta;
             $this->notify->all('points', $message ?? '', [

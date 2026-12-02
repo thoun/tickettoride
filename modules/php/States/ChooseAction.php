@@ -301,10 +301,10 @@ class ChooseAction extends GameState {
         $this->assertCharacter4DoesNotDraw($activePlayerId);
         $drawNumber = $this->game->trainCarManager->drawTrainCarCardsFromDeck($activePlayerId, $number);
 
-        $this->game->incStat($drawNumber, 'collectedTrainCarCards');
-        $this->game->incStat($drawNumber, 'collectedTrainCarCards', $activePlayerId);
-        $this->game->incStat($drawNumber, 'collectedHiddenTrainCarCards');
-        $this->game->incStat($drawNumber, 'collectedHiddenTrainCarCards', $activePlayerId);
+        $this->bga->tableStats->inc('collectedTrainCarCards', $drawNumber);
+        $this->bga->playerStats->inc('collectedTrainCarCards', $drawNumber, $activePlayerId);
+        $this->bga->tableStats->inc('collectedHiddenTrainCarCards', $drawNumber);
+        $this->bga->playerStats->inc('collectedHiddenTrainCarCards', $drawNumber, $activePlayerId);
 
        return $drawNumber == 1 && $this->game->trainCarManager->canTakeASecondCard(null)
            ? DrawSecondCard::class
@@ -341,13 +341,13 @@ class ChooseAction extends GameState {
         $this->assertCharacter4DoesNotDraw($activePlayerId);
         $card = $this->game->trainCarManager->drawTrainCarCardsFromTable($activePlayerId, $id);
 
-        $this->game->incStat(1, 'collectedTrainCarCards');
-        $this->game->incStat(1, 'collectedTrainCarCards', $activePlayerId);
-        $this->game->incStat(1, 'collectedVisibleTrainCarCards');
-        $this->game->incStat(1, 'collectedVisibleTrainCarCards', $activePlayerId);
+        $this->bga->tableStats->inc('collectedTrainCarCards', 1);
+        $this->bga->playerStats->inc('collectedTrainCarCards', 1, $activePlayerId);
+        $this->bga->tableStats->inc('collectedVisibleTrainCarCards', 1);
+        $this->bga->playerStats->inc('collectedVisibleTrainCarCards', 1, $activePlayerId);
         if ($card->type == 0) {
-            $this->game->incStat(1, 'collectedVisibleLocomotives');
-            $this->game->incStat(1, 'collectedVisibleLocomotives', $activePlayerId);
+            $this->bga->tableStats->inc('collectedVisibleLocomotives', 1);
+            $this->bga->playerStats->inc('collectedVisibleLocomotives', 1, $activePlayerId);
         }
 
         return $this->game->trainCarManager->canTakeASecondCard($card->type)
@@ -366,8 +366,8 @@ class ChooseAction extends GameState {
 
         $this->game->destinationManager->pickAdditionalDestinationCards($activePlayerId);
 
-        $this->game->incStat(1, 'drawDestinationsAction');
-        $this->game->incStat(1, 'drawDestinationsAction', $activePlayerId);
+        $this->bga->tableStats->inc('drawDestinationsAction', 1);
+        $this->bga->playerStats->inc('drawDestinationsAction', 1, $activePlayerId);
 
         return ChooseAdditionalDestinations::class;
     }
@@ -508,7 +508,7 @@ class ChooseAction extends GameState {
             throw new UserException("No station remaining");
         }
 
-        if ($this->game->getUniqueIntValueFromDB( "SELECT count(*) FROM `placed_buildings` WHERE `city_id` = $cityId") > 0) {
+        if ((int) $this->bga->db->getValue('SELECT COUNT(*) FROM `placed_buildings` WHERE `city_id` = :city_id', ['city_id' => $cityId]) > 0) {
             throw new UserException("City is already claimed.");
         }
         
@@ -613,7 +613,7 @@ class ChooseAction extends GameState {
             
             if ($this->game->getLowestTrainCarsCount() >= 8
                 && $this->game->destinationManager->getRemainingDestinationCardsInDeck() > 0
-                && $this->game->getUniqueIntValueFromDB("SELECT count(*) FROM `destination` WHERE `card_location` = 'hand' AND `card_location_arg` = $playerId AND `completed` = 0") == 0
+                && (int) $this->bga->db->getValue("SELECT COUNT(*) FROM `destination` WHERE `card_location` = 'hand' AND `card_location_arg` = :player_id AND `completed` = 0", ['player_id' => $playerId]) === 0
             ) {
                 return $this->actDrawDestinations($playerId);
             }
