@@ -44,12 +44,11 @@ namespace {
     require_once __DIR__.'/../modules/php/Objects/Route.php';
     require_once __DIR__.'/../modules/php/Objects/DestinationCard.php';
     require_once __DIR__.'/../modules/php/Objects/Map.php';
-    require_once __DIR__.'/fixtures/map-cities.php';
-    require_once __DIR__.'/../modules/maps/northernlights/map.php';
+    require_once __DIR__.'/fixtures/map.php';
     require_once __DIR__.'/../modules/php/States/ChooseAction.php';
 
     $hand = [(object)['id' => 1, 'type' => RED], (object)['id' => 2, 'type' => RED]];
-    $game = new \Bga\Games\TicketToRide\Game(new \NorthernLightsMap(loadMapCities('northernlights'), loadMapJson('northernlights', 'map')), $hand);
+    $game = new \Bga\Games\TicketToRide\Game(loadMap('northernlights'), $hand);
     $args = (new \Bga\Games\TicketToRide\States\ChooseAction($game))->getArgs(42);
     if (($args['_private'][42]['trainCarsHand'] ?? null) !== $hand || array_keys($args['_private']) !== [42]
         || array_key_exists('trainCarsHand', $args)) {

@@ -50,4 +50,11 @@ class Route {
     ) {
         $this->number = count($spaces);
     }
+
+    public static function fromData(array $data): self {
+        if (isset($data['spaces'])) {
+            $data['spaces'] = array_map(fn(array $space) => new RouteSpace(...$space), $data['spaces']);
+        }
+        return new self(...$data);
+    }
 }

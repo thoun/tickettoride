@@ -3,12 +3,11 @@
 use Bga\Games\TicketToRide\Objects\BigCity;
 use Bga\Games\TicketToRide\Objects\Map;
 
-require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class EuropeMap extends Map {
-    public function __construct(array $cities, array $settings) {
-        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
+    public function __construct(array $cities, array $routes, array $settings) {
+        parent::__construct($cities, $routes, getAllDestinations(), settings: $settings);
     }
     
     /**
@@ -149,8 +148,8 @@ class EuropeMap extends Map {
     }
 }
 
-function getMap(array $cities, array $settings): Map {
-    return new EuropeMap($cities, $settings);
+function getMap(array $cities, array $routes, array $settings): Map {
+    return new EuropeMap($cities, $routes, $settings);
 }
 
 ?>

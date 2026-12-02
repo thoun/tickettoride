@@ -3,13 +3,12 @@
 use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 
-require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class PennsylvaniaMap extends Map {
 
-    public function __construct(array $cities, array $settings) {
-        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
+    public function __construct(array $cities, array $routes, array $settings) {
+        parent::__construct($cities, $routes, getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('Deal 5 Destination Tickets at the start and keep at least 3. Later, draw 4 and keep at least 1. Return unchosen tickets to the bottom of the deck.'),
@@ -144,6 +143,6 @@ class PennsylvaniaMap extends Map {
     }
 }
 
-function getMap(array $cities, array $settings): Map {
-    return new PennsylvaniaMap($cities, $settings);
+function getMap(array $cities, array $routes, array $settings): Map {
+    return new PennsylvaniaMap($cities, $routes, $settings);
 }

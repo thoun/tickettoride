@@ -1,0 +1,1603 @@
+{
+    "1": {
+        "from": 1,
+        "to": 3,
+        "color": 7,
+        "spaces": [
+            {"x":452,"y":1622,"angle":67}
+        ]
+    },
+    "2": {
+        "from": 1,
+        "to": 3,
+        "color": 6,
+        "spaces": [
+            {"x":474,"y":1613,"angle":67}
+        ]
+    },
+    "3": {
+        "from": 1,
+        "to": 8,
+        "color": 0,
+        "spaces": [
+            {"x":476,"y":1516,"angle":-51}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "4": {
+        "from": 1,
+        "to": 8,
+        "color": 0,
+        "spaces": [
+            {"x":494,"y":1530,"angle":-51}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "5": {
+        "from": 1,
+        "to": 21,
+        "color": 0,
+        "spaces": [
+            {"x":388,"y":1534,"angle":38}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "6": {
+        "from": 1,
+        "to": 21,
+        "color": 0,
+        "spaces": [
+            {"x":373,"y":1553,"angle":37}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "7": {
+        "from": 1,
+        "to": 31,
+        "color": 0,
+        "spaces": [
+            {"x":430,"y":1525,"angle":81},
+            {"x":420,"y":1464,"angle":81},
+            {"x":410,"y":1403,"angle":81}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "8": {
+        "from": 2,
+        "to": 5,
+        "color": 0,
+        "spaces": [
+            {"x":162,"y":1091,"angle":-27},
+            {"x":106,"y":1141,"angle":-57},
+            {"x":79,"y":1209,"angle":-80},
+            {"x":84,"y":1283,"angle":72}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 2
+    },
+    "9": {
+        "from": 2,
+        "to": 5,
+        "color": 0,
+        "spaces": [
+            {"x":172,"y":1112,"angle":-27},
+            {"x":125,"y":1154,"angle":-56},
+            {"x":102,"y":1212,"angle":-81},
+            {"x":107,"y":1275,"angle":72}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 2
+    },
+    "10": {
+        "from": 2,
+        "to": 26,
+        "color": 7,
+        "spaces": [
+            {"x":257,"y":1114,"angle":52},
+            {"x":291,"y":1158,"angle":52}
+        ]
+    },
+    "11": {
+        "from": 2,
+        "to": 26,
+        "color": 4,
+        "spaces": [
+            {"x":234,"y":1124,"angle":53},
+            {"x":272,"y":1173,"angle":52}
+        ]
+    },
+    "12": {
+        "from": 2,
+        "to": 43,
+        "color": 0,
+        "spaces": [
+            {"x":244,"y":1030,"angle":-49}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 1
+    },
+    "13": {
+        "from": 2,
+        "to": 43,
+        "color": 0,
+        "spaces": [
+            {"x":262,"y":1045,"angle":-49}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 1
+    },
+    "14": {
+        "from": 3,
+        "to": 19,
+        "color": 0,
+        "spaces": [
+            {"x":540,"y":1650,"angle":0}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "15": {
+        "from": 3,
+        "to": 19,
+        "color": 0,
+        "spaces": [
+            {"x":541,"y":1671,"angle":0}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "16": {
+        "from": 4,
+        "to": 15,
+        "color": 1,
+        "spaces": [
+            {"x":873,"y":269,"angle":-39},
+            {"x":829,"y":305,"angle":-39}
+        ]
+    },
+    "17": {
+        "from": 4,
+        "to": 16,
+        "color": 6,
+        "spaces": [
+            {"x":866,"y":198,"angle":18},
+            {"x":812,"y":182,"angle":17},
+            {"x":753,"y":165,"angle":17}
+        ]
+    },
+    "18": {
+        "from": 4,
+        "to": 20,
+        "color": 8,
+        "spaces": [
+            {"x":929,"y":290,"angle":82},
+            {"x":936,"y":346,"angle":83},
+            {"x":944,"y":407,"angle":83}
+        ]
+    },
+    "19": {
+        "from": 4,
+        "to": 28,
+        "color": 3,
+        "spaces": [
+            {"x":935,"y":172,"angle":-70},
+            {"x":910,"y":120,"angle":26}
+        ]
+    },
+    "20": {
+        "from": 4,
+        "to": 48,
+        "color": 7,
+        "spaces": [
+            {"x":972,"y":236,"angle":22},
+            {"x":1024,"y":257,"angle":22}
+        ]
+    },
+    "21": {
+        "from": 5,
+        "to": 26,
+        "color": 3,
+        "spaces": [
+            {"x":172,"y":1289,"angle":-23},
+            {"x":229,"y":1265,"angle":-23},
+            {"x":281,"y":1244,"angle":-23}
+        ]
+    },
+    "22": {
+        "from": 5,
+        "to": 31,
+        "color": 1,
+        "spaces": [
+            {"x":190,"y":1320,"angle":1},
+            {"x":246,"y":1320,"angle":-1},
+            {"x":307,"y":1321,"angle":1}
+        ]
+    },
+    "23": {
+        "from": 5,
+        "to": 31,
+        "color": 7,
+        "spaces": [
+            {"x":184,"y":1345,"angle":1},
+            {"x":248,"y":1345,"angle":0},
+            {"x":307,"y":1345,"angle":1}
+        ]
+    },
+    "24": {
+        "from": 5,
+        "to": 36,
+        "color": 0,
+        "spaces": [
+            {"x":116,"y":1388,"angle":84},
+            {"x":134,"y":1449,"angle":65}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 1
+    },
+    "25": {
+        "from": 5,
+        "to": 36,
+        "color": 0,
+        "spaces": [
+            {"x":139,"y":1382,"angle":82},
+            {"x":157,"y":1442,"angle":64}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 1
+    },
+    "26": {
+        "from": 6,
+        "to": 17,
+        "color": 6,
+        "spaces": [
+            {"x":540,"y":496,"angle":24},
+            {"x":488,"y":473,"angle":24}
+        ]
+    },
+    "27": {
+        "from": 6,
+        "to": 17,
+        "color": 1,
+        "spaces": [
+            {"x":530,"y":518,"angle":24},
+            {"x":479,"y":496,"angle":24}
+        ]
+    },
+    "28": {
+        "from": 6,
+        "to": 35,
+        "color": 5,
+        "spaces": [
+            {"x":640,"y":483,"angle":-38}
+        ]
+    },
+    "29": {
+        "from": 6,
+        "to": 41,
+        "color": 4,
+        "spaces": [
+            {"x":641,"y":540,"angle":0}
+        ]
+    },
+    "30": {
+        "from": 6,
+        "to": 45,
+        "color": 2,
+        "spaces": [
+            {"x":593,"y":589,"angle":80},
+            {"x":604,"y":651,"angle":80},
+            {"x":614,"y":711,"angle":80}
+        ]
+    },
+    "31": {
+        "from": 6,
+        "to": 45,
+        "color": 3,
+        "spaces": [
+            {"x":618,"y":591,"angle":80},
+            {"x":628,"y":647,"angle":80},
+            {"x":638,"y":707,"angle":80}
+        ]
+    },
+    "32": {
+        "from": 6,
+        "to": 49,
+        "color": 8,
+        "spaces": [
+            {"x":545,"y":587,"angle":-56},
+            {"x":510,"y":639,"angle":-56},
+            {"x":484,"y":678,"angle":-56}
+        ]
+    },
+    "33": {
+        "from": 7,
+        "to": 13,
+        "color": 0,
+        "spaces": [
+            {"x":869,"y":1615,"angle":28},
+            {"x":809,"y":1597,"angle":7}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "34": {
+        "from": 7,
+        "to": 18,
+        "color": 5,
+        "spaces": [
+            {"x":936,"y":1619,"angle":-57},
+            {"x":966,"y":1572,"angle":-57}
+        ]
+    },
+    "35": {
+        "from": 7,
+        "to": 18,
+        "color": 4,
+        "spaces": [
+            {"x":953,"y":1637,"angle":-57},
+            {"x":987,"y":1585,"angle":-57}
+        ]
+    },
+    "36": {
+        "from": 7,
+        "to": 19,
+        "color": 0,
+        "spaces": [
+            {"x":855,"y":1648,"angle":0},
+            {"x":794,"y":1648,"angle":0},
+            {"x":732,"y":1649,"angle":0},
+            {"x":671,"y":1648,"angle":0}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "37": {
+        "from": 7,
+        "to": 19,
+        "color": 0,
+        "spaces": [
+            {"x":855,"y":1671,"angle":0},
+            {"x":794,"y":1671,"angle":0},
+            {"x":732,"y":1671,"angle":0},
+            {"x":671,"y":1671,"angle":0}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "38": {
+        "from": 8,
+        "to": 14,
+        "color": 3,
+        "spaces": [
+            {"x":540,"y":1413,"angle":-78},
+            {"x":552,"y":1358,"angle":-79}
+        ]
+    },
+    "39": {
+        "from": 8,
+        "to": 19,
+        "color": 0,
+        "spaces": [
+            {"x":543,"y":1540,"angle":71},
+            {"x":564,"y":1598,"angle":71}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "40": {
+        "from": 8,
+        "to": 19,
+        "color": 0,
+        "spaces": [
+            {"x":565,"y":1532,"angle":70},
+            {"x":586,"y":1590,"angle":72}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "41": {
+        "from": 8,
+        "to": 30,
+        "color": 5,
+        "spaces": [
+            {"x":573,"y":1440,"angle":-39},
+            {"x":616,"y":1404,"angle":-36},
+            {"x":665,"y":1368,"angle":-36}
+        ]
+    },
+    "42": {
+        "from": 8,
+        "to": 30,
+        "color": 2,
+        "spaces": [
+            {"x":584,"y":1462,"angle":-38},
+            {"x":632,"y":1424,"angle":-38},
+            {"x":685,"y":1382,"angle":-38}
+        ]
+    },
+    "43": {
+        "from": 8,
+        "to": 31,
+        "color": 6,
+        "spaces": [
+            {"x":500,"y":1430,"angle":56},
+            {"x":468,"y":1382,"angle":56}
+        ]
+    },
+    "44": {
+        "from": 8,
+        "to": 31,
+        "color": 3,
+        "spaces": [
+            {"x":480,"y":1443,"angle":56},
+            {"x":445,"y":1391,"angle":57}
+        ]
+    },
+    "45": {
+        "from": 9,
+        "to": 11,
+        "color": 8,
+        "spaces": [
+            {"x":1009,"y":999,"angle":-50},
+            {"x":1042,"y":952,"angle":-60},
+            {"x":1071,"y":890,"angle":-70}
+        ]
+    },
+    "46": {
+        "from": 9,
+        "to": 24,
+        "color": 1,
+        "spaces": [
+            {"x":944,"y":983,"angle":88}
+        ]
+    },
+    "47": {
+        "from": 9,
+        "to": 24,
+        "color": 5,
+        "spaces": [
+            {"x":968,"y":982,"angle":88}
+        ]
+    },
+    "48": {
+        "from": 9,
+        "to": 37,
+        "color": 0,
+        "spaces": [
+            {"x":920,"y":1074,"angle":-51},
+            {"x":877,"y":1120,"angle":-41},
+            {"x":829,"y":1157,"angle":-30},
+            {"x":771,"y":1185,"angle":-21}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "49": {
+        "from": 9,
+        "to": 37,
+        "color": 0,
+        "spaces": [
+            {"x":938,"y":1089,"angle":-52},
+            {"x":892,"y":1137,"angle":-41},
+            {"x":839,"y":1176,"angle":-32},
+            {"x":782,"y":1206,"angle":-20}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "50": {
+        "from": 9,
+        "to": 39,
+        "color": 0,
+        "spaces": [
+            {"x":981,"y":1099,"angle":81}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "51": {
+        "from": 9,
+        "to": 39,
+        "color": 0,
+        "spaces": [
+            {"x":1005,"y":1096,"angle":84}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "52": {
+        "from": 9,
+        "to": 40,
+        "color": 3,
+        "spaces": [
+            {"x":900,"y":981,"angle":46}
+        ]
+    },
+    "53": {
+        "from": 9,
+        "to": 44,
+        "color": 2,
+        "spaces": [
+            {"x":898,"y":1032,"angle":-1}
+        ]
+    },
+    "54": {
+        "from": 10,
+        "to": 16,
+        "color": 0,
+        "spaces": [
+            {"x":572,"y":113,"angle":40},
+            {"x":626,"y":145,"angle":21}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "55": {
+        "from": 10,
+        "to": 28,
+        "color": 0,
+        "spaces": [
+            {"x":611,"y":74,"angle":0},
+            {"x":672,"y":74,"angle":0},
+            {"x":734,"y":72,"angle":0},
+            {"x":795,"y":72,"angle":0}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 2
+    },
+    "56": {
+        "from": 10,
+        "to": 28,
+        "color": 0,
+        "spaces": [
+            {"x":611,"y":97,"angle":0},
+            {"x":672,"y":97,"angle":0},
+            {"x":734,"y":95,"angle":0},
+            {"x":795,"y":95,"angle":0}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 2
+    },
+    "57": {
+        "from": 10,
+        "to": 42,
+        "color": 0,
+        "spaces": [
+            {"x":495,"y":77,"angle":-18},
+            {"x":433,"y":112,"angle":-39},
+            {"x":387,"y":165,"angle":-58},
+            {"x":361,"y":231,"angle":-79}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 2
+    },
+    "58": {
+        "from": 10,
+        "to": 42,
+        "color": 0,
+        "spaces": [
+            {"x":503,"y":99,"angle":-19},
+            {"x":448,"y":129,"angle":-39},
+            {"x":406,"y":177,"angle":-59},
+            {"x":389,"y":244,"angle":-78}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 2
+    },
+    "59": {
+        "from": 10,
+        "to": 50,
+        "color": 8,
+        "spaces": [
+            {"x":527,"y":141,"angle":-78},
+            {"x":519,"y":209,"angle":-88},
+            {"x":523,"y":266,"angle":82}
+        ]
+    },
+    "60": {
+        "from": 11,
+        "to": 22,
+        "color": 6,
+        "spaces": [
+            {"x":1054,"y":795,"angle":59},
+            {"x":1021,"y":742,"angle":59}
+        ]
+    },
+    "61": {
+        "from": 11,
+        "to": 24,
+        "color": 7,
+        "spaces": [
+            {"x":1042,"y":869,"angle":-44},
+            {"x":1002,"y":908,"angle":-45}
+        ]
+    },
+    "62": {
+        "from": 11,
+        "to": 25,
+        "color": 2,
+        "spaces": [
+            {"x":1085,"y":767,"angle":-90},
+            {"x":1076,"y":705,"angle":78},
+            {"x":1056,"y":644,"angle":65}
+        ]
+    },
+    "63": {
+        "from": 12,
+        "to": 20,
+        "color": 3,
+        "spaces": [
+            {"x":937,"y":531,"angle":-70}
+        ]
+    },
+    "64": {
+        "from": 12,
+        "to": 22,
+        "color": 7,
+        "spaces": [
+            {"x":940,"y":648,"angle":57}
+        ]
+    },
+    "65": {
+        "from": 12,
+        "to": 25,
+        "color": 4,
+        "spaces": [
+            {"x":963,"y":592,"angle":4}
+        ]
+    },
+    "66": {
+        "from": 12,
+        "to": 32,
+        "color": 2,
+        "spaces": [
+            {"x":864,"y":593,"angle":-6},
+            {"x":802,"y":599,"angle":-6}
+        ]
+    },
+    "67": {
+        "from": 13,
+        "to": 18,
+        "color": 0,
+        "spaces": [
+            {"x":812,"y":1564,"angle":-9},
+            {"x":873,"y":1554,"angle":-9},
+            {"x":933,"y":1544,"angle":-10}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "68": {
+        "from": 13,
+        "to": 19,
+        "color": 0,
+        "spaces": [
+            {"x":700,"y":1577,"angle":-10},
+            {"x":641,"y":1598,"angle":-29}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "69": {
+        "from": 13,
+        "to": 19,
+        "color": 0,
+        "spaces": [
+            {"x":707,"y":1599,"angle":-10},
+            {"x":648,"y":1620,"angle":-30}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "70": {
+        "from": 13,
+        "to": 30,
+        "color": 7,
+        "spaces": [
+            {"x":739,"y":1526,"angle":82},
+            {"x":729,"y":1466,"angle":81},
+            {"x":720,"y":1410,"angle":81}
+        ]
+    },
+    "71": {
+        "from": 13,
+        "to": 30,
+        "color": 8,
+        "spaces": [
+            {"x":763,"y":1523,"angle":82},
+            {"x":754,"y":1461,"angle":82},
+            {"x":743,"y":1400,"angle":81}
+        ]
+    },
+    "72": {
+        "from": 13,
+        "to": 47,
+        "color": 0,
+        "spaces": [
+            {"x":800,"y":1514,"angle":-70},
+            {"x":821,"y":1456,"angle":-70}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "73": {
+        "from": 14,
+        "to": 26,
+        "color": 6,
+        "spaces": [
+            {"x":493,"y":1257,"angle":17},
+            {"x":435,"y":1239,"angle":17},
+            {"x":381,"y":1222,"angle":17}
+        ]
+    },
+    "74": {
+        "from": 14,
+        "to": 30,
+        "color": 6,
+        "spaces": [
+            {"x":651,"y":1316,"angle":22}
+        ]
+    },
+    "75": {
+        "from": 14,
+        "to": 31,
+        "color": 2,
+        "spaces": [
+            {"x":487,"y":1296,"angle":-14}
+        ]
+    },
+    "76": {
+        "from": 14,
+        "to": 31,
+        "color": 8,
+        "spaces": [
+            {"x":497,"y":1317,"angle":-14}
+        ]
+    },
+    "77": {
+        "from": 14,
+        "to": 31,
+        "color": 5,
+        "spaces": [
+            {"x":497,"y":1342,"angle":-14}
+        ]
+    },
+    "78": {
+        "from": 14,
+        "to": 33,
+        "color": 4,
+        "spaces": [
+            {"x":516,"y":1225,"angle":49},
+            {"x":480,"y":1173,"angle":61},
+            {"x":451,"y":1118,"angle":65},
+            {"x":429,"y":1066,"angle":69},
+            {"x":410,"y":1000,"angle":79}
+        ]
+    },
+    "79": {
+        "from": 14,
+        "to": 37,
+        "color": 8,
+        "spaces": [
+            {"x":620,"y":1229,"angle":-24}
+        ]
+    },
+    "80": {
+        "from": 14,
+        "to": 37,
+        "color": 7,
+        "spaces": [
+            {"x":629,"y":1251,"angle":-25}
+        ]
+    },
+    "81": {
+        "from": 14,
+        "to": 37,
+        "color": 3,
+        "spaces": [
+            {"x":644,"y":1270,"angle":-24}
+        ]
+    },
+    "82": {
+        "from": 14,
+        "to": 38,
+        "color": 1,
+        "spaces": [
+            {"x":557,"y":1209,"angle":82},
+            {"x":550,"y":1147,"angle":86},
+            {"x":548,"y":1092,"angle":89},
+            {"x":554,"y":1029,"angle":-79}
+        ]
+    },
+    "83": {
+        "from": 15,
+        "to": 16,
+        "color": 2,
+        "spaces": [
+            {"x":769,"y":292,"angle":82},
+            {"x":755,"y":231,"angle":62},
+            {"x":716,"y":182,"angle":42}
+        ]
+    },
+    "84": {
+        "from": 15,
+        "to": 20,
+        "color": 5,
+        "spaces": [
+            {"x":818,"y":375,"angle":37},
+            {"x":864,"y":410,"angle":36},
+            {"x":913,"y":446,"angle":36}
+        ]
+    },
+    "85": {
+        "from": 15,
+        "to": 35,
+        "color": 6,
+        "spaces": [
+            {"x":737,"y":399,"angle":-54}
+        ]
+    },
+    "86": {
+        "from": 15,
+        "to": 50,
+        "color": 7,
+        "spaces": [
+            {"x":719,"y":346,"angle":4},
+            {"x":658,"y":342,"angle":4},
+            {"x":602,"y":339,"angle":3}
+        ]
+    },
+    "87": {
+        "from": 16,
+        "to": 28,
+        "color": 0,
+        "spaces": [
+            {"x":736,"y":129,"angle":-12},
+            {"x":800,"y":123,"angle":0}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "88": {
+        "from": 16,
+        "to": 50,
+        "color": 4,
+        "spaces": [
+            {"x":645,"y":198,"angle":-53},
+            {"x":609,"y":247,"angle":-53},
+            {"x":575,"y":292,"angle":-53}
+        ]
+    },
+    "89": {
+        "from": 17,
+        "to": 29,
+        "color": 4,
+        "spaces": [
+            {"x":374,"y":425,"angle":19}
+        ]
+    },
+    "90": {
+        "from": 17,
+        "to": 29,
+        "color": 3,
+        "spaces": [
+            {"x":368,"y":449,"angle":19}
+        ]
+    },
+    "91": {
+        "from": 17,
+        "to": 49,
+        "color": 7,
+        "spaces": [
+            {"x":431,"y":525,"angle":86},
+            {"x":435,"y":587,"angle":86},
+            {"x":439,"y":648,"angle":86}
+        ]
+    },
+    "92": {
+        "from": 17,
+        "to": 50,
+        "color": 2,
+        "spaces": [
+            {"x":462,"y":418,"angle":-45},
+            {"x":502,"y":378,"angle":-45}
+        ]
+    },
+    "93": {
+        "from": 18,
+        "to": 34,
+        "color": 6,
+        "spaces": [
+            {"x":1018,"y":1480,"angle":-64},
+            {"x":1042,"y":1430,"angle":-64}
+        ]
+    },
+    "94": {
+        "from": 18,
+        "to": 34,
+        "color": 8,
+        "spaces": [
+            {"x":1039,"y":1492,"angle":-64},
+            {"x":1067,"y":1435,"angle":-64}
+        ]
+    },
+    "95": {
+        "from": 18,
+        "to": 47,
+        "color": 0,
+        "spaces": [
+            {"x":929,"y":1497,"angle":44},
+            {"x":884,"y":1455,"angle":44}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "96": {
+        "from": 18,
+        "to": 47,
+        "color": 0,
+        "spaces": [
+            {"x":945,"y":1480,"angle":43},
+            {"x":899,"y":1437,"angle":43}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "97": {
+        "from": 20,
+        "to": 25,
+        "color": 7,
+        "spaces": [
+            {"x":989,"y":535,"angle":61}
+        ]
+    },
+    "98": {
+        "from": 20,
+        "to": 48,
+        "color": 4,
+        "spaces": [
+            {"x":984,"y":425,"angle":-64},
+            {"x":1009,"y":375,"angle":-63},
+            {"x":1038,"y":320,"angle":-62}
+        ]
+    },
+    "99": {
+        "from": 21,
+        "to": 31,
+        "color": 2,
+        "spaces": [
+            {"x":351,"y":1426,"angle":-71}
+        ]
+    },
+    "100": {
+        "from": 21,
+        "to": 31,
+        "color": 4,
+        "spaces": [
+            {"x":374,"y":1433,"angle":-71}
+        ]
+    },
+    "101": {
+        "from": 21,
+        "to": 36,
+        "color": 0,
+        "spaces": [
+            {"x":294,"y":1494,"angle":-9},
+            {"x":231,"y":1493,"angle":10}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 1
+    },
+    "102": {
+        "from": 21,
+        "to": 36,
+        "color": 0,
+        "spaces": [
+            {"x":294,"y":1517,"angle":-9},
+            {"x":231,"y":1516,"angle":10}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 1
+    },
+    "103": {
+        "from": 22,
+        "to": 24,
+        "color": 8,
+        "spaces": [
+            {"x":963,"y":763,"angle":-82},
+            {"x":954,"y":824,"angle":-82},
+            {"x":946,"y":880,"angle":-82}
+        ]
+    },
+    "104": {
+        "from": 22,
+        "to": 24,
+        "color": 2,
+        "spaces": [
+            {"x":988,"y":761,"angle":-83},
+            {"x":979,"y":823,"angle":-82},
+            {"x":970,"y":884,"angle":-82}
+        ]
+    },
+    "105": {
+        "from": 22,
+        "to": 25,
+        "color": 5,
+        "spaces": [
+            {"x":988,"y":648,"angle":-74}
+        ]
+    },
+    "106": {
+        "from": 22,
+        "to": 25,
+        "color": 1,
+        "spaces": [
+            {"x":1011,"y":655,"angle":-73}
+        ]
+    },
+    "107": {
+        "from": 22,
+        "to": 32,
+        "color": 3,
+        "spaces": [
+            {"x":917,"y":683,"angle":23},
+            {"x":865,"y":661,"angle":22},
+            {"x":809,"y":637,"angle":23}
+        ]
+    },
+    "108": {
+        "from": 22,
+        "to": 46,
+        "color": 4,
+        "spaces": [
+            {"x":925,"y":730,"angle":-26},
+            {"x":870,"y":757,"angle":-26},
+            {"x":815,"y":783,"angle":-26},
+            {"x":764,"y":808,"angle":-26}
+        ]
+    },
+    "109": {
+        "from": 23,
+        "to": 34,
+        "color": 2,
+        "spaces": [
+            {"x":1011,"y":1315,"angle":26}
+        ]
+    },
+    "110": {
+        "from": 23,
+        "to": 34,
+        "color": 7,
+        "spaces": [
+            {"x":1002,"y":1337,"angle":25}
+        ]
+    },
+    "111": {
+        "from": 23,
+        "to": 37,
+        "color": 0,
+        "spaces": [
+            {"x":904,"y":1286,"angle":-4},
+            {"x":843,"y":1285,"angle":5},
+            {"x":780,"y":1274,"angle":16}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "112": {
+        "from": 23,
+        "to": 39,
+        "color": 8,
+        "spaces": [
+            {"x":964,"y":1223,"angle":-80}
+        ]
+    },
+    "113": {
+        "from": 23,
+        "to": 39,
+        "color": 1,
+        "spaces": [
+            {"x":988,"y":1226,"angle":-80}
+        ]
+    },
+    "114": {
+        "from": 23,
+        "to": 47,
+        "color": 0,
+        "spaces": [
+            {"x":936,"y":1312,"angle":-39},
+            {"x":886,"y":1352,"angle":-38}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "115": {
+        "from": 24,
+        "to": 40,
+        "color": 6,
+        "spaces": [
+            {"x":902,"y":934,"angle":-1}
+        ]
+    },
+    "116": {
+        "from": 25,
+        "to": 48,
+        "color": 1,
+        "spaces": [
+            {"x":1038,"y":527,"angle":-82},
+            {"x":1046,"y":472,"angle":-82},
+            {"x":1055,"y":410,"angle":-81},
+            {"x":1064,"y":349,"angle":-81}
+        ]
+    },
+    "117": {
+        "from": 26,
+        "to": 31,
+        "color": 2,
+        "spaces": [
+            {"x":366,"y":1259,"angle":59}
+        ]
+    },
+    "118": {
+        "from": 26,
+        "to": 31,
+        "color": 8,
+        "spaces": [
+            {"x":345,"y":1271,"angle":59}
+        ]
+    },
+    "119": {
+        "from": 26,
+        "to": 43,
+        "color": 1,
+        "spaces": [
+            {"x":334,"y":1162,"angle":-77},
+            {"x":336,"y":1098,"angle":79},
+            {"x":309,"y":1041,"angle":52}
+        ]
+    },
+    "120": {
+        "from": 26,
+        "to": 43,
+        "color": 5,
+        "spaces": [
+            {"x":360,"y":1166,"angle":-77},
+            {"x":360,"y":1094,"angle":79},
+            {"x":328,"y":1026,"angle":52}
+        ]
+    },
+    "121": {
+        "from": 27,
+        "to": 29,
+        "color": 0,
+        "spaces": [
+            {"x":231,"y":638,"angle":62},
+            {"x":213,"y":566,"angle":-90},
+            {"x":227,"y":494,"angle":-67},
+            {"x":273,"y":435,"angle":-38}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 2
+    },
+    "122": {
+        "from": 27,
+        "to": 29,
+        "color": 0,
+        "spaces": [
+            {"x":252,"y":626,"angle":62},
+            {"x":236,"y":566,"angle":-90},
+            {"x":248,"y":503,"angle":-66},
+            {"x":288,"y":454,"angle":-38}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 2
+    },
+    "123": {
+        "from": 27,
+        "to": 43,
+        "color": 0,
+        "spaces": [
+            {"x":236,"y":701,"angle":-62},
+            {"x":215,"y":768,"angle":-82},
+            {"x":212,"y":834,"angle":89},
+            {"x":221,"y":900,"angle":78},
+            {"x":247,"y":966,"angle":58}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 3
+    },
+    "124": {
+        "from": 27,
+        "to": 43,
+        "color": 0,
+        "spaces": [
+            {"x":256,"y":711,"angle":-62},
+            {"x":238,"y":771,"angle":-82},
+            {"x":236,"y":835,"angle":89},
+            {"x":244,"y":895,"angle":79},
+            {"x":268,"y":953,"angle":58}
+        ],
+        "locomotives": 2,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 3
+    },
+    "125": {
+        "from": 27,
+        "to": 49,
+        "color": 1,
+        "spaces": [
+            {"x":333,"y":681,"angle":17},
+            {"x":392,"y":699,"angle":17}
+        ]
+    },
+    "126": {
+        "from": 28,
+        "to": 48,
+        "color": 5,
+        "spaces": [
+            {"x":928,"y":100,"angle":24},
+            {"x":984,"y":129,"angle":31},
+            {"x":1031,"y":169,"angle":50},
+            {"x":1063,"y":223,"angle":71}
+        ]
+    },
+    "127": {
+        "from": 29,
+        "to": 42,
+        "color": 0,
+        "spaces": [
+            {"x":287,"y":372,"angle":84},
+            {"x":322,"y":307,"angle":-49}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 1
+    },
+    "128": {
+        "from": 29,
+        "to": 42,
+        "color": 0,
+        "spaces": [
+            {"x":310,"y":374,"angle":85},
+            {"x":340,"y":322,"angle":-49}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2,
+        "drawingBonus": 1
+    },
+    "129": {
+        "from": 30,
+        "to": 37,
+        "color": 4,
+        "spaces": [
+            {"x":701,"y":1294,"angle":84}
+        ]
+    },
+    "130": {
+        "from": 30,
+        "to": 37,
+        "color": 1,
+        "spaces": [
+            {"x":725,"y":1292,"angle":84}
+        ]
+    },
+    "131": {
+        "from": 30,
+        "to": 47,
+        "color": 0,
+        "spaces": [
+            {"x":791,"y":1358,"angle":19}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "132": {
+        "from": 30,
+        "to": 47,
+        "color": 0,
+        "spaces": [
+            {"x":784,"y":1380,"angle":19}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "133": {
+        "from": 32,
+        "to": 35,
+        "color": 4,
+        "spaces": [
+            {"x":751,"y":543,"angle":67},
+            {"x":728,"y":491,"angle":67}
+        ]
+    },
+    "134": {
+        "from": 32,
+        "to": 41,
+        "color": 7,
+        "spaces": [
+            {"x":724,"y":569,"angle":49}
+        ]
+    },
+    "135": {
+        "from": 32,
+        "to": 46,
+        "color": 1,
+        "spaces": [
+            {"x":750,"y":659,"angle":-81},
+            {"x":740,"y":720,"angle":-81},
+            {"x":729,"y":775,"angle":-80}
+        ]
+    },
+    "136": {
+        "from": 33,
+        "to": 38,
+        "color": 3,
+        "spaces": [
+            {"x":459,"y":952,"angle":6},
+            {"x":515,"y":957,"angle":5}
+        ]
+    },
+    "137": {
+        "from": 33,
+        "to": 38,
+        "color": 8,
+        "spaces": [
+            {"x":457,"y":976,"angle":5},
+            {"x":513,"y":982,"angle":6}
+        ]
+    },
+    "138": {
+        "from": 33,
+        "to": 43,
+        "color": 2,
+        "spaces": [
+            {"x":341,"y":963,"angle":-20}
+        ]
+    },
+    "139": {
+        "from": 33,
+        "to": 43,
+        "color": 7,
+        "spaces": [
+            {"x":347,"y":985,"angle":-22}
+        ]
+    },
+    "140": {
+        "from": 33,
+        "to": 49,
+        "color": 6,
+        "spaces": [
+            {"x":415,"y":892,"angle":-80},
+            {"x":425,"y":836,"angle":-80},
+            {"x":435,"y":776,"angle":-80}
+        ]
+    },
+    "141": {
+        "from": 34,
+        "to": 39,
+        "color": 3,
+        "spaces": [
+            {"x":1058,"y":1314,"angle":81},
+            {"x":1042,"y":1254,"angle":71},
+            {"x":1019,"y":1203,"angle":60}
+        ]
+    },
+    "142": {
+        "from": 34,
+        "to": 39,
+        "color": 5,
+        "spaces": [
+            {"x":1082,"y":1310,"angle":81},
+            {"x":1065,"y":1246,"angle":70},
+            {"x":1037,"y":1185,"angle":60}
+        ]
+    },
+    "143": {
+        "from": 34,
+        "to": 47,
+        "color": 0,
+        "spaces": [
+            {"x":1021,"y":1374,"angle":-8},
+            {"x":960,"y":1382,"angle":-7},
+            {"x":900,"y":1389,"angle":-7}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "144": {
+        "from": 35,
+        "to": 41,
+        "color": 1,
+        "spaces": [
+            {"x":691,"y":485,"angle":-87}
+        ]
+    },
+    "145": {
+        "from": 35,
+        "to": 50,
+        "color": 3,
+        "spaces": [
+            {"x":645,"y":405,"angle":30},
+            {"x":596,"y":377,"angle":28}
+        ]
+    },
+    "146": {
+        "from": 37,
+        "to": 38,
+        "color": 6,
+        "spaces": [
+            {"x":654,"y":1136,"angle":62},
+            {"x":625,"y":1082,"angle":61},
+            {"x":598,"y":1032,"angle":63}
+        ]
+    },
+    "147": {
+        "from": 37,
+        "to": 38,
+        "color": 2,
+        "spaces": [
+            {"x":676,"y":1126,"angle":62},
+            {"x":646,"y":1071,"angle":62},
+            {"x":616,"y":1015,"angle":62}
+        ]
+    },
+    "148": {
+        "from": 37,
+        "to": 39,
+        "color": 0,
+        "spaces": [
+            {"x":782,"y":1239,"angle":-4},
+            {"x":843,"y":1229,"angle":-14},
+            {"x":902,"y":1208,"angle":-25},
+            {"x":957,"y":1178,"angle":-33}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "149": {
+        "from": 37,
+        "to": 44,
+        "color": 0,
+        "spaces": [
+            {"x":758,"y":1118,"angle":-50},
+            {"x":797,"y":1071,"angle":-50}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "150": {
+        "from": 37,
+        "to": 44,
+        "color": 0,
+        "spaces": [
+            {"x":775,"y":1133,"angle":-50},
+            {"x":815,"y":1086,"angle":-50}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "151": {
+        "from": 38,
+        "to": 45,
+        "color": 5,
+        "spaces": [
+            {"x":564,"y":928,"angle":-86},
+            {"x":574,"y":863,"angle":-76},
+            {"x":598,"y":795,"angle":-66}
+        ]
+    },
+    "152": {
+        "from": 38,
+        "to": 45,
+        "color": 7,
+        "spaces": [
+            {"x":589,"y":924,"angle":-86},
+            {"x":599,"y":863,"angle":-75},
+            {"x":620,"y":805,"angle":-66}
+        ]
+    },
+    "153": {
+        "from": 38,
+        "to": 46,
+        "color": 0,
+        "spaces": [
+            {"x":639,"y":962,"angle":-14},
+            {"x":692,"y":930,"angle":-47},
+            {"x":715,"y":872,"angle":-90}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "154": {
+        "from": 40,
+        "to": 44,
+        "color": 4,
+        "spaces": [
+            {"x":833,"y":985,"angle":88}
+        ]
+    },
+    "155": {
+        "from": 40,
+        "to": 44,
+        "color": 8,
+        "spaces": [
+            {"x":857,"y":985,"angle":89}
+        ]
+    },
+    "156": {
+        "from": 40,
+        "to": 46,
+        "color": 6,
+        "spaces": [
+            {"x":820,"y":891,"angle":42},
+            {"x":776,"y":851,"angle":41}
+        ]
+    },
+    "157": {
+        "from": 40,
+        "to": 46,
+        "color": 5,
+        "spaces": [
+            {"x":804,"y":910,"angle":42},
+            {"x":763,"y":872,"angle":41}
+        ]
+    },
+    "158": {
+        "from": 42,
+        "to": 50,
+        "color": 5,
+        "spaces": [
+            {"x":427,"y":297,"angle":14},
+            {"x":481,"y":312,"angle":16}
+        ]
+    },
+    "159": {
+        "from": 45,
+        "to": 46,
+        "color": 0,
+        "spaces": [
+            {"x":683,"y":787,"angle":48}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "160": {
+        "from": 45,
+        "to": 46,
+        "color": 0,
+        "spaces": [
+            {"x":666,"y":804,"angle":48}
+        ],
+        "locomotives": 1,
+        "canPayFerriesWithAnySetOfCards": 2
+    },
+    "161": {
+        "from": 45,
+        "to": 49,
+        "color": 4,
+        "spaces": [
+            {"x":568,"y":745,"angle":13},
+            {"x":510,"y":731,"angle":14}
+        ]
+    }
+}

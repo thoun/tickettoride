@@ -2,12 +2,11 @@
 
 use Bga\Games\TicketToRide\Objects\Map;
 
-require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class IndiaMap extends Map {
-    public function __construct(array $cities, array $settings) {
-        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
+    public function __construct(array $cities, array $routes, array $settings) {
+        parent::__construct($cities, $routes, getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('You can only play 4 players maximum. Double routes are only available at 4 players.'),
@@ -33,8 +32,8 @@ class IndiaMap extends Map {
     }
 }
 
-function getMap(array $cities, array $settings): Map {
-    return new IndiaMap($cities, $settings);
+function getMap(array $cities, array $routes, array $settings): Map {
+    return new IndiaMap($cities, $routes, $settings);
 }
 
 ?>

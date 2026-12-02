@@ -3,12 +3,11 @@
 use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 
-require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class FranceMap extends Map {
-    public function __construct(array $cities, array $settings) {
-        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
+    public function __construct(array $cities, array $routes, array $settings) {
+        parent::__construct($cities, $routes, getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('Each player starts with 40 trains and 8 Train Car cards.'),
@@ -49,6 +48,6 @@ class FranceMap extends Map {
     }
 }
 
-function getMap(array $cities, array $settings): Map {
-    return new FranceMap($cities, $settings);
+function getMap(array $cities, array $routes, array $settings): Map {
+    return new FranceMap($cities, $routes, $settings);
 }

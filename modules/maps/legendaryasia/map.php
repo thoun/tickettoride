@@ -4,12 +4,11 @@ use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 use Bga\Games\TicketToRide\Objects\Route;
 
-require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class LegendaryAsiaMap extends Map {
-    public function __construct(array $cities, array $settings) {
-        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
+    public function __construct(array $cities, array $routes, array $settings) {
+        parent::__construct($cities, $routes, getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('Legendary Asia is for 2 to 5 players. Double routes are only available in 4 and 5-player games.'),
@@ -76,8 +75,8 @@ class LegendaryAsiaMap extends Map {
     }
 }
 
-function getMap(array $cities, array $settings): Map {
-    return new LegendaryAsiaMap($cities, $settings);
+function getMap(array $cities, array $routes, array $settings): Map {
+    return new LegendaryAsiaMap($cities, $routes, $settings);
 }
 
 ?>

@@ -41,6 +41,6 @@ In case the player cannot pick destination cards nor train car cards, and cannot
 What if he can only construct ? Does he have to ? -> probably yes, no issue here
 What if he can only pick destinations ? Does he have to ? -> asked, can be a negative move for the player
 
-Can you complete the file modules/maps/india/routes.php with all the routes represented as colored rectangles on img/india/map.webp ?
-Each colored rectangle is a RouteSpace, and multiple RouteSpace are forming a Route from one city to another.
-The city IDs, names and coordinates are in `data/maps/india/cities.json`.
+## Editing map routes
+
+The map editor in `misc/editor.html` reads `cities.json` and `routes.json` from `data/maps/<map code>/` and exports the updated JSON in its text fields. Routes are keyed by ID and refer to city IDs. Keep the existing route IDs when editing a released map. Route spaces are listed in order, and optional fields can be omitted when they use the PHP constructor defaults.

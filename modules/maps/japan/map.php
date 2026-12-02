@@ -3,12 +3,11 @@
 use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 
-require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class JapanMap extends Map {
-    public function __construct(array $cities, array $settings) {
-        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
+    public function __construct(array $cities, array $routes, array $settings) {
+        parent::__construct($cities, $routes, getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('All players start with 20 trains instead of 45 trains, and the game has 16 white Bullet Train miniatures.'),
@@ -90,8 +89,8 @@ class JapanMap extends Map {
     }
 }
 
-function getMap(array $cities, array $settings): Map {
-    return new JapanMap($cities, $settings);
+function getMap(array $cities, array $routes, array $settings): Map {
+    return new JapanMap($cities, $routes, $settings);
 }
 
 ?>

@@ -33,6 +33,7 @@ use Bga\Games\TicketToRide\Objects\City;
 use Bga\Games\TicketToRide\Objects\ClaimedRoute;
 use Bga\Games\TicketToRide\Objects\Destination;
 use Bga\Games\TicketToRide\Objects\Map;
+use Bga\Games\TicketToRide\Objects\Route;
 use Bga\Games\TicketToRide\States\ChooseLegendaryCharacter;
 use Bga\Games\TicketToRide\States\DealInitialDestinations;
 
@@ -661,8 +662,10 @@ class Game extends Table {
 
             $cityData = $this->bga->data->loadJson("maps/$mapCode/cities.json");
             $cities = array_map(fn(array $city) => new City(...$city), $cityData);
+            $routeData = $this->bga->data->loadJson("maps/$mapCode/routes.json");
+            $routes = array_map(Route::fromData(...), $routeData);
             $settings = $this->bga->data->loadJson("maps/$mapCode/map.json");
-            $this->map = getMap($cities, $settings);
+            $this->map = getMap($cities, $routes, $settings);
             $this->map->setCode($mapCode);
         }
         return $this->map;

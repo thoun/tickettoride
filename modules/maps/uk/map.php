@@ -4,12 +4,11 @@ use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\Objects\Map;
 use Bga\Games\TicketToRide\Objects\Route;
 
-require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class UkMap extends Map {
-    public function __construct(array $cities, array $settings) {
-        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
+    public function __construct(array $cities, array $routes, array $settings) {
+        parent::__construct($cities, $routes, getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('You can only play 4 players maximum. Double routes are only available at 3 or 4 players.'),
@@ -125,6 +124,6 @@ class UkMap extends Map {
     }
 }
 
-function getMap(array $cities, array $settings): Map {
-    return new UkMap($cities, $settings);
+function getMap(array $cities, array $routes, array $settings): Map {
+    return new UkMap($cities, $routes, $settings);
 }

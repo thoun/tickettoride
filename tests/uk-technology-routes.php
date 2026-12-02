@@ -10,10 +10,9 @@ require_once __DIR__.'/../modules/php/Objects/RouteSpace.php';
 require_once __DIR__.'/../modules/php/Objects/Route.php';
 require_once __DIR__.'/../modules/php/Objects/DestinationCard.php';
 require_once __DIR__.'/../modules/php/Objects/Map.php';
-require_once __DIR__.'/fixtures/map-cities.php';
-require_once __DIR__.'/../modules/maps/uk/map.php';
+require_once __DIR__.'/fixtures/map.php';
 
-$map = new UkMap(loadMapCities('uk'), loadMapJson('uk', 'map'));
+$map = loadMap('uk');
 $routes = $map->routes;
 $assert = static function(int $routeId, array $owned, bool $expected) use ($map, $routes): void {
     if ($map->canClaimRouteWithTechnology($routes[$routeId], $owned) !== $expected) {

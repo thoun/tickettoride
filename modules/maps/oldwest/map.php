@@ -5,7 +5,6 @@ use Bga\Games\TicketToRide\Objects\Route;
 use Bga\Games\TicketToRide\Game;
 use Bga\Games\TicketToRide\States\MoveAlvin;
 
-require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 /**
@@ -13,8 +12,8 @@ require_once(__DIR__.'/destinations.php');
  * list 50 tickets, but destinations.php currently defines 51. => ask the publisher
  */
 class OldWestMap extends Map {
-    public function __construct(array $cities, array $settings) {
-        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
+    public function __construct(array $cities, array $routes, array $settings) {
+        parent::__construct($cities, $routes, getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             /*TODOclienttranslate('Old West is designed for 2 to 6 players. Each player starts with 40 trains.'), => confirm 6th color with publisher */
@@ -94,6 +93,6 @@ class OldWestMap extends Map {
     }
 }
 
-function getMap(array $cities, array $settings): Map {
-    return new OldWestMap($cities, $settings);
+function getMap(array $cities, array $routes, array $settings): Map {
+    return new OldWestMap($cities, $routes, $settings);
 }

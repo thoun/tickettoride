@@ -23,12 +23,12 @@ namespace {
     require_once __DIR__.'/../modules/php/Objects/Route.php';
     require_once __DIR__.'/../modules/php/Objects/RouteSpace.php';
     require_once __DIR__.'/../modules/php/MapManager.php';
-    require_once __DIR__.'/../modules/maps/nordiccountries/routes.php';
+    require_once __DIR__.'/fixtures/map.php';
 
     $map = new Map([], [], []);
     $map->locomotiveUsageRestriction = Map::LOCOMOTIVE_TUNNEL | Map::LOCOMOTIVE_FERRY;
     $manager = new MapManager(new Game($map));
-    $routes = getRoutes();
+    $routes = loadMapRoutes('nordiccountries');
 
     $hand = function(array $types): array {
         return array_map(fn($index, $type) => (object)['id' => $index + 1, 'type' => $type], array_keys($types), $types);

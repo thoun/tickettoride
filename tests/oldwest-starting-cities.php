@@ -85,8 +85,7 @@ namespace {
     foreach (['Map', 'City', 'Route', 'RouteSpace', 'DestinationCard', 'PlacedBuilding'] as $class) {
         require_once __DIR__.'/../modules/php/Objects/'.$class.'.php';
     }
-    require_once __DIR__.'/fixtures/map-cities.php';
-    require_once __DIR__.'/../modules/maps/oldwest/map.php';
+    require_once __DIR__.'/fixtures/map.php';
     require_once __DIR__.'/../modules/php/BuildingManager.php';
     require_once __DIR__.'/../modules/php/States/PrivateChooseInitialDestinations.php';
     require_once __DIR__.'/../modules/php/States/ChooseStartingCity.php';
@@ -107,7 +106,7 @@ namespace {
     foreach ([2, 3, 5, 6] as $count) {
         // Deliberately unsorted ids: selection must follow turn order, not id order.
         $players = array_slice([81, 17, 63, 24, 95, 32], 0, $count);
-        $game = new Game(new \OldWestMap(loadMapCities('oldwest'), loadMapJson('oldwest', 'map')), $players);
+        $game = new Game(loadMap('oldwest'), $players);
         foreach ($players as $player) {
             check($game->buildingManager->getRemainingCityMarkers($player) === 3, 'Players need 3 markers');
         }

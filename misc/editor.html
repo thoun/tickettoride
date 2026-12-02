@@ -25,7 +25,9 @@ then choose the map name code and select the tickettoride root folder on the pro
                 Color <select id="route-color"></select>
                 Tunnel <input type="checkbox" id="route-tunnel" />
                 Locomotives <input type="number" id="route-locomotives" />
+                <label>Space on top <input type="checkbox" id="route-space-top" /></label>
                 <span class="specific-route-field" data-route-argument="canPayWithAnySetOfCards" hidden>Any-card set <input type="number" id="route-can-pay-with-any-set-of-cards" /></span>
+                <span class="specific-route-field" data-route-argument="canPayFerriesWithAnySetOfCards" hidden>Matching cards per ferry locomotive <input type="number" id="route-can-pay-ferries-with-any-set-of-cards" /></span>
                 <span class="specific-route-field" data-route-argument="mountain" hidden>Mountain <input type="number" id="route-mountain" /></span>
                 <span class="specific-route-field" data-route-argument="stockShares" hidden>Stock shares <input type="text" id="route-stock-shares" /></span>
                 <span class="specific-route-field" data-route-argument="bulletTrainSpaceIndex" hidden>Bullet train <input type="checkbox" id="route-bullet-train-space-index" /></span>
@@ -51,9 +53,10 @@ then choose the map name code and select the tickettoride root folder on the pro
                 To <select id="new-route-to"></select>
                 Color <select id="new-route-color"></select>
                 Tunnel <input type="checkbox" id="new-route-tunnel" />
-                Number of spaces <input type="number" id="new-route-spaces" value="1" />
+                Number of spaces <input type="number" id="new-route-spaces" value="1" min="1" required />
                 Locomotives <input type="number" id="new-route-locomotives" value="0" />
                 <span class="specific-route-field" data-route-argument="canPayWithAnySetOfCards" hidden>Any-card set <input type="number" id="new-route-can-pay-with-any-set-of-cards" /></span>
+                <span class="specific-route-field" data-route-argument="canPayFerriesWithAnySetOfCards" hidden>Matching cards per ferry locomotive <input type="number" id="new-route-can-pay-ferries-with-any-set-of-cards" /></span>
                 <span class="specific-route-field" data-route-argument="mountain" hidden>Mountain <input type="number" id="new-route-mountain" value="0" /></span>
                 <span class="specific-route-field" data-route-argument="stockShares" hidden>Stock shares <input type="text" id="new-route-stock-shares" value="[]" /></span>
                 <span class="specific-route-field" data-route-argument="ferryWaves" hidden>Ferry waves <input type="number" id="new-route-ferry-waves" value="0" /></span>
@@ -79,6 +82,6 @@ then choose the map name code and select the tickettoride root folder on the pro
             </fieldset>
         </div>
 
-        <script type="text/javascript" src="./editor.js?v=2"></script>
+        <script type="text/javascript" src="./editor.js?v=3"></script>
     </body>
 </html>

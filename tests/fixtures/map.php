@@ -1,6 +1,18 @@
 <?php
 
 use Bga\Games\TicketToRide\Objects\City;
+use Bga\Games\TicketToRide\Objects\Map;
+use Bga\Games\TicketToRide\Objects\Route;
+
+function loadMap(string $mapCode): Map {
+    require_once __DIR__."/../../modules/maps/$mapCode/map.php";
+    return getMap(loadMapCities($mapCode), loadMapRoutes($mapCode), loadMapJson($mapCode, 'map'));
+}
+
+/** @return Route[] */
+function loadMapRoutes(string $mapCode): array {
+    return array_map(Route::fromData(...), loadMapJson($mapCode, 'routes'));
+}
 
 /** @return City[] */
 function loadMapCities(string $mapCode): array {

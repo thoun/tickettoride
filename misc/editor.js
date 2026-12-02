@@ -1,12 +1,14 @@
+// Colors are numbered from TRACKBED (-1) through GREEN (8) in PHP.
 const COLORS = ['TRACKBED', 'GRAY', 'PINK', 'WHITE', 'BLUE', 'YELLOW', 'ORANGE', 'BLACK', 'RED', 'GREEN'];
 const SPECIFIC_ROUTE_ARGUMENTS = {
-    canPayWithAnySetOfCards: { input: 'route-can-pay-with-any-set-of-cards', defaultValue: 'null' },
-    mountain: { input: 'route-mountain', defaultValue: '0' },
-    stockShares: { input: 'route-stock-shares', defaultValue: '[]' },
-    bulletTrainSpaceIndex: { input: 'route-bullet-train-space-index', defaultValue: 'null', checkbox: true },
-    ferryWaves: { input: 'route-ferry-waves', defaultValue: '0' },
-    drawingBonus: { input: 'route-drawing-bonus', defaultValue: '0' },
-    bridgeToll: { input: 'route-bridge-toll', defaultValue: 'null', map: 'nederland' },
+    canPayWithAnySetOfCards: { input: 'route-can-pay-with-any-set-of-cards', defaultValue: null, map: 'nordiccountries' },
+    canPayFerriesWithAnySetOfCards: { input: 'route-can-pay-ferries-with-any-set-of-cards', defaultValue: null, map: 'northernlights' },
+    mountain: { input: 'route-mountain', defaultValue: 0, map: 'legendaryasia' },
+    stockShares: { input: 'route-stock-shares', defaultValue: [], map: 'pennsylvania' },
+    bulletTrainSpaceIndex: { input: 'route-bullet-train-space-index', defaultValue: null, checkbox: true, map: 'japan' },
+    ferryWaves: { input: 'route-ferry-waves', defaultValue: 0, map: 'italy' },
+    drawingBonus: { input: 'route-drawing-bonus', defaultValue: 0, map: 'northernlights' },
+    bridgeToll: { input: 'route-bridge-toll', defaultValue: null, map: 'netherlands' },
 };
 const DIRECTORY_DATABASE_NAME = 'BGA_TTR_EDITOR';
 const DIRECTORY_STORE_NAME = 'directoryHandles';
@@ -16,10 +18,11 @@ let MAP = localStorage.getItem('BGA_TTR_EDITOR_MAP') ?? 'usa';
 let selectedCity = null;
 let selectedSpace = null;
 let ttrRootHandle = null;
+const routesById = new Map();
 
-COLORS.forEach(color => {
-    addOptionToSelect(color, color, 'route-color');
-    addOptionToSelect(color, color, 'new-route-color');
+COLORS.forEach((color, index) => {
+    addOptionToSelect(index - 1, color, 'route-color');
+    addOptionToSelect(index - 1, color, 'new-route-color');
 });
 
 async function getFileContent(dirHandle, fileName) {
@@ -73,8 +76,8 @@ async function getTtrRootHandle() {
 }
 
 async function updateMapCodeOptions(rootHandle) {
-    const modulesHandle = await rootHandle.getDirectoryHandle("modules");
-    const mapsHandle = await modulesHandle.getDirectoryHandle("maps");
+    const dataHandle = await rootHandle.getDirectoryHandle('data');
+    const mapsHandle = await dataHandle.getDirectoryHandle('maps');
     const mapCodes = [];
 
     for await (const mapHandle of mapsHandle.values()) {
@@ -116,61 +119,78 @@ selectedCityNameInput.addEventListener('change', () => {
     }
 });
 
-const selectedRouteFromInput = document.getElementById('route-from');
-selectedRouteFromInput.addEventListener('change', () => {
-    if (selectedSpace) {
-        getSpacesOfRoute(Number(selectedSpace.dataset.routeId)).forEach(elem => elem.dataset.from = selectedRouteFromInput.value);
-        updateRoutesExport();
-    }
+const routeInputs = {
+    from: document.getElementById('route-from'),
+    to: document.getElementById('route-to'),
+    color: document.getElementById('route-color'),
+    tunnel: document.getElementById('route-tunnel'),
+    locomotives: document.getElementById('route-locomotives'),
+};
+Object.entries(routeInputs).forEach(([name, input]) => {
+    input.addEventListener('change', () => {
+        if (selectedSpace) {
+            const routeId = Number(selectedSpace.dataset.routeId);
+            routesById.get(routeId)[name] = input.type === 'checkbox' ? input.checked : Number(input.value);
+            updateRouteClasses(routeId);
+            updateRoutesExport();
+        }
+    });
 });
 
-const selectedRouteToInput = document.getElementById('route-to');
-selectedRouteToInput.addEventListener('change', () => {
+const selectedSpaceTopInput = document.getElementById('route-space-top');
+selectedSpaceTopInput.addEventListener('change', () => {
     if (selectedSpace) {
-        getSpacesOfRoute(Number(selectedSpace.dataset.routeId)).forEach(elem => elem.dataset.from = selectedRouteToInput.value);
-        updateRoutesExport();
-    }
-});
-
-const selectedRouteColorInput = document.getElementById('route-color');
-selectedRouteColorInput.addEventListener('change', () => {
-    if (selectedSpace) {
-        getSpacesOfRoute(Number(selectedSpace.dataset.routeId)).forEach(elem => elem.dataset.color = selectedRouteColorInput.value);
-        updateRoutesExport();
-    }
-});
-
-const selectedRouteTunnelInput = document.getElementById('route-tunnel');
-selectedRouteTunnelInput.addEventListener('change', () => {
-    if (selectedSpace) {
-        getSpacesOfRoute(Number(selectedSpace.dataset.routeId)).forEach(elem => elem.dataset.tunnel = selectedRouteTunnelInput.checked ? 'true' : 'false');
-        updateRoutesExport();
-    }
-});
-
-const selectedRouteLocomotivesInput = document.getElementById('route-locomotives');
-selectedRouteLocomotivesInput.addEventListener('change', () => {
-    if (selectedSpace) {
-        getSpacesOfRoute(Number(selectedSpace.dataset.routeId)).forEach(elem => elem.dataset.locomotives = selectedRouteLocomotivesInput.value);
-        updateRouteClasses(Number(selectedSpace.dataset.routeId));
+        selectedSpace.dataset.top = selectedSpaceTopInput.checked;
         updateRoutesExport();
     }
 });
 
 Object.entries(SPECIFIC_ROUTE_ARGUMENTS).forEach(([name, definition]) => {
-    document.getElementById(definition.input).addEventListener('change', event => {
+    const input = document.getElementById(definition.input);
+    input.addEventListener('input', () => input.setCustomValidity(''));
+    input.addEventListener('change', () => {
         if (!selectedSpace) {
             return;
         }
 
+        const routeId = Number(selectedSpace.dataset.routeId);
         const value = definition.checkbox
-            ? (event.target.checked ? selectedSpace.dataset.spaceIndex : 'null')
-            : (event.target.value || definition.defaultValue);
-        setRouteAdditionalArgument(Number(selectedSpace.dataset.routeId), name, value);
-        updateRouteClasses(Number(selectedSpace.dataset.routeId));
-        updateRoutesExport();
+            ? (input.checked ? Number(selectedSpace.dataset.spaceIndex) : null)
+            : readRouteOption(input, definition.defaultValue);
+        if (value !== undefined) {
+            routesById.get(routeId)[name] = value;
+            updateRouteClasses(routeId);
+            updateRoutesExport();
+        }
     });
+
+    if (!definition.checkbox) {
+        const newInput = document.getElementById(`new-${definition.input}`);
+        newInput.addEventListener('input', () => newInput.setCustomValidity(''));
+    }
 });
+
+function readRouteOption(input, defaultValue) {
+    if (input.value.trim() === '' && input.validity.valid) {
+        return defaultValue;
+    }
+
+    if (Array.isArray(defaultValue)) {
+        try {
+            const values = JSON.parse(input.value);
+            if (Array.isArray(values) && values.every(Number.isInteger)) {
+                return values;
+            }
+        } catch {
+            // The input below reports the expected format.
+        }
+        input.setCustomValidity('Enter a JSON array of integers, such as [2, 5].');
+    } else if (input.validity.valid && Number.isInteger(input.valueAsNumber)) {
+        return input.valueAsNumber;
+    }
+
+    input.reportValidity();
+}
 
 function resetEditor() {
     unselectCity();
@@ -182,7 +202,7 @@ function resetEditor() {
     mapDiv.style.height = '';
 
     document.getElementById('cities').replaceChildren();
-    document.getElementById('route-spaces').replaceChildren();
+    clearRoutes();
     ['route-from', 'route-to', 'new-route-from', 'new-route-to'].forEach(selectId => {
         document.getElementById(selectId).replaceChildren();
     });
@@ -192,16 +212,17 @@ function resetEditor() {
 
     document.getElementById('new-city-id').value = '1';
     document.getElementById('new-city-name').value = '';
-    document.getElementById('new-route-color').value = COLORS[0];
+    document.getElementById('new-route-color').value = '-1';
     document.getElementById('new-route-tunnel').checked = false;
     document.getElementById('new-route-spaces').value = '1';
     document.getElementById('new-route-locomotives').value = '0';
-    document.getElementById('new-route-can-pay-with-any-set-of-cards').value = '';
-    document.getElementById('new-route-mountain').value = '0';
-    document.getElementById('new-route-stock-shares').value = '[]';
-    document.getElementById('new-route-ferry-waves').value = '0';
-    document.getElementById('new-route-drawing-bonus').value = '0';
-    document.getElementById('new-route-bridge-toll').value = '';
+    Object.values(SPECIFIC_ROUTE_ARGUMENTS).forEach(({input, defaultValue, checkbox}) => {
+        if (!checkbox) {
+            const field = document.getElementById(`new-${input}`);
+            field.setCustomValidity('');
+            field.value = defaultValue === null ? '' : JSON.stringify(defaultValue);
+        }
+    });
     document.querySelectorAll('.specific-route-field').forEach(field => {
         field.hidden = SPECIFIC_ROUTE_ARGUMENTS[field.dataset.routeArgument]?.map !== MAP;
     });
@@ -228,14 +249,13 @@ async function load() {
     } catch (error) {
         console.warn("Unable to list available maps from the TTR folder.", error);
     }
-    const modulesHandle = await root.getDirectoryHandle('modules');
-    const mapsHandle = await modulesHandle.getDirectoryHandle('maps');
-    const mapHandle = await mapsHandle.getDirectoryHandle(mapCode);
     const dataHandle = await root.getDirectoryHandle('data');
     const mapsDataHandle = await dataHandle.getDirectoryHandle('maps');
     const mapDataHandle = await mapsDataHandle.getDirectoryHandle(mapCode);
-    const citiesJson = await getFileContent(mapDataHandle, 'cities.json');
-    const routesPhpFileText = await getFileContent(mapHandle, `routes.php`);
+    const [citiesJson, routesJson] = await Promise.all([
+        getFileContent(mapDataHandle, 'cities.json'),
+        getFileContent(mapDataHandle, 'routes.json'),
+    ]);
 
     resetEditor();
     const mapDiv = document.getElementById('map');
@@ -245,7 +265,7 @@ async function load() {
         mapDiv.style.height = `${mapImage.naturalHeight}px`;
     }
     parseCities(citiesJson);
-    parseRoutes(routesPhpFileText);
+    parseRoutes(routesJson);
 
     updateCitiesExport();
     updateRoutesExport();
@@ -261,144 +281,8 @@ function parseCities(text) {
     });
 }
 
-/*function parseRoutes(text) {
-    const matches = text.match(/(\d+).*?(\d+).*?(\d+).*?(\w+).*\[((.|\n)*?)\]\W*(true|false)?,? ?(\d+)?/g);
-    matches?.forEach(lineMatch => {
-        const match = lineMatch.match(/(\d+).*?(\d+).*?(\d+).*?(\w+).*\[((.|\n)*?)\]\W*(true|false)?,? ?(\d+)?/);
-        if (match) {
-            const id = Number(match[1]);
-            const from = Number(match[2]);
-            const to = Number(match[3]);
-            const color = match[4];
-            const routesStr = match[5];
-            const routes = Array.from(routesStr.match(/(\d+).*?(\d+).*?(\d+)\W*(true)?/g)).map(routeStr => routeStr.match(/(\d+).*?(\d+).*?(\d+)\W*(true)?/).slice(1,4).map(Number));
-            const tunnel = match[7] === 'true';
-            const locomotives = match[7] ? Number(match[8]) : 0;
-            addRoute(id, from, to, color, routes, tunnel, locomotives);
-        }
-    });
-}*/
-function splitTopLevelArguments(text) {
-    const result = [];
-    let currentArgument = '';
-    let depth = 0;
-    let quote = null;
-    let escaped = false;
-
-    for (const character of text) {
-        if (quote !== null) {
-            currentArgument += character;
-            if (escaped) {
-                escaped = false;
-            } else if (character === '\\') {
-                escaped = true;
-            } else if (character === quote) {
-                quote = null;
-            }
-        } else if (character === '"' || character === "'") {
-            quote = character;
-            currentArgument += character;
-        } else if (['[', '(', '{'].includes(character)) {
-            depth++;
-            currentArgument += character;
-        } else if (character === ']' || character === ')' || character === '}') {
-            depth--;
-            currentArgument += character;
-        } else if (character === ',' && depth === 0) {
-            if (currentArgument.trim()) {
-                result.push(currentArgument.trim());
-            }
-            currentArgument = '';
-        } else {
-            currentArgument += character;
-        }
-    }
-
-    if (currentArgument.trim()) {
-        result.push(currentArgument.trim());
-    }
-
-    return result;
-}
-
-function parseRouteArguments(text) {
-    const routeArgumentNames = ['tunnel', 'locomotives', ...Object.keys(SPECIFIC_ROUTE_ARGUMENTS)];
-    const result = {
-        tunnel: false,
-        locomotives: 0,
-        additionalArguments: [],
-    };
-    let positionalArgumentIndex = 0;
-    const normalizedText = text.trim().replace(/^,\s*/, '');
-
-    splitTopLevelArguments(normalizedText).forEach(argument => {
-        const namedArgumentMatch = argument.match(/^([a-zA-Z_]\w*)\s*:\s*([\s\S]*)$/);
-        const name = namedArgumentMatch?.[1] ?? routeArgumentNames[positionalArgumentIndex++];
-        const value = namedArgumentMatch?.[2] ?? argument;
-
-        switch (name) {
-            case 'tunnel':
-                result.tunnel = value.trim() === 'true';
-                break;
-            case 'locomotives':
-                result.locomotives = Number(value);
-                break;
-            default:
-                // Specific and unknown parameters stay together so addRoute
-                // does not need a fixed parameter for every map variant.
-                result.additionalArguments.push(namedArgumentMatch ? argument : `${name}: ${value}`);
-        }
-    });
-
-    return result;
-}
-
 function parseRoutes(text) {
-    const lines = text.split('\n');
-
-    let id = null;
-    let from = null;
-    let to = null;
-    let color = null;
-    let routes = null;
-
-    lines.forEach(line => {
-        const routeStartMatch = line.match(/^\s*(-?\d+)\s*=>\s*new Route\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(\w+)\s*,\s*\[\s*$/);
-        if (routeStartMatch) {
-            id = Number(routeStartMatch[1]);
-            from = Number(routeStartMatch[2]);
-            to = Number(routeStartMatch[3]);
-            color = routeStartMatch[4];
-            routes = [];
-            return;
-        }
-
-        if (id === null) {
-            return;
-        }
-
-        const routeSpaceMatch = line.match(/^\s*new RouteSpace\(\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)/);
-        if (routeSpaceMatch) {
-            routes.push(routeSpaceMatch.slice(1, 4).map(Number));
-            return;
-        }
-
-        const routeEndMatch = line.match(/^\s*\](.*)\),?\s*(?:\/\/.*)?$/);
-        if (routeEndMatch) {
-            const routeArguments = parseRouteArguments(routeEndMatch[1]);
-            addRoute(
-                id,
-                from,
-                to,
-                color,
-                routes,
-                routeArguments.tunnel,
-                routeArguments.locomotives,
-                routeArguments.additionalArguments,
-            );
-            id = null;
-        }
-    });
+    Object.entries(JSON.parse(text)).forEach(([id, route]) => addRoute(Number(id), route));
 }
 
 function addOptionToSelect(id, name, selectId) {
@@ -430,48 +314,29 @@ function addCity(id, name, x, y, optionalFields = {}) {
     }
 }
 
-function getAdditionalArgument(additionalArguments, name) {
-    const argument = additionalArguments.find(value => value.match(new RegExp(`^${name}\\s*:`)));
-    return argument?.replace(new RegExp(`^${name}\\s*:\\s*`), '') ?? null;
-}
-
-function setRouteAdditionalArgument(routeId, name, value) {
-    getSpacesOfRoute(routeId).forEach(space => {
-        const additionalArguments = JSON.parse(space.dataset.additionalArguments ?? '[]');
-        const newArgument = `${name}: ${value}`;
-        const argumentIndex = additionalArguments.findIndex(argument => argument.match(new RegExp(`^${name}\\s*:`)));
-        if (argumentIndex === -1) {
-            additionalArguments.push(newArgument);
-        } else {
-            additionalArguments[argumentIndex] = newArgument;
-        }
-        space.dataset.additionalArguments = JSON.stringify(additionalArguments);
+function addRoute(id, {from, to, color, spaces = [], tunnel = false, locomotives = 0, ...options}) {
+    routesById.set(id, {from, to, color, tunnel, locomotives, ...options});
+    Object.keys(options).forEach(name => {
+        document.querySelectorAll(`[data-route-argument="${name}"]`).forEach(field => field.hidden = false);
     });
-}
 
-function showSpecificRouteArguments(additionalArguments) {
-    Object.keys(SPECIFIC_ROUTE_ARGUMENTS).forEach(name => {
-        if (getAdditionalArgument(additionalArguments, name) !== null) {
-            document.querySelectorAll(`[data-route-argument="${name}"]`).forEach(field => field.hidden = false);
-        }
-    });
-}
-
-function addRoute(id, from, to, color, spaces, tunnel, locomotives, additionalArguments = []) {
-    const mountain = Number(getAdditionalArgument(additionalArguments, 'mountain') ?? 0);
-    showSpecificRouteArguments(additionalArguments);
-    spaces.forEach((space, index) => {
-        document.getElementById('route-spaces').insertAdjacentHTML('beforeend', 
-            `<div id="route-spaces-route${id}-space${index}" class="route-space ${tunnel ? 'tunnel' : ''} ${index < locomotives ? 'locomotive' : ''} ${index < mountain ? 'mountain' : ''}" data-x="${space[0]}" data-y="${space[1]}" data-a="${space[2]}" style="--x: ${space[0]}px; --y: ${space[1]}px; --a: ${space[2]}deg;" data-tunnel="${tunnel ? 'true' : 'false'}" data-locomotives="${locomotives}" data-route-id="${id}" data-space-index="${index}" data-from="${from}" data-to="${to}" data-color="${color}">${color}</div>`
-        );
-        const elem = document.getElementById(`route-spaces-route${id}-space${index}`);
-        elem.dataset.additionalArguments = JSON.stringify(additionalArguments);
-        elem.addEventListener('click', e => {
-            e.preventDefault();
-            e.stopImmediatePropagation();
+    const container = document.getElementById('route-spaces');
+    spaces.forEach(({x, y, angle, top = false}, index) => {
+        const elem = document.createElement('div');
+        elem.id = `route-spaces-route${id}-space${index}`;
+        elem.classList.add('route-space');
+        Object.assign(elem.dataset, {x, y, a: angle, top, routeId: id, spaceIndex: index});
+        elem.style.setProperty('--x', `${x}px`);
+        elem.style.setProperty('--y', `${y}px`);
+        elem.style.setProperty('--a', `${angle}deg`);
+        elem.addEventListener('click', event => {
+            event.preventDefault();
+            event.stopImmediatePropagation();
             spaceClick(elem);
-        })
-    });    
+        });
+        container.append(elem);
+    });
+    updateRouteClasses(id);
 }
 
 function unselectCity() {
@@ -483,13 +348,17 @@ function unselectCity() {
 function unselectSpace() {
     selectedSpace?.classList.remove('selected');
     selectedSpace = null;
-    document.getElementById('route-from').value = '';
-    document.getElementById('route-to').value = '';
-    document.getElementById('route-color').value = '';
-    document.getElementById('route-tunnel').checked = false;
-    document.getElementById('route-locomotives').value = '';
+    Object.values(routeInputs).forEach(input => {
+        if (input.type === 'checkbox') {
+            input.checked = false;
+        } else {
+            input.value = '';
+        }
+    });
+    selectedSpaceTopInput.checked = false;
     Object.values(SPECIFIC_ROUTE_ARGUMENTS).forEach(definition => {
         const input = document.getElementById(definition.input);
+        input.setCustomValidity('');
         if (definition.checkbox) {
             input.checked = false;
         } else {
@@ -519,25 +388,29 @@ function spaceClick(elem) {
     if (selected) {
         selectedSpace = elem;
         elem.classList.add('selected');
-        document.getElementById('route-from').value = elem.dataset.from;
-        document.getElementById('route-to').value = elem.dataset.to;
-        document.getElementById('route-color').value = elem.dataset.color;
-        document.getElementById('route-tunnel').checked = elem.dataset.tunnel === 'true';
-        document.getElementById('route-locomotives').value = elem.dataset.locomotives;
-        const additionalArguments = JSON.parse(elem.dataset.additionalArguments ?? '[]');
+        const routeId = Number(elem.dataset.routeId);
+        const route = routesById.get(routeId);
+        Object.entries(routeInputs).forEach(([name, input]) => {
+            if (input.type === 'checkbox') {
+                input.checked = route[name];
+            } else {
+                input.value = route[name];
+            }
+        });
+        selectedSpaceTopInput.checked = elem.dataset.top === 'true';
         Object.entries(SPECIFIC_ROUTE_ARGUMENTS).forEach(([name, definition]) => {
             const input = document.getElementById(definition.input);
-            const value = getAdditionalArgument(additionalArguments, name) ?? definition.defaultValue;
+            const value = route[name] ?? definition.defaultValue;
             if (definition.checkbox) {
-                input.checked = value !== 'null' && Number(value) === Number(elem.dataset.spaceIndex);
+                input.checked = value === Number(elem.dataset.spaceIndex);
             } else {
-                input.value = value === 'null' ? '' : value;
+                input.value = value === null ? '' : JSON.stringify(value);
             }
         });
 
-        getSpacesOfRoute(Number(selectedSpace.dataset.routeId)).filter(oe => oe != elem).forEach(oe => oe.classList.add('selected-other-route'));
-        document.getElementById(`city-${elem.dataset.from}`).classList.add('selected');
-        document.getElementById(`city-${elem.dataset.to}`).classList.add('selected');
+        getSpacesOfRoute(routeId).filter(space => space !== elem).forEach(space => space.classList.add('selected-other-route'));
+        document.getElementById(`city-${route.from}`).classList.add('selected');
+        document.getElementById(`city-${route.to}`).classList.add('selected');
     }
 }
 
@@ -635,42 +508,65 @@ function getSpacesOfRoute(routeId) {
 }
 
 function updateRouteClasses(routeId) {
+    const {color, tunnel, locomotives, mountain = 0} = routesById.get(routeId);
+    const colorName = COLORS[color + 1];
     getSpacesOfRoute(routeId).forEach((space, index) => {
-        const additionalArguments = JSON.parse(space.dataset.additionalArguments ?? '[]');
-        const mountain = Number(getAdditionalArgument(additionalArguments, 'mountain') ?? 0);
-        space.classList.toggle('locomotive', index < Number(space.dataset.locomotives));
+        space.dataset.color = colorName;
+        space.textContent = colorName;
+        space.classList.toggle('tunnel', tunnel);
+        space.classList.toggle('locomotive', index < locomotives);
         space.classList.toggle('mountain', index < mountain);
     });
 }
 
 function updateRoutesExport() {
-    let php = ``;
-    for (let id = 0; id <= 200; id++) {
-        const spaces = getSpacesOfRoute(id);
+    const entries = Array.from(routesById, ([id, route]) => {
+        const {from, to, color, tunnel, locomotives, ...options} = route;
+        const fields = [
+            `        "from": ${Math.min(from, to)}`,
+            `        "to": ${Math.max(from, to)}`,
+            `        "color": ${color}`,
+        ];
+        const spaces = getSpacesOfRoute(id).map(({dataset}) => {
+            const space = {x: Number(dataset.x), y: Number(dataset.y), angle: Number(dataset.a)};
+            if (dataset.top === 'true') {
+                space.top = true;
+            }
+            return `            ${JSON.stringify(space)}`;
+        });
         if (spaces.length) {
-            const firstSpace = spaces[0];
-            const from = Math.min(Number(firstSpace.dataset.from), Number(firstSpace.dataset.to));
-            const to = Math.max(Number(firstSpace.dataset.from), Number(firstSpace.dataset.to));
-            const locomotives = Number(firstSpace.dataset.locomotives);
-            const additionalArguments = JSON.parse(firstSpace.dataset.additionalArguments ?? '[]');
-            const routeArguments = [];
-            if (firstSpace.dataset.tunnel === 'true') {
-                routeArguments.push('tunnel: true');
-            }
-            if (locomotives > 0) {
-                routeArguments.push(`locomotives: ${locomotives}`);
-            }
-            routeArguments.push(...additionalArguments);
-            php += `    ${id} => new Route(${from}, ${to}, ${firstSpace.dataset.color}, [\n`;
-            spaces.forEach(space => php += `        new RouteSpace(${space.dataset.x}, ${space.dataset.y}, ${space.dataset.a}),\n`),
-            php += `    ]${routeArguments.map(argument => `, ${argument}`).join('')}),\n`;
+            fields.push(`        "spaces": [\n${spaces.join(',\n')}
+        ]`);
         }
-    }
-    document.getElementById('routes-export').value = php;
+        if (tunnel) {
+            fields.push('        "tunnel": true');
+        }
+        if (locomotives !== 0) {
+            fields.push(`        "locomotives": ${locomotives}`);
+        }
+        Object.entries(SPECIFIC_ROUTE_ARGUMENTS).forEach(([name, {defaultValue}]) => {
+            const value = options[name] ?? defaultValue;
+            const encoded = JSON.stringify(value);
+            if (encoded !== JSON.stringify(defaultValue)) {
+                fields.push(`        ${JSON.stringify(name)}: ${encoded}`);
+            }
+        });
+        return `    ${JSON.stringify(String(id))}: {\n${fields.join(',\n')}\n    }`;
+    });
+    document.getElementById('routes-export').value = entries.length ? `{\n${entries.join(',\n')}
+}\n` : '{}\n';
+}
+
+function clearRoutes() {
+    routesById.clear();
+    document.getElementById('route-spaces').replaceChildren();
 }
 
 function eraseAllRoutes() {
-    document.querySelectorAll(`.route-space`).forEach(elem => elem?.remove());
+    unselectCity();
+    unselectSpace();
+    clearRoutes();
+    updateRoutesExport();
 }
 
 const DEFAULT_PX_BETWEEN_SPACES = 69;
@@ -684,53 +580,58 @@ function createNewCity() {
 
 function createNewRoute() {
     let id = 1;
-    for (; id <= 200; id++) {
-        const spaces = getSpacesOfRoute(id);
-        if (!spaces.length) {
-            break;
-        }
+    while (routesById.has(id)) {
+        id++;
     }
 
-    const selectedRouteFromInput = document.getElementById('new-route-from');
-    const fromDiv = document.getElementById(`city-${selectedRouteFromInput.value}`);
+    const from = document.getElementById('new-route-from').value;
+    const to = document.getElementById('new-route-to').value;
+    const fromDiv = document.getElementById(`city-${from}`);
+    const toDiv = document.getElementById(`city-${to}`);
+    const spacesInput = document.getElementById('new-route-spaces');
+    if (!fromDiv || !toDiv || !spacesInput.reportValidity()) {
+        return;
+    }
+
     const fromX = Number(fromDiv.dataset.x);
     const fromY = Number(fromDiv.dataset.y);
-
-    const selectedRouteToInput = document.getElementById('new-route-to');
-    const toDiv = document.getElementById(`city-${selectedRouteToInput.value}`);
     const toX = Number(toDiv.dataset.x);
     const toY = Number(toDiv.dataset.y);
-
-    const selectedRouteColorInput = document.getElementById('new-route-color');
-
-    const selectedRouteTunnelInput = document.getElementById('new-route-tunnel');
-
-    const selectedRouteSpacesInput = document.getElementById('new-route-spaces');
-
-    const selectedRouteLocomotivesInput = document.getElementById('new-route-locomotives');
 
     const angle = Math.floor(Math.atan2(toY - fromY, toX - fromX) * 180 / Math.PI);
     const routeCenterX = (toX + fromX) / 2;
     const routeCenterY = (toY + fromY) / 2;
 
-    const centerIndex = (selectedRouteSpacesInput.value - 1) / 2;
-    const routes = [];
-    for (i = 0; i < selectedRouteSpacesInput.value; i++) {
+    const spaceCount = spacesInput.valueAsNumber;
+    const centerIndex = (spaceCount - 1) / 2;
+    const spaces = [];
+    for (let i = 0; i < spaceCount; i++) {
         const distance = (i - centerIndex) * DEFAULT_PX_BETWEEN_SPACES;
         const x = Math.round(Math.cos(angle * Math.PI / 180) * distance + routeCenterX);
         const y = Math.round(Math.sin(angle * Math.PI / 180) * distance + routeCenterY);
-        routes.push([x, y, angle]);
+        spaces.push({x, y, angle});
     }
 
-    const additionalArguments = [];
-    Object.entries(SPECIFIC_ROUTE_ARGUMENTS).forEach(([name, definition]) => {
+    const options = {};
+    for (const [name, definition] of Object.entries(SPECIFIC_ROUTE_ARGUMENTS)) {
         if (definition.checkbox || document.querySelector(`[data-route-argument="${name}"]`).hidden) {
+            continue;
+        }
+        const value = readRouteOption(document.getElementById(`new-${definition.input}`), definition.defaultValue);
+        if (value === undefined) {
             return;
         }
-        const value = document.getElementById(`new-${definition.input}`).value || definition.defaultValue;
-        additionalArguments.push(`${name}: ${value}`);
-    });
+        options[name] = value;
+    }
 
-    addRoute(id, selectedRouteFromInput.value, selectedRouteToInput.value, selectedRouteColorInput.value, routes, selectedRouteTunnelInput.checked, selectedRouteLocomotivesInput.value, additionalArguments);
-    this.updateRoutesExport();
+    addRoute(id, {
+        from: Number(from),
+        to: Number(to),
+        color: Number(document.getElementById('new-route-color').value),
+        spaces,
+        tunnel: document.getElementById('new-route-tunnel').checked,
+        locomotives: Number(document.getElementById('new-route-locomotives').value),
+        ...options,
+    });
+    updateRoutesExport();
 }
