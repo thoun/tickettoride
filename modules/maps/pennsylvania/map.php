@@ -8,55 +8,8 @@ require_once(__DIR__.'/destinations.php');
 
 class PennsylvaniaMap extends Map {
 
-    public function __construct(array $cities) {
-        parent::__construct(
-            $cities,
-            /**
-             * Route on the map. 
-             * For double routes, there is 2 instances of Route.
-             * For cities (from/to), it's always low id to high id.
-             */
-            getRoutes(),
-            /**
-             * List of DestinationCard.
-             */
-            getAllDestinations(),
-        );
-
-        $this->width = 1744;
-        $this->height = 1125;
-
-        $this->trainCarsPerPlayer = 45;
-        $this->unusedInitialDestinationsGoToDeckBottom = true;
-        $this->unusedAdditionalDestinationsGoToDeckBottom = true;
-        $this->pointsForLongestPath = null;
-        $this->pointsForGlobetrotter = 15;
-        $this->countriesEndPoints = [
-            -1 => [1001, 1002], // Ontario's two separate ferry endpoints
-        ];
-    
-        $this->shareStockPoints = [
-            2 => [7, 4],
-            3 => [8, 5],
-            4 => [9, 5],
-            5 => [10, 6, 3],
-            6 => [12, 7, 3],
-            7 => [15, 9, 5],
-            8 => [16, 10, 5, 1],
-            10 => [20, 14, 9, 5, 2],
-            15 => [30, 21, 14, 9, 6],
-        ];
-        $this->shareStockCompanyNames = [
-            2 => 'Buffalo, Rochester & Pittsburgh Railway',
-            3 => 'Jersey Central Lane',
-            4 => 'Western Maryland Railway',
-            5 => 'New York Central System',
-            6 => 'Lehigh Valley Railroad',
-            7 => 'Reading Lines',
-            8 => 'Erie Lackwanna Railway',
-            10 => 'Baltimore & Ohio Railroad',
-            15 => 'Pennsylvania Railroad',
-        ];
+    public function __construct(array $cities, array $settings) {
+        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('Deal 5 Destination Tickets at the start and keep at least 3. Later, draw 4 and keep at least 1. Return unchosen tickets to the bottom of the deck.'),
@@ -65,22 +18,6 @@ class PennsylvaniaMap extends Map {
             clienttranslate('In a 2-player game, every Stock Share taken also gives the dummy player a share. Reveal half of its shares, rounded up, before scoring majorities.'),
             clienttranslate('There is no longest path bonus. The player or players with the most completed tickets receive the 15-point Globetrotter bonus.'),
         ];
-    }
-
-    function getInitialDestinationPick(int $expansionValue): array {
-        return ['deck' => 5];
-    }
-
-    function getInitialDestinationMinimumKept(int $expansionValue): int {
-        return 3;
-    }
-
-    function getAdditionalDestinationCardNumber(int $expansionValue): int {
-        return 4;
-    }
-
-    function getPreloadImages(int $expansionValue): array {
-        return ['destinations-1-0.jpg'];
     }
 
     function getDestinationToGenerate(int $expansionValue): array {
@@ -207,6 +144,6 @@ class PennsylvaniaMap extends Map {
     }
 }
 
-function getMap(array $cities) {
-    return new PennsylvaniaMap($cities);
+function getMap(array $cities, array $settings): Map {
+    return new PennsylvaniaMap($cities, $settings);
 }

@@ -1,0 +1,16 @@
+{
+    "width": 1125,
+    "height": 1744,
+    "visibleLocomotivesCountsAsTwoCards": true,
+    "trainCarsPerPlayer": 45,
+    "unusedInitialDestinationsGoToDeckBottom": true,
+    "unusedAdditionalDestinationsGoToDeckBottom": true,
+    "pointsForLongestPath": 10,
+    "pointsForGlobetrotter": null,
+    "multilingualPdfRulesUrl": "https://cdn.svc.asmodee.net/production-asmodeees/uploads/2023/06/Reglas_TTR_India-1.pdf",
+    "mandalaPoints": [0, 5, 10, 20, 30, 40],
+    "initialDestinationPick": {
+        "deck": 4
+    },
+    "preloadImages": ["destinations-1-0.jpg"]
+}

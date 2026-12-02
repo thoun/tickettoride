@@ -661,7 +661,8 @@ class Game extends Table {
 
             $cityData = $this->bga->data->loadJson("maps/$mapCode/cities.json");
             $cities = array_map(fn(array $city) => new City(...$city), $cityData);
-            $this->map = getMap($cities);
+            $settings = $this->bga->data->loadJson("maps/$mapCode/map.json");
+            $this->map = getMap($cities, $settings);
             $this->map->setCode($mapCode);
         }
         return $this->map;

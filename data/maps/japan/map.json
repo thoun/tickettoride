@@ -1,0 +1,42 @@
+{
+    "width": 2038,
+    "height": 1125,
+    "trainCarsPerPlayer": 20,
+    "unusedInitialDestinationsGoToDeckBottom": true,
+    "unusedAdditionalDestinationsGoToDeckBottom": true,
+    "pointsForLongestPath": null,
+    "pointsForGlobetrotter": null,
+    "differentLengthRoutesAreDoubleRoutes": false,
+    "bulletTrainBonusPoints": {
+        "2": {
+            "1": 10,
+            "2": -10
+        },
+        "3": {
+            "1": 15,
+            "2": 5,
+            "3": -10
+        },
+        "4": {
+            "1": 20,
+            "2": 10,
+            "3": 0,
+            "4": -10
+        },
+        "5": {
+            "1": 25,
+            "2": 15,
+            "3": 5,
+            "4": -5,
+            "5": -10
+        }
+    },
+    "multilingualPdfRulesUrl": "https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/07/720132-T2RMC7-Rules_Japan_en.pdf",
+    "initialDestinationPick": {
+        "deck": 4
+    },
+    "preloadImages": ["destinations-1-0.jpg"],
+    "mapSpecificSettings": {
+        "initialBulletTrains": 16
+    }
+}

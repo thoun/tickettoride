@@ -70,7 +70,7 @@ namespace {
     require_once __DIR__.'/fixtures/map-cities.php';
     require_once __DIR__.'/../modules/maps/uk/map.php';
 
-    $uk = new \UkMap(loadMapCities('uk'));
+    $uk = new \UkMap(loadMapCities('uk'), loadMapJson('uk', 'map'));
     foreach ([false, true] as $advancedTechnologies) {
         $setupGame = new Game($uk, [], $advancedTechnologies);
         $uk->setup($setupGame);

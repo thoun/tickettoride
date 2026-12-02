@@ -13,27 +13,8 @@ require_once(__DIR__.'/destinations.php');
  * list 50 tickets, but destinations.php currently defines 51. => ask the publisher
  */
 class OldWestMap extends Map {
-    private const ROSWELL = 30;
-
-    public function __construct(array $cities) {
-        parent::__construct(
-            $cities,
-            getRoutes(),
-            getAllDestinations(),
-        );
-
-        $this->width = 1555;
-        $this->height = 1744;
-
-        $this->trainCarsPerPlayer = 40;
-        $this->cityMarkers = 3;
-        $this->unusedInitialDestinationsGoToDeckBottom = true;
-        $this->unusedAdditionalDestinationsGoToDeckBottom = true;
-        $this->additionalDestinationMinimumKept = 1;
-        $this->pointsForLongestPath = null;
-        $this->pointsForGlobetrotter = 15;
-        $this->maximumPlayerForDoubleRoutes = [2 => 1, 3 => 1, 4 => 2, 5 => 2, 6 => 2];
-        $this->maximumPlayerForTripleRoutes = [2 => 1, 3 => 1, 4 => 3, 5 => 3, 6 => 3];
+    public function __construct(array $cities, array $settings) {
+        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             /*TODOclienttranslate('Old West is designed for 2 to 6 players. Each player starts with 40 trains.'), => confirm 6th color with publisher */
@@ -53,18 +34,18 @@ class OldWestMap extends Map {
 
     function setup(Game $game): void {
         if ($this->isAlvinVariantActive($game)) {
-            $game->bga->globals->set('ALVIN', ['cityId' => self::ROSWELL, 'playerId' => null]);
+            $game->bga->globals->set('ALVIN', ['cityId' => $this->mapSpecificSettings['alvinStartingCity'], 'playerId' => null]);
         }
     }
 
     function getMapSpecificData(Game $game): array {
         return ['alvin' => $this->isAlvinVariantActive($game)
-            ? $game->bga->globals->get('ALVIN', ['cityId' => self::ROSWELL, 'playerId' => null])
+            ? $game->bga->globals->get('ALVIN', ['cityId' => $this->mapSpecificSettings['alvinStartingCity'], 'playerId' => null])
             : null];
     }
 
     function getForbiddenCityMarkerCityIds(Game $game): array {
-        return $this->isAlvinVariantActive($game) ? [self::ROSWELL] : [];
+        return $this->isAlvinVariantActive($game) ? [$this->mapSpecificSettings['alvinStartingCity']] : [];
     }
 
     function onClaimRoute(Game $game, int $playerId, Route $route): void {
@@ -103,18 +84,6 @@ class OldWestMap extends Map {
         ]];
     }
 
-    function getInitialDestinationPick(int $expansionValue): array {
-        return ['deck' => 5];
-    }
-
-    function getInitialDestinationMinimumKept(int $expansionValue): int {
-        return 3;
-    }
-
-    function getAdditionalDestinationCardNumber(int $expansionValue): int {
-        return 4;
-    }
-
     function getDestinationToGenerate(int $expansionValue): array {
         $destinations = [];
         foreach (getBaseDestinations() as $typeArg => $destination) {
@@ -125,6 +94,6 @@ class OldWestMap extends Map {
     }
 }
 
-function getMap(array $cities) {
-    return new OldWestMap($cities);
+function getMap(array $cities, array $settings): Map {
+    return new OldWestMap($cities, $settings);
 }

@@ -1,0 +1,32 @@
+{
+    "width": 1158,
+    "height": 1744,
+    "trainCarsPerPlayer": 40,
+    "numberOfLocomotiveCards": 18,
+    "numberOfColoredCards": 12,
+    "initialTrainCarCardsInHand": 4,
+    "visibleLocomotivesCountsAsTwoCards": true,
+    "locomotiveUsageRestriction": 0,
+    "resetVisibleCardsWithLocomotives": null,
+    "unusedInitialDestinationsGoToDeckBottom": true,
+    "unusedAdditionalDestinationsGoToDeckBottom": true,
+    "pointsForLongestPath": null,
+    "pointsForGlobetrotter": null,
+    "maximumPlayerForTripleRoutes": {
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 3
+    },
+    "useBonusCards": true,
+    "initialDestinationPick": {
+        "deck": 4
+    },
+    "preloadImages": ["destinations-1-0.jpg", "bonus-cards.webp"],
+    "mapSpecificSettings": {
+        "arcticCities": [4, 10, 15, 16, 17, 28, 29, 35, 42, 48, 50],
+        "capitalCities": [9, 19, 31, 37],
+        "bonusCardPoints": [5, 7, 7, 10, 10, 10, 12, 12, 12, 12, 7],
+        "norwayCountryId": 6
+    }
+}

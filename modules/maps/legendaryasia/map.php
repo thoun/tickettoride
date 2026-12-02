@@ -8,29 +8,8 @@ require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class LegendaryAsiaMap extends Map {
-    public function __construct(array $cities) {
-        parent::__construct(
-            $cities,
-            /**
-             * Route on the map.
-             * For double routes, there is 2 instances of Route.
-             * For cities (from/to), it's always low id to high id.
-             */
-            getRoutes(),
-            /**
-             * List of DestinationCard decks.
-             */
-            getAllDestinations(),
-        );
-
-        $this->width = 1744;
-        $this->height = 1125;
-
-        $this->trainCarsPerPlayer = 45;
-        $this->unusedInitialDestinationsGoToDeckBottom = false;
-        $this->pointsForLongestPath = null;
-        $this->pointsForGlobetrotter = null;
-        $this->pointsForMostConnectedCities = 10;
+    public function __construct(array $cities, array $settings) {
+        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('Legendary Asia is for 2 to 5 players. Double routes are only available in 4 and 5-player games.'),
@@ -40,20 +19,6 @@ class LegendaryAsiaMap extends Map {
             clienttranslate('Mountain routes require discarding 1 Train Car for each X. Each discarded Train Car scores 2 points, and you must have enough Train Cars to place and discard.'),
             clienttranslate('The 10-point Asian Explorer bonus goes to the player or players with the largest continuous network of connected cities. Ties are broken by completed Destination Tickets, then by Mountain routes traveled.'),
         ];
-    }
-
-    /**
-     * Return the number of destination cards shown at the beginning, for each deck.
-     */
-    function getInitialDestinationPick(int $expansionValue): array {
-        return [
-            'deckbig' => 1,
-            'deck' => 3,
-        ];
-    }
-
-    function getPreloadImages(int $expansionValue): array {
-        return ['destinations-1-0.jpg', 'destinations-2-0.jpg'];
     }
 
     /**
@@ -111,8 +76,8 @@ class LegendaryAsiaMap extends Map {
     }
 }
 
-function getMap(array $cities) {
-    return new LegendaryAsiaMap($cities);
+function getMap(array $cities, array $settings): Map {
+    return new LegendaryAsiaMap($cities, $settings);
 }
 
 ?>

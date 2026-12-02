@@ -1,0 +1,39 @@
+{
+    "width": 1125,
+    "height": 1744,
+    "trainCarsPerPlayer": 35,
+    "numberOfLocomotiveCards": 20,
+    "resetVisibleCardsWithLocomotives": null,
+    "unusedInitialDestinationsGoToDeckBottom": true,
+    "unusedAdditionalDestinationsGoToDeckBottom": true,
+    "pointsForLongestPath": null,
+    "pointsForGlobetrotter": null,
+    "maximumPlayerForDoubleRoutes": {
+        "2": 1,
+        "3": 2,
+        "4": 2,
+        "5": 2
+    },
+    "countriesEndPoints": {
+        "-1": [1001, 1002]
+    },
+    "useTechnologyCards": true,
+    "technologyCardCosts": [1, 1, 1, 1, 2, 2, 2, 2, 2, 4, 4, 1, 2, 2, 2, 3],
+    "routePoints": {
+        "10": 40
+    },
+    "initialDestinationPick": {
+        "deck": 5
+    },
+    "initialDestinationMinimumKept": 3,
+    "preloadImages": ["destinations-1-0.jpg", "train-cards.jpg", "technology-cards.webp"],
+    "mapSpecificSettings": {
+        "technologyCardCounts": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 1, 2, 1, 1, 1],
+        "countryTechnologies": {
+            "2": 0,
+            "3": 2,
+            "4": 1,
+            "9": 1
+        }
+    }
+}

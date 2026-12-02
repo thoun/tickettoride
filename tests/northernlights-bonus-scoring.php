@@ -117,7 +117,7 @@ namespace {
     function check(bool $condition, string $message): void {
         if (!$condition) { throw new \RuntimeException($message); }
     }
-    $map = new \NorthernLightsMap(loadMapCities('northernlights'));
+    $map = new \NorthernLightsMap(loadMapCities('northernlights'), loadMapJson('northernlights', 'map'));
     $game = new \Bga\Games\TicketToRide\Game($map);
     $scoreBonus = function(array $selectedCards, array $players) use ($map, $game): array {
         $game->bga->globals->selectedBonusCards = $selectedCards;

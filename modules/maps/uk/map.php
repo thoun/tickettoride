@@ -7,51 +7,9 @@ use Bga\Games\TicketToRide\Objects\Route;
 require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
-const UK_COUNTRY_WALES = 2;
-const UK_COUNTRY_SCOTLAND = 3;
-const UK_COUNTRY_IRELAND = 4;
-const UK_COUNTRY_FRANCE = 9;
-
 class UkMap extends Map {
-    private const TECHNOLOGY_CARD_COUNTS = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 1, 2, 1, 1, 1];
-
-    public function __construct(array $cities) {
-        parent::__construct(
-            $cities,
-            /**
-             * Route on the map. 
-             * For double routes, there is 2 instances of Route.
-             * For cities (from/to), it's always low id to high id.
-             */
-            getRoutes(),
-            /**
-             * List of DestinationCard.
-             */
-            getAllDestinations(),
-            /**
-             * Additional points scored for route lengths not in the default table.
-             */
-            [
-                10 => 40,
-            ]
-        );
-
-        $this->width = 1125;
-        $this->height = 1744;
-
-        $this->trainCarsPerPlayer = 35;
-        $this->numberOfLocomotiveCards = 20; // The UK deck has 6 more than the base deck.
-        $this->resetVisibleCardsWithLocomotives = null;
-        $this->unusedInitialDestinationsGoToDeckBottom = true;
-        $this->unusedAdditionalDestinationsGoToDeckBottom = true;
-        $this->pointsForLongestPath = null;
-        $this->pointsForGlobetrotter = null;
-        $this->maximumPlayerForDoubleRoutes = [2 => 1, 3 => 2, 4 => 2, 5 => 2];
-        $this->countriesEndPoints = [
-            -1 => [1001, 1002], // France
-        ];
-        $this->useTechnologyCards = true;
-        $this->technologyCardCosts = [1, 1, 1, 1, 2, 2, 2, 2, 2, 4, 4, 1, 2, 2, 2, 3];
+    public function __construct(array $cities, array $settings) {
+        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('You can only play 4 players maximum. Double routes are only available at 3 or 4 players.'),
@@ -70,12 +28,7 @@ class UkMap extends Map {
             return true;
         }
 
-        $countryTechnologies = [
-            UK_COUNTRY_WALES => 0,
-            UK_COUNTRY_SCOTLAND => 2,
-            UK_COUNTRY_IRELAND => 1,
-            UK_COUNTRY_FRANCE => 1,
-        ];
+        $countryTechnologies = $this->mapSpecificSettings['countryTechnologies'];
         foreach ([$route->from, $route->to] as $cityId) {
             $country = $this->cities[$cityId]->country;
             $technology = $countryTechnologies[$country] ?? (in_array($cityId, [1001, 1002], true) ? 1 : null);
@@ -125,18 +78,6 @@ class UkMap extends Map {
         return $bonuses;
     }
 
-    function getInitialDestinationPick(int $expansionValue): array {
-        return ['deck' => 5];
-    }
-
-    function getInitialDestinationMinimumKept(int $expansionValue): int {
-        return 3;
-    }
-
-    function getPreloadImages(int $expansionValue): array {
-        return ['destinations-1-0.jpg', 'train-cards.jpg', 'technology-cards.webp'];
-    }
-
     function getDestinationToGenerate(int $expansionValue): array {
         $destinations = [];
         foreach (getBaseDestinations() as $typeArg => $destination) {
@@ -147,9 +88,10 @@ class UkMap extends Map {
 
     function setup(Game $game): void {
         $advancedTechnologies = $game->bga->tableOptions->get(151) === 1;
-        $technologyCardCounts = $advancedTechnologies
-            ? self::TECHNOLOGY_CARD_COUNTS
-            : array_slice(self::TECHNOLOGY_CARD_COUNTS, 0, 11);
+        $technologyCardCounts = $this->mapSpecificSettings['technologyCardCounts'];
+        if (!$advancedTechnologies) {
+            $technologyCardCounts = array_slice($technologyCardCounts, 0, 11);
+        }
         $game->bga->globals->set('REMAINING_TECHNOLOGY_CARDS', $technologyCardCounts);
         $game->bga->globals->set('TECHNOLOGY_CARD_BOUGHT_THIS_TURN', false);
         $game->bga->globals->set('THERMOCOMPRESSOR_REMAINING', 0);
@@ -172,7 +114,7 @@ class UkMap extends Map {
 
     function getMapSpecificData(Game $game): array {
         return [
-            'remainingTechnologyCards' => $game->bga->globals->get('REMAINING_TECHNOLOGY_CARDS', self::TECHNOLOGY_CARD_COUNTS),
+            'remainingTechnologyCards' => $game->bga->globals->get('REMAINING_TECHNOLOGY_CARDS', $this->mapSpecificSettings['technologyCardCounts']),
         ];
     }
 
@@ -183,6 +125,6 @@ class UkMap extends Map {
     }
 }
 
-function getMap(array $cities) {
-    return new UkMap($cities);
+function getMap(array $cities, array $settings): Map {
+    return new UkMap($cities, $settings);
 }

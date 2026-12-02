@@ -7,43 +7,8 @@ require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class EuropeMap extends Map {
-    public function __construct(array $cities) {
-        parent::__construct(
-            $cities,
-            /**
-             * Route on the map. 
-             * For double routes, there is 2 instances of Route.
-             * For cities (from/to), it's always low id to high id.
-             */
-            getRoutes(),
-            /**
-             * List of DestinationCard.
-             */
-            getAllDestinations(),
-        );
-
-        $this->width = 1744;
-        $this->height = 1125;
-
-        $this->unusedInitialDestinationsGoToDeckBottom = false; // Indicates if unpicked destinations cards go back to the bottom of the deck.
-        $this->pointsForLongestPath = 10;
-        $this->pointsForGlobetrotter = null; // points for maximum completed destinations (null means disabled)
-
-        $this->expansion = EXPANSION19xx_OPTION; // 0 => base game, 1 => extended, 2 => mega game, 3 => big cities
-
-        $this->bigCities = [
-            2, // Angora',
-            3, // Athina',
-            5, // Berlin',
-            23, // London',
-            24, // Madrid',
-            26, // Moskva',
-            30, // Paris',
-            33, // Roma',
-            44, // Wien',
-        ];
-
-        $this->stations = 3;
+    public function __construct(array $cities, array $settings) {
+        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
     }
     
     /**
@@ -94,19 +59,9 @@ class EuropeMap extends Map {
     }
 
     function getBigCities(int $expansionValue): array {
-        return $expansionValue == 3 ?
-        [
-            new BigCity(1421, 1061, 72), // Angora
-            new BigCity(1182, 1034, 68), // Athina
-            new BigCity(785, 330, 60), // Berlin
-            new BigCity(263, 336, 69), // London
-            new BigCity(64, 987, 73), // Madrid
-            new BigCity(1570, 272, 75), // Moskva
-            new BigCity(335, 582, 48), // Paris
-            new BigCity(733, 903, 54), // Roma
-            new BigCity(878, 564, 45), // Wien
-        ]
-        : [];
+        return $expansionValue === 3
+            ? array_map(fn(array $city) => new BigCity(...$city), $this->mapSpecificSettings['bigCityHighlights'])
+            : [];
     }
 
     function getPreloadImages(int $expansionValue): array {
@@ -148,27 +103,7 @@ class EuropeMap extends Map {
                     ($destination->from === $baseDestination->to && $destination->to === $baseDestination->from)
                 )));
 
-                $smallIdsExpanded = array_merge($smallIdsFromBaseIds, [
-                    102, // Amsterdam	Venezia
-                    119, // Bucuresti	Erzurum
-                    118, // Bruxelles	Stockholm
-                    121, // Cadiz	Frankfurt
-                    122, // Danzig	Budapest
-                    123, // Dieppe	Kobenhavn
-                    124, // Dieppe	Marseille
-                    125, // Edinburgh	Essen
-                    131, // Lisboa	Cadiz
-                    151, // Munchen	Petrograd
-                    152, // Munchen	Sarajevo
-                    154, // Pamplona	Palermo
-                    165, // Riga	Kharkov
-                    173, // Sochi	Smyrna
-                    174, // Sofia	Kyiv
-                    176, // Stockholm	Wilno
-                    178, // Venezia	Warszawa
-                    179, // Warszawa	Budapest
-                    180, // Warszawa	Sevastopol
-                ]);
+                $smallIdsExpanded = array_merge($smallIdsFromBaseIds, $this->mapSpecificSettings['expandedDestinationIds']);
 
                 foreach ($bigIdsFromBaseIds as $typeArg) {
                     $destinationsBig[] = [ 'type' => 2, 'type_arg' => $typeArg, 'nbr' => 1];
@@ -214,8 +149,8 @@ class EuropeMap extends Map {
     }
 }
 
-function getMap(array $cities) {
-    return new EuropeMap($cities);
+function getMap(array $cities, array $settings): Map {
+    return new EuropeMap($cities, $settings);
 }
 
 ?>

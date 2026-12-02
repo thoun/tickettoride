@@ -19,7 +19,7 @@ namespace {
     require_once __DIR__.'/fixtures/map-cities.php';
     require_once __DIR__.'/../modules/maps/northernlights/map.php';
 
-    $map = new \NorthernLightsMap(loadMapCities('northernlights'));
+    $map = new \NorthernLightsMap(loadMapCities('northernlights'), loadMapJson('northernlights', 'map'));
     foreach ($map->routes as $route) {
         if (($route->canPayFerriesWithAnySetOfCards === 2) !== ($route->locomotives > 0)) {
             throw new \RuntimeException('Matching pairs must be enabled exactly on ferry routes.');

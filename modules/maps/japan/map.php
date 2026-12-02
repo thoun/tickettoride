@@ -7,39 +7,9 @@ require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class JapanMap extends Map {
-    public function __construct(array $cities) {
-        parent::__construct(
-            $cities,
-            /**
-             * Route on the map. 
-             * For double routes, there is 2 instances of Route.
-             * For cities (from/to), it's always low id to high id.
-             */
-            getRoutes(),
-            /**
-             * List of DestinationCard.
-             */
-            getAllDestinations(),
-        );
+    public function __construct(array $cities, array $settings) {
+        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
 
-        $this->width = 2038;
-        $this->height = 1125;
-
-        $this->trainCarsPerPlayer = 20; // trains car tokens per player at the beginning of the game
-        $this->unusedInitialDestinationsGoToDeckBottom = true; // Indicates if unpicked destinations cards go back to the bottom of the deck.
-        $this->unusedAdditionalDestinationsGoToDeckBottom = true; // Indicates if unpicked destinations cards go back to the bottom of the deck.
-        $this->pointsForLongestPath = null; // points for maximum longest countinuous path (null means disabled)
-        $this->pointsForGlobetrotter = null; // points for maximum completed destinations (null means disabled)
-        $this->differentLengthRoutesAreDoubleRoutes = false;
-
-        $this->bulletTrainBonusPoints = [
-            2 => [1 => 10, 2 => -10],
-            3 => [1 => 15, 2 => 5, 3 => -10],
-            4 => [1 => 20, 2 => 10, 3 => 0, 4 => -10],
-            5 => [1 => 25, 2 => 15, 3 => 5, 4 => -5, 5 => -10],
-        ];
-
-        $this->multilingualPdfRulesUrl = 'https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/07/720132-T2RMC7-Rules_Japan_en.pdf';
         $this->rulesDifferences = [
             clienttranslate('All players start with 20 trains instead of 45 trains, and the game has 16 white Bullet Train miniatures.'),
             clienttranslate('When claiming a Bullet Train route, place 1 Bullet Train miniature on it. It will not give you points, but make you progress on the Progression Marker of the Bullet Train Track that will give points at the end of the game.'),
@@ -49,17 +19,6 @@ class JapanMap extends Map {
             clienttranslate('Final turn is triggered when a player has 2 train cars or less AND there are 2 Bullet Trains miniatures or less.'),
             clienttranslate('There is no longest path bonus and no Globetrotter bonus.'),
         ];
-    }
-    
-    /**
-     * Return the number of destinations cards shown at the beginning, for each deck.
-     */
-    function getInitialDestinationPick(int $expansionValue): array {
-        return ['deck' => 4];
-    }
-
-    function getPreloadImages(int $expansionValue): array {
-        return ['destinations-1-0.jpg'];
     }
     
     /**
@@ -79,7 +38,7 @@ class JapanMap extends Map {
     }
     
     function setup(Game $game): void {
-        $game->bga->globals->set(REMAINING_BULLET_TRAINS, 16);
+        $game->bga->globals->set(REMAINING_BULLET_TRAINS, $this->mapSpecificSettings['initialBulletTrains']);
 
         foreach ($game->getPlayersIds() as $playerId) {
             $game->bga->globals->set("BULLET_TRAIN_POSITION_{$playerId}", 0);
@@ -131,8 +90,8 @@ class JapanMap extends Map {
     }
 }
 
-function getMap(array $cities) {
-    return new JapanMap($cities);
+function getMap(array $cities, array $settings): Map {
+    return new JapanMap($cities, $settings);
 }
 
 ?>

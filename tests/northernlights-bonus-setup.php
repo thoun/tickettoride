@@ -24,7 +24,7 @@ namespace {
     require_once __DIR__.'/fixtures/map-cities.php';
     require_once __DIR__.'/../modules/maps/northernlights/map.php';
 
-    $map = new \NorthernLightsMap(loadMapCities('northernlights'));
+    $map = new \NorthernLightsMap(loadMapCities('northernlights'), loadMapJson('northernlights', 'map'));
     for ($i = 0; $i < 100; $i++) {
         $game = new \Bga\Games\TicketToRide\Game();
         $map->setup($game);
@@ -34,7 +34,7 @@ namespace {
             throw new \RuntimeException('Setup must select four distinct bonus cards from A-K.');
         }
         // Recreating the map on refresh must keep the saved selection.
-        if ((new \NorthernLightsMap(loadMapCities('northernlights')))->getMapSpecificData($game)['bonusCards'] !== $selection) {
+        if ((new \NorthernLightsMap(loadMapCities('northernlights'), loadMapJson('northernlights', 'map')))->getMapSpecificData($game)['bonusCards'] !== $selection) {
             throw new \RuntimeException('Bonus selection changed on refresh.');
         }
     }

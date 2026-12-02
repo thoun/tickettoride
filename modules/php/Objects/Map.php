@@ -3,6 +3,7 @@
 namespace Bga\Games\TicketToRide\Objects;
 
 use Bga\Games\TicketToRide\Game;
+use InvalidArgumentException;
 
 class Map {
     public const LOCOMOTIVE_TUNNEL = 0b01;
@@ -47,7 +48,8 @@ class Map {
     public array $maximumPlayerForTripleRoutes = [2 => 1, 3 => 1, 4 => 3, 5 => 3]; // player count => maximum claimed tracks
     public bool $differentLengthRoutesAreDoubleRoutes = true; // Whether parallel routes of different lengths count as a double route.
     public ?string $multilingualPdfRulesUrl = null; // PDF rules URL to display when it's not the base game
-    public ?array $rulesDifferences = null; // text summary of rules differences to display when it's not the base game
+    // Keep rule summaries in PHP so BGA can find their clienttranslate() literals.
+    public ?array $rulesDifferences = null;
     public ?int $stations = null;
     public ?int $cityMarkers = null;
     public ?array $mandalaPoints = null;
@@ -61,6 +63,12 @@ class Map {
     public bool $useTrackBedPieces = false;
     /** Trackbed route id => ids of routes blocked when that track is built. */
     public array $blockedTrackBedRoutes = [];
+
+    private array $initialDestinationPick = ['deck' => 3];
+    private int $initialDestinationMinimumKept = 2;
+    private int $additionalDestinationCardNumber = 3;
+    private array $preloadImages = ['destinations-1-0.jpg'];
+    protected array $mapSpecificSettings = [];
 
     /** Score selected bonus cards from each player's end-game hand, routes and tickets. */
     public function getBonusCardScores(Game $game, array $players): array {
@@ -101,15 +109,24 @@ class Map {
     /**
      * @param City[] $cities
      * @param Route[] $routes
-     * @param DestinationCard[] $destinations
+     * @param DestinationCard[][] $destinations
+     * @param array $settings Map settings loaded from map.json
      */
     public function __construct(
         public array $cities,
         public array $routes,
         public array $destinations,
         array $routePoints = [],
+        array $settings = [],
     ) {
-        $this->routePoints = array_replace($this->routePoints, $routePoints);
+        $this->routePoints = array_replace($this->routePoints, $routePoints, $settings['routePoints'] ?? []);
+        unset($settings['routePoints']);
+        foreach ($settings as $property => $value) {
+            if (!property_exists(self::class, $property) || in_array($property, ['code', 'cities', 'routes', 'destinations'], true)) {
+                throw new InvalidArgumentException("Invalid map setting: $property");
+            }
+            $this->$property = $value;
+        }
     }
 
     public function setCode(string $code): void {
@@ -141,7 +158,7 @@ class Map {
      * Return the number of destinations cards shown at the beginning, for each deck.
      */
     function getInitialDestinationPick(int $expansionValue): array {
-        return ['deck' => 3];
+        return $this->initialDestinationPick;
     }
 
     /**
@@ -228,14 +245,14 @@ class Map {
      * Return the minimum number of destinations cards to keep at the beginning.
      */
     function getInitialDestinationMinimumKept(int $expansionValue): int {
-        return 2;
+        return $this->initialDestinationMinimumKept;
     }
 
     /**
      * Return the number of destinations cards shown at pick destination action.
      */
     function getAdditionalDestinationCardNumber(int $expansionValue): int {
-        return 3;
+        return $this->additionalDestinationCardNumber;
     }
 
     function getBigCities(int $expansionValue): array {
@@ -243,7 +260,7 @@ class Map {
     }
 
     function getPreloadImages(int $expansionValue): array {
-        return ['destinations-1-0.jpg'];
+        return $this->preloadImages;
     }
 
     /**

@@ -1,0 +1,40 @@
+{
+    "width": 1744,
+    "height": 1125,
+    "trainCarsPerPlayer": 45,
+    "unusedInitialDestinationsGoToDeckBottom": true,
+    "unusedAdditionalDestinationsGoToDeckBottom": true,
+    "pointsForLongestPath": null,
+    "pointsForGlobetrotter": 15,
+    "countriesEndPoints": {
+        "-1": [1001, 1002]
+    },
+    "shareStockPoints": {
+        "2": [7, 4],
+        "3": [8, 5],
+        "4": [9, 5],
+        "5": [10, 6, 3],
+        "6": [12, 7, 3],
+        "7": [15, 9, 5],
+        "8": [16, 10, 5, 1],
+        "10": [20, 14, 9, 5, 2],
+        "15": [30, 21, 14, 9, 6]
+    },
+    "shareStockCompanyNames": {
+        "2": "Buffalo, Rochester & Pittsburgh Railway",
+        "3": "Jersey Central Lane",
+        "4": "Western Maryland Railway",
+        "5": "New York Central System",
+        "6": "Lehigh Valley Railroad",
+        "7": "Reading Lines",
+        "8": "Erie Lackwanna Railway",
+        "10": "Baltimore & Ohio Railroad",
+        "15": "Pennsylvania Railroad"
+    },
+    "initialDestinationPick": {
+        "deck": 5
+    },
+    "initialDestinationMinimumKept": 3,
+    "additionalDestinationCardNumber": 4,
+    "preloadImages": ["destinations-1-0.jpg"]
+}

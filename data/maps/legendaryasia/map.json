@@ -1,0 +1,14 @@
+{
+    "width": 1744,
+    "height": 1125,
+    "trainCarsPerPlayer": 45,
+    "unusedInitialDestinationsGoToDeckBottom": false,
+    "pointsForLongestPath": null,
+    "pointsForGlobetrotter": null,
+    "pointsForMostConnectedCities": 10,
+    "initialDestinationPick": {
+        "deckbig": 1,
+        "deck": 3
+    },
+    "preloadImages": ["destinations-1-0.jpg", "destinations-2-0.jpg"]
+}

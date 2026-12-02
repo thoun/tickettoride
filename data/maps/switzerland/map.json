@@ -1,0 +1,28 @@
+{
+    "width": 1744,
+    "height": 1125,
+    "visibleLocomotivesCountsAsTwoCards": false,
+    "locomotiveUsageRestriction": 1,
+    "trainCarsPerPlayer": 40,
+    "unusedInitialDestinationsGoToDeckBottom": false,
+    "unusedAdditionalDestinationsGoToDeckBottom": false,
+    "pointsForLongestPath": 10,
+    "pointsForGlobetrotter": null,
+    "maximumPlayerForDoubleRoutes": {
+        "2": 1,
+        "3": 2,
+        "4": 2,
+        "5": 2
+    },
+    "multilingualPdfRulesUrl": "https://cdn.svc.asmodee.net/staging-daysofwonder/uploads/2024/07/720114-T2RMC2-Rules_switzerland-ML-2017-5.pdf",
+    "countriesEndPoints": {
+        "-1": [1001, 1002, 1003, 1004],
+        "-2": [2001, 2002, 2003, 2004, 2005],
+        "-3": [3001, 3002, 3003],
+        "-4": [4001, 4002, 4003, 4004, 4005]
+    },
+    "initialDestinationPick": {
+        "deck": 5
+    },
+    "preloadImages": ["destinations-1-0.jpg"]
+}

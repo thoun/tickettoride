@@ -7,40 +7,9 @@ use Bga\GameFramework\NotificationMessage;
 require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
-const NORTHERNLIGHTS_COUNTRY_NORWAY = 6;
-
 class NorthernLightsMap extends Map {
-    // Cities north of the Arctic Circle line printed on the board.
-    private const ARCTIC_CITIES = [4, 10, 15, 16, 17, 28, 29, 35, 42, 48, 50];
-    private const CAPITAL_CITIES = [9, 19, 31, 37];
-
-    public function __construct(array $cities) {
-        parent::__construct(
-            $cities,
-            /**
-             * Routes on the map. Parallel routes have separate instances.
-             * For cities (from/to), it is always low id to high id.
-             */
-            getRoutes(),
-            getAllDestinations(),
-        );
-
-        $this->width = 1158;
-        $this->height = 1744;
-
-        $this->trainCarsPerPlayer = 40;
-        $this->numberOfLocomotiveCards = 18;
-        $this->numberOfColoredCards = 12;
-        $this->initialTrainCarCardsInHand = 4;
-        $this->visibleLocomotivesCountsAsTwoCards = true;
-        $this->locomotiveUsageRestriction = 0;
-        $this->resetVisibleCardsWithLocomotives = null;
-        $this->unusedInitialDestinationsGoToDeckBottom = true;
-        $this->unusedAdditionalDestinationsGoToDeckBottom = true;
-        $this->pointsForLongestPath = null;
-        $this->pointsForGlobetrotter = null;
-        $this->maximumPlayerForTripleRoutes = [2 => 1, 3 => 2, 4 => 3, 5 => 3];
-        $this->useBonusCards = true;
+    public function __construct(array $cities, array $settings) {
+        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('All players start with 40 trains instead of 45 trains.'),
@@ -53,13 +22,6 @@ class NorthernLightsMap extends Map {
     }
 
     /**
-     * Return the number of destination cards shown at the beginning.
-     */
-    function getInitialDestinationPick(int $expansionValue): array {
-        return ['deck' => 4];
-    }
-
-    /**
      * List the destination tickets that will be used for the game.
      */
     function getDestinationToGenerate(int $expansionValue): array {
@@ -69,10 +31,6 @@ class NorthernLightsMap extends Map {
         }
 
         return ['deck' => $destinations];
-    }
-
-    function getPreloadImages(int $expansionValue): array {
-        return ['destinations-1-0.jpg', 'bonus-cards.webp'];
     }
 
     function setup(Game $game): void {
@@ -95,7 +53,10 @@ class NorthernLightsMap extends Map {
             clienttranslate('Snowplow award'), clienttranslate('Ferry Master'),
             clienttranslate('The wild west'),
         ];
-        $points = [5, 7, 7, 10, 10, 10, 12, 12, 12, 12, 7];
+        $points = $this->mapSpecificSettings['bonusCardPoints'];
+        $capitalCities = $this->mapSpecificSettings['capitalCities'];
+        $arcticCities = $this->mapSpecificSettings['arcticCities'];
+        $norwayCountryId = $this->mapSpecificSettings['norwayCountryId'];
         $messages = [
             clienttranslate('${player_name} gains ${delta} points with ${bonus_name} bonus card by holding ${number} locomotive equivalents'),
             clienttranslate('${player_name} gains ${delta} points with ${bonus_name} bonus card by completing ${number} destinations involving a capital'),
@@ -119,8 +80,8 @@ class NorthernLightsMap extends Map {
             $capitalTickets = $smallTickets = $arcticTickets = 0;
             foreach ($player['completedDestinations'] as $ticket) {
                 $ends = array_merge([$ticket->from], (array)$ticket->to);
-                $capitalTickets += (int)(bool)array_intersect($ends, self::CAPITAL_CITIES);
-                $arcticTickets += (int)(bool)array_intersect($ends, self::ARCTIC_CITIES);
+                $capitalTickets += (int)(bool)array_intersect($ends, $capitalCities);
+                $arcticTickets += (int)(bool)array_intersect($ends, $arcticCities);
                 $smallTickets += (int)($ticket->points <= 5);
             }
 
@@ -129,10 +90,10 @@ class NorthernLightsMap extends Map {
             foreach ($player['routes'] as $route) {
                 $ends = [$route->from, $route->to];
                 $shortRoutes += (int)($route->number === 1);
-                $arcticRoutes += (int)(bool)array_intersect($ends, self::ARCTIC_CITIES);
+                $arcticRoutes += (int)(bool)array_intersect($ends, $arcticCities);
                 $ferries += (int)($route->locomotives > 0);
                 $routeCountries = array_map(fn($cityId) => $this->cities[$cityId]->country, $ends);
-                $norwegianRoutes += (int)in_array(NORTHERNLIGHTS_COUNTRY_NORWAY, $routeCountries, true);
+                $norwegianRoutes += (int)in_array($norwayCountryId, $routeCountries, true);
                 foreach ($routeCountries as $country) {
                     $countries[$country] = true;
                 }
@@ -168,6 +129,6 @@ class NorthernLightsMap extends Map {
     }
 }
 
-function getMap(array $cities) {
-    return new NorthernLightsMap($cities);
+function getMap(array $cities, array $settings): Map {
+    return new NorthernLightsMap($cities, $settings);
 }

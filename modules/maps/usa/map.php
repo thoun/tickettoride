@@ -7,37 +7,8 @@ require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class UsaMap extends Map {
-    public function __construct(array $cities) {
-        parent::__construct(
-            $cities,
-            /**
-             * Route on the map. 
-             * For double routes, there is 2 instances of Route.
-             * For cities (from/to), it's always low id to high id.
-             */
-            getRoutes(),
-            /**
-             * List of DestinationCard.
-             */
-            getAllDestinations(),
-        );
-
-        $this->width = 1744;
-        $this->height = 1125;
-
-        $this->pointsForLongestPath = 10;
-        $this->pointsForGlobetrotter = 15;
-        $this->expansion = EXPANSION19xx_OPTION; // 0 => base game, 1 => 1910, 2 => mega game, 3 => big cities
-
-        $this->bigCities = [
-            5, // Chicago',
-            6, // Dallas',
-            11, // Houston',
-            15, // Los Angeles',
-            16, // Miami',
-            20, // New York',
-            32, // Seattle',
-        ];
+    public function __construct(array $cities, array $settings) {
+        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
     }
     
     /**
@@ -95,17 +66,9 @@ class UsaMap extends Map {
     }
 
     function getBigCities(int $expansionValue): array {
-        return $expansionValue == 3 ?
-        [
-            new BigCity(1226, 479, 70), // Chicago
-            new BigCity(1007, 903, 64), // Dallas
-            new BigCity(1046, 1022, 79), // Houston
-            new BigCity(86, 904, 107), // Los Angeles
-            new BigCity(1633, 1066, 62), // Miami
-            new BigCity(1642, 359, 93), // New York
-            new BigCity(38, 234, 69), // Seattle
-        ]
-        : [];
+        return $expansionValue === 3
+            ? array_map(fn(array $city) => new BigCity(...$city), $this->mapSpecificSettings['bigCityHighlights'])
+            : [];
     }
 
     function getPreloadImages(int $expansionValue): array {
@@ -148,8 +111,8 @@ class UsaMap extends Map {
     }
 }
 
-function getMap(array $cities) {
-    return new UsaMap($cities);
+function getMap(array $cities, array $settings): Map {
+    return new UsaMap($cities, $settings);
 }
 
 ?>

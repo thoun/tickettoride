@@ -1,0 +1,71 @@
+{
+    "width": 1555,
+    "height": 1744,
+    "trainCarsPerPlayer": 40,
+    "initialTrainCarCardsInHand": 8,
+    "unusedInitialDestinationsGoToDeckBottom": true,
+    "unusedAdditionalDestinationsGoToDeckBottom": true,
+    "additionalDestinationMinimumKept": 1,
+    "pointsForLongestPath": 10,
+    "pointsForGlobetrotter": 15,
+    "maximumPlayerForDoubleRoutes": {
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 2
+    },
+    "maximumPlayerForTripleRoutes": {
+        "2": 1,
+        "3": 1,
+        "4": 3,
+        "5": 3
+    },
+    "useTrackBedPieces": true,
+    "blockedTrackBedRoutes": {
+        "12": [90],
+        "15": [83],
+        "24": [56, 83],
+        "44": [71],
+        "53": [102],
+        "56": [24],
+        "69": [146],
+        "71": [44],
+        "83": [15, 24],
+        "88": [146],
+        "90": [12, 149],
+        "102": [53],
+        "146": [69, 88],
+        "149": [90],
+        "150": [151],
+        "151": [150]
+    },
+    "countriesEndPoints": {
+        "-1": [1001, 1002, 1003],
+        "-2": [2001, 2002, 2003],
+        "-3": [3001, 3002, 3003],
+        "-4": [4001, 4002, 4003],
+        "-5": [5001, 5002, 5003, 5004],
+        "-6": [6001, 6002, 6003]
+    },
+    "initialDestinationPick": {
+        "deck": 5
+    },
+    "initialDestinationMinimumKept": 3,
+    "additionalDestinationCardNumber": 4,
+    "preloadImages": [
+        "destinations-1-0.jpg",
+        "track-pieces-1.webp",
+        "track-pieces-2.webp",
+        "track-pieces-3.webp",
+        "track-pieces-4.webp",
+        "track-pieces-5.webp"
+    ],
+    "mapSpecificSettings": {
+        "trackPiecesPerColor": {
+            "2": 3,
+            "3": 3,
+            "4": 1,
+            "5": 1
+        }
+    }
+}

@@ -107,7 +107,7 @@ namespace {
     foreach ([2, 3, 5, 6] as $count) {
         // Deliberately unsorted ids: selection must follow turn order, not id order.
         $players = array_slice([81, 17, 63, 24, 95, 32], 0, $count);
-        $game = new Game(new \OldWestMap(loadMapCities('oldwest')), $players);
+        $game = new Game(new \OldWestMap(loadMapCities('oldwest'), loadMapJson('oldwest', 'map')), $players);
         foreach ($players as $player) {
             check($game->buildingManager->getRemainingCityMarkers($player) === 3, 'Players need 3 markers');
         }

@@ -1,0 +1,19 @@
+{
+    "width": 1744,
+    "height": 1125,
+    "pointsForLongestPath": 10,
+    "pointsForGlobetrotter": 15,
+    "expansion": 101,
+    "bigCities": [5, 6, 11, 15, 16, 20, 32],
+    "mapSpecificSettings": {
+        "bigCityHighlights": [
+            {"x": 1226, "y": 479, "width": 70},
+            {"x": 1007, "y": 903, "width": 64},
+            {"x": 1046, "y": 1022, "width": 79},
+            {"x": 86, "y": 904, "width": 107},
+            {"x": 1633, "y": 1066, "width": 62},
+            {"x": 1642, "y": 359, "width": 93},
+            {"x": 38, "y": 234, "width": 69}
+        ]
+    }
+}

@@ -7,55 +7,8 @@ require_once(__DIR__.'/routes.php');
 require_once(__DIR__.'/destinations.php');
 
 class FranceMap extends Map {
-    public function __construct(array $cities) {
-        parent::__construct(
-            $cities,
-            getRoutes(),
-            getAllDestinations(),
-        );
-
-        $this->width = 1555;
-        $this->height = 1744;
-
-        $this->trainCarsPerPlayer = 40;
-        $this->initialTrainCarCardsInHand = 8;
-        $this->unusedInitialDestinationsGoToDeckBottom = true;
-        $this->unusedAdditionalDestinationsGoToDeckBottom = true;
-        $this->additionalDestinationMinimumKept = 1;
-        $this->pointsForLongestPath = 10;
-        $this->pointsForGlobetrotter = 15;
-        $this->maximumPlayerForDoubleRoutes = [2 => 1, 3 => 1, 4 => 2, 5 => 2];
-        $this->maximumPlayerForTripleRoutes = [2 => 1, 3 => 1, 4 => 3, 5 => 3];
-        $this->useTrackBedPieces = true;
-        // Crossings checked against img/france/map.webp. Each pair blocks both ways.
-        $this->blockedTrackBedRoutes = [
-            12 => [90],       // Angers-Rennes / Le Mans-Lorient
-            15 => [83],       // Avignon-Briançon / Grenoble-Marseille
-            24 => [56, 83],   // Avignon-Nice / Briançon-Marseille, Grenoble-Marseille
-            44 => [71],       // Bourges-Brive-la-Gaillarde / Clermont-Ferrand-Limoges
-            53 => [102],      // Brest-Rennes / Lorient-Saint-Malo
-            56 => [24],
-            69 => [146],      // Cherbourg-Le Mans / Rouen-Saint-Malo
-            71 => [44],
-            83 => [15, 24],
-            88 => [146],      // Le Havre-Le Mans / Rouen-Saint-Malo
-            90 => [12, 149],  // Le Mans-Lorient / Angers-Rennes, Nantes-Rennes
-            102 => [53],
-            146 => [69, 88],
-            149 => [90],
-            150 => [151],     // Besançon-Nancy / Dijon-Mulhouse
-            151 => [150],
-        ];
-
-        // Zone tickets accept any listed endpoint; each is a separate dead end.
-        $this->countriesEndPoints = [
-            -1 => [1001, 1002, 1003], // Belgique
-            -2 => [2001, 2002, 2003], // Allemagne
-            -3 => [3001, 3002, 3003], // Suisse
-            -4 => [4001, 4002, 4003], // Italie
-            -5 => [5001, 5002, 5003, 5004], // Espagne
-            -6 => [6001, 6002, 6003], // Corse
-        ];
+    public function __construct(array $cities, array $settings) {
+        parent::__construct($cities, getRoutes(), getAllDestinations(), settings: $settings);
 
         $this->rulesDifferences = [
             clienttranslate('Each player starts with 40 trains and 8 Train Car cards.'),
@@ -70,18 +23,6 @@ class FranceMap extends Map {
         ];
     }
 
-    function getInitialDestinationPick(int $expansionValue): array {
-        return ['deck' => 5];
-    }
-
-    function getInitialDestinationMinimumKept(int $expansionValue): int {
-        return 3;
-    }
-
-    function getAdditionalDestinationCardNumber(int $expansionValue): int {
-        return 4;
-    }
-
     function getDestinationToGenerate(int $expansionValue): array {
         $destinations = [];
         foreach (getBaseDestinations() as $typeArg => $destination) {
@@ -94,7 +35,7 @@ class FranceMap extends Map {
     function setup(Game $game): void {
         $remainingTrackPieces = [];
         foreach ([PINK, WHITE, BLUE, YELLOW, ORANGE, BLACK, RED, GREEN] as $color) {
-            $remainingTrackPieces[$color] = [2 => 3, 3 => 3, 4 => 1, 5 => 1];
+            $remainingTrackPieces[$color] = $this->mapSpecificSettings['trackPiecesPerColor'];
         }
         $game->bga->globals->set('REMAINING_TRACK_PIECES', $remainingTrackPieces);
         $game->bga->globals->set('PLACED_TRACK_PIECES', []);
@@ -106,18 +47,8 @@ class FranceMap extends Map {
             'placedTrackPieces' => $game->bga->globals->get('PLACED_TRACK_PIECES', []),
         ];
     }
-
-    function getPreloadImages(int $expansionValue): array {
-        return array_merge(parent::getPreloadImages($expansionValue), [
-            'track-pieces-1.webp',
-            'track-pieces-2.webp',
-            'track-pieces-3.webp',
-            'track-pieces-4.webp',
-            'track-pieces-5.webp',
-        ]);
-    }
 }
 
-function getMap(array $cities) {
-    return new FranceMap($cities);
+function getMap(array $cities, array $settings): Map {
+    return new FranceMap($cities, $settings);
 }
