@@ -901,6 +901,7 @@ export class Game {
             ['longestPathWinner', skipEndOfGameAnimations ? 1 : 1500],
             ['globetrotterWinner', skipEndOfGameAnimations ? 1 : 1500],
             ['mostConnectedCitiesWinner', skipEndOfGameAnimations ? 1 : 1500],
+            ['bonusCardWinners', skipEndOfGameAnimations ? 1 : 1500],
             ['remainingStations', skipEndOfGameAnimations ? 1 : 1500],
             ['mandalaCount', skipEndOfGameAnimations ? 1 : ANIMATION_MS],
             ['scoreDestinationGrandTour', skipEndOfGameAnimations ? 1 : 2000],
@@ -1183,6 +1184,13 @@ export class Game {
      */ 
     notif_globetrotterWinner(notif: Notif<NotifBadgeArgs>) {
         this.endScore?.setGlobetrotterWinner(notif.args.playerId, notif.args.length);
+    }
+
+    notif_bonusCardWinners(notif: Notif<NotifBonusCardWinnersArgs>) {
+        const animate = !this.isFastEndScoring();
+        for (const playerId of notif.args.playerIds) {
+            this.endScore?.setBonusCardWinner(playerId, notif.args.bonusCardType, animate);
+        }
     }
 
     /** 

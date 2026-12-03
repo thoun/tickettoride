@@ -184,19 +184,10 @@ class EndScore extends GameState {
         $bonusCardsWon = array_fill_keys($playerIds, 0);
         $bonusCardPoints = array_fill_keys($playerIds, 0);
         if ($this->game->getMap()->useBonusCards) {
-            $bonusPlayers = [];
-            $routes = $this->game->mapManager->getAllRoutes();
-            foreach ($playerIds as $playerId) {
-                $ownedRoutes = array_filter($this->game->getClaimedRoutes($playerId), fn($claim) => $claim->playerId === (int)$playerId);
-                $bonusPlayers[$playerId] = [
-                    'hand' => $this->game->trainCarManager->getPlayerHand($playerId),
-                    'routes' => array_map(fn($claim) => $routes[$claim->routeId], $ownedRoutes),
-                    'completedDestinations' => $completedDestinationsByPlayer[$playerId],
-                    'remainingTrains' => $this->game->getRemainingTrainCarsCount($playerId),
-                    'longestPathLength' => $playersLongestPaths[$playerId]->length,
-                ];
-            }
-            $bonusCardResults = $this->game->getMap()->getBonusCardScores($this->game, $bonusPlayers);
+            $bonusCardResults = $this->game->getBonusCardScores(
+                $completedDestinationsByPlayer,
+                array_map(fn($path) => $path->length, $playersLongestPaths),
+            );
             foreach ($bonusCardResults as $result) {
                 $totalScore[$result['playerId']] += $result['points'];
                 $bonusCardsWon[$result['playerId']]++;
@@ -461,6 +452,10 @@ class EndScore extends GameState {
                 'quantity_label' => clienttranslate('Quantity'),
                 'i18n' => ['bonus_name'],
                 'table' => '<table border="1" class="ttr-log-table"><tbody>' . $rows . '</tbody></table>'
+            ]);
+            $this->notify->all('bonusCardWinners', '', [
+                'bonusCardType' => $type,
+                'playerIds' => array_column($results, 'playerId'),
             ]);
         }
 

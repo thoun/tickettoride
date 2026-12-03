@@ -98,6 +98,9 @@ export class EndScore {
                 if (this.game.getMap().pointsForMostConnectedCities !== null && player.mostConnectedCities == mostConnectedCities) {
                     this.setMostConnectedCitiesWinner(player.id, mostConnectedCities);
                 }
+                for (const type of player.wonBonusCards ?? []) {
+                    this.setBonusCardWinner(player.id, type, false);
+                }
                 if (player.mandalaCount !== undefined) {
                     this.setMandalaCount(player.id, player.mandalaCount);
                 }
@@ -272,6 +275,14 @@ export class EndScore {
         <div>${this.game.getBonusCardDescription('globetrotter')}</div>
         <div class="globetrotter bonus-card"></div>
         `);
+    }
+
+    public setBonusCardWinner(playerId: number | string, type: number, animate: boolean) {
+        const id = `won-bonus-card-${playerId}-${type}`;
+        if (!document.getElementById(id)) {
+            const zone = document.getElementById(`bonus-card-icons-${playerId}`);
+            this.game.map.addNorthernLightsBonusCard(zone, type, {id, animate});
+        }
     }
 
     public setMandalaCount(playerId: number | string, length: number) {

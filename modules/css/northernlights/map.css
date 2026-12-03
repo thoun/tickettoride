@@ -17,6 +17,20 @@
     box-shadow: 0 0 8px 1px black;
 }
 
+#score #table-wrapper table td.player-name .bonus-card-icons {
+    position: relative;
+    justify-content: center;
+}
+
+#score #table-wrapper table td.player-name .bonus-card-icons:not(:empty) {
+    height: 25px;
+}
+
+#score .bonus-card-icons .northernlights-bonus-card {
+    margin: 0 -106px;
+    transform: scale(0.15);
+}
+
 .player-zone-table .player-zone-content {
     display: flex;
     justify-content: center;

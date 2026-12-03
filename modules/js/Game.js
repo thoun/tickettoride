@@ -706,6 +706,9 @@ class EndScore {
                 if (this.game.getMap().pointsForMostConnectedCities !== null && player.mostConnectedCities == mostConnectedCities) {
                     this.setMostConnectedCitiesWinner(player.id, mostConnectedCities);
                 }
+                for (const type of player.wonBonusCards ?? []) {
+                    this.setBonusCardWinner(player.id, type, false);
+                }
                 if (player.mandalaCount !== undefined) {
                     this.setMandalaCount(player.id, player.mandalaCount);
                 }
@@ -832,6 +835,13 @@ class EndScore {
         <div>${this.game.getBonusCardDescription('globetrotter')}</div>
         <div class="globetrotter bonus-card"></div>
         `);
+    }
+    setBonusCardWinner(playerId, type, animate) {
+        const id = `won-bonus-card-${playerId}-${type}`;
+        if (!document.getElementById(id)) {
+            const zone = document.getElementById(`bonus-card-icons-${playerId}`);
+            this.game.map.addNorthernLightsBonusCard(zone, type, { id, animate });
+        }
     }
     setMandalaCount(playerId, length) {
         document.getElementById(`mandala-count-${playerId}`).insertAdjacentHTML('afterbegin', `<div class="mandala-count">${length} <div class="mandala-icon"></div></div>`);
@@ -2185,7 +2195,7 @@ class TtrMap {
             pile.setAttribute('aria-label', label);
         }
     }
-    addNorthernLightsBonusCard(zone, type) {
+    addNorthernLightsBonusCard(zone, type, badge) {
         const bonuses = [
             [_('Call of the wild'), _('The player with the most Locomotives in hand scores 5 points. Each pair of Train Car cards of the same color also counts as a Locomotive.')],
             [_('Capital investment'), _('The player with the most completed tickets to Stockholm, Copenhagen, Oslo and Helsinki scores 7 points.')],
@@ -2200,16 +2210,23 @@ class TtrMap {
             [_('The wild west'), _('The player with the most claimed routes connecting at least one Norwegian city scores 7 points.')],
         ];
         const [name, description] = bonuses[type];
+        const backgroundPosition = `${type * 10}% 0%`;
         const card = document.createElement('div');
         card.className = 'northernlights-bonus-card';
-        card.id = `northernlights-bonus-card-${type}`;
+        card.id = badge?.id ?? `northernlights-bonus-card-${type}`;
+        if (badge?.animate) {
+            card.classList.add('bonus-card', 'bonus-card-icon');
+        }
         card.dataset.type = String(type);
         card.dataset.name = name;
         card.setAttribute('role', 'img');
         card.setAttribute('aria-label', `${name}: ${description}`);
-        card.style.backgroundPosition = `${type * 10}% 0%`;
+        card.style.backgroundPosition = backgroundPosition;
         zone.appendChild(card);
-        this.game.setTooltip(card.id, `<strong>${name}</strong><br>${description}<br>${_('All tied players score the bonus points.')}`);
+        this.game.setTooltip(card.id, `
+            <strong>${name}</strong><br>${description}<br>${_('All tied players score the bonus points.')}
+            ${badge ? `<div class="northernlights-bonus-card" style="background-position: ${backgroundPosition}"></div>` : ''}
+        `);
     }
     addTechnologyCard(zone, type, count) {
         const card = document.createElement('div');
@@ -4847,6 +4864,7 @@ class Game {
             ['longestPathWinner', skipEndOfGameAnimations ? 1 : 1500],
             ['globetrotterWinner', skipEndOfGameAnimations ? 1 : 1500],
             ['mostConnectedCitiesWinner', skipEndOfGameAnimations ? 1 : 1500],
+            ['bonusCardWinners', skipEndOfGameAnimations ? 1 : 1500],
             ['remainingStations', skipEndOfGameAnimations ? 1 : 1500],
             ['mandalaCount', skipEndOfGameAnimations ? 1 : ANIMATION_MS],
             ['scoreDestinationGrandTour', skipEndOfGameAnimations ? 1 : 2000],
@@ -5096,6 +5114,12 @@ class Game {
      */
     notif_globetrotterWinner(notif) {
         this.endScore?.setGlobetrotterWinner(notif.args.playerId, notif.args.length);
+    }
+    notif_bonusCardWinners(notif) {
+        const animate = !this.isFastEndScoring();
+        for (const playerId of notif.args.playerIds) {
+            this.endScore?.setBonusCardWinner(playerId, notif.args.bonusCardType, animate);
+        }
     }
     /**
      * Animate longest path for end score.

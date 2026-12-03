@@ -115,6 +115,7 @@ interface TicketToRidePlayer extends Player {
     longestPathLength: number;
     mostConnectedCities: number;
     mandalaCount?: number;
+    wonBonusCards?: number[];
 }
 
 interface City {
@@ -350,6 +351,11 @@ interface NotifMandalaRoutesArgs {
 interface NotifBadgeArgs {
     playerId: number;
     length: number;
+}
+
+interface NotifBonusCardWinnersArgs {
+    bonusCardType: number;
+    playerIds: number[];
 }
 
 interface NotifBulletTrainBonusArgs {

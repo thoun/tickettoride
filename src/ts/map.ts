@@ -1177,7 +1177,7 @@ export class TtrMap {
         }
     }
 
-    private addNorthernLightsBonusCard(zone: HTMLElement, type: number) {
+    public addNorthernLightsBonusCard(zone: HTMLElement, type: number, badge?: {id: string; animate: boolean}) {
         const bonuses = [
             [_('Call of the wild'), _('The player with the most Locomotives in hand scores 5 points. Each pair of Train Car cards of the same color also counts as a Locomotive.')],
             [_('Capital investment'), _('The player with the most completed tickets to Stockholm, Copenhagen, Oslo and Helsinki scores 7 points.')],
@@ -1192,16 +1192,23 @@ export class TtrMap {
             [_('The wild west'), _('The player with the most claimed routes connecting at least one Norwegian city scores 7 points.')],
         ];
         const [name, description] = bonuses[type];
+        const backgroundPosition = `${type * 10}% 0%`;
         const card = document.createElement('div');
         card.className = 'northernlights-bonus-card';
-        card.id = `northernlights-bonus-card-${type}`;
+        card.id = badge?.id ?? `northernlights-bonus-card-${type}`;
+        if (badge?.animate) {
+            card.classList.add('bonus-card', 'bonus-card-icon');
+        }
         card.dataset.type = String(type);
         card.dataset.name = name;
         card.setAttribute('role', 'img');
         card.setAttribute('aria-label', `${name}: ${description}`);
-        card.style.backgroundPosition = `${type * 10}% 0%`;
+        card.style.backgroundPosition = backgroundPosition;
         zone.appendChild(card);
-        this.game.setTooltip(card.id, `<strong>${name}</strong><br>${description}<br>${_('All tied players score the bonus points.')}`);
+        this.game.setTooltip(card.id, `
+            <strong>${name}</strong><br>${description}<br>${_('All tied players score the bonus points.')}
+            ${badge ? `<div class="northernlights-bonus-card" style="background-position: ${backgroundPosition}"></div>` : ''}
+        `);
     }
 
     private addTechnologyCard(zone: HTMLElement, type: number, count?: number) {

@@ -314,6 +314,17 @@ class Game extends Table {
             }
             $player['mapSpecificData'] = $this->getMap()->getPlayerMapSpecificData($this, $playerId);
         }
+        unset($player);
+
+        if ($isEnd && $this->getMap()->useBonusCards) {
+            $bonusCardResults = $this->getBonusCardScores(
+                array_column($result['players'], 'completedDestinations', 'id'),
+                array_column($result['players'], 'longestPathLength', 'id'),
+            );
+            foreach ($bonusCardResults as $bonus) {
+                $result['players'][$bonus['playerId']]['wonBonusCards'][] = $bonus['message']->args['bonusCardType'];
+            }
+        }
 
         // deck counters
         $result['trainCarDeckCount'] = $this->trainCarManager->getRemainingTrainCarCardsInDeck();
@@ -611,6 +622,22 @@ class Game extends Table {
         ] + $messageArgs);
     }
 
+    public function getBonusCardScores(array $completedDestinationsByPlayer, array $longestPathLengths): array {
+        $bonusPlayers = [];
+        $routes = $this->mapManager->getAllRoutes();
+        foreach ($completedDestinationsByPlayer as $playerId => $completedDestinations) {
+            $ownedRoutes = array_filter($this->getClaimedRoutes($playerId), fn($claim) => $claim->playerId === $playerId);
+            $bonusPlayers[$playerId] = [
+                'hand' => $this->trainCarManager->getPlayerHand($playerId),
+                'routes' => array_map(fn($claim) => $routes[$claim->routeId], $ownedRoutes),
+                'completedDestinations' => $completedDestinations,
+                'remainingTrains' => $this->getRemainingTrainCarsCount($playerId),
+                'longestPathLength' => $longestPathLengths[$playerId],
+            ];
+        }
+        return $this->getMap()->getBonusCardScores($this, $bonusPlayers);
+    }
+
     /**
      * Save (insert or update) any object/array as variable.
      */
@@ -646,7 +673,7 @@ class Game extends Table {
     }
 
     function getMapCode(): string { 
-        //if (Table::getBgaEnvironment() === 'studio') { return MAP_LIST[13]; }
+        //if (Table::getBgaEnvironment() === 'studio') { return MAP_LIST[20]; }
         return MAP_LIST[match (__NAMESPACE__) {
             'Bga\\Games\\TicketToRide' => 1,
             'Bga\\Games\\TicketToRideEurope' => 2,
